@@ -598,3 +598,6 @@ body, .sheet, .projects-section, .contact-section { transition: none; }
   box-shadow: 4px 0 0 rgba(255,0,128,.55), -4px 0 0 rgba(0,229,255,.55);
 }
 .project:hover .project-media img { filter: grayscale(0); }
+
+/* overflow-x: clip não quebra o sticky (hidden quebrava) */
+html, body { overflow-x: clip; }
