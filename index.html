@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+<div class="sheet">
   <div class="announcement">
     <span>Portfólio atualizado · dados, BI e desenvolvimento web</span>
     <a href="#contato">falar comigo ↗</a>
@@ -74,10 +75,11 @@
   <main>
     <!-- HERO -->
     <section class="hero">
+      <img class="hero-god" src="imgs/gods/hermes.svg" alt="" aria-hidden="true" />
       <canvas id="ditherCanvas" aria-hidden="true"></canvas>
       <div class="hero-inner">
         <p class="eyebrow reveal">RENNAN OLIVEIRA · BRASÍLIA/DF</p>
-        <h1 class="reveal">Dados que viram<br />decisão. Web que<br />vira produto.</h1>
+        <h1 class="reveal">Dados que viram decisão.<br />Web que vira produto.</h1>
         <p class="hero-subtitle reveal">Trabalho com dados, Power BI e desenvolvimento web — do dashboard que organiza a operação ao site que coloca a ideia no ar.</p>
         <div class="hero-actions reveal">
           <a class="button button-white" href="#projetos">Ver projetos</a>
@@ -128,8 +130,6 @@
       </div>
     </section>
 
-    <div class="marquee" aria-hidden="true">
-      <div>POWER BI ✦ SQL ✦ PYTHON ✦ TABLEAU ✦ HTML ✦ CSS ✦ JAVASCRIPT ✦ GITHUB ✦&nbsp;</div>
       <div>POWER BI ✦ SQL ✦ PYTHON ✦ TABLEAU ✦ HTML ✦ CSS ✦ JAVASCRIPT ✦ GITHUB ✦&nbsp;</div>
     </div>
 
@@ -141,50 +141,44 @@
         <p>Estudo Análise e Desenvolvimento de Sistemas, faço estágio na CASSI e construo projetos pessoais de BI e web. Gosto de transformar informação bagunçada em tela clara — e ideia solta em produto utilizável.</p>
       </div>
 
-      <article class="feature reveal">
-        <div class="feature-copy">
-          <span class="feature-number">01 / DADOS</span>
-          <h3>Indicador bom é o que responde rápido.</h3>
-          <p>Dashboards em Power BI com DAX, ETL e leitura executiva para acompanhamento de conformidade documental e revisão normativa.</p>
-          <a href="https://github.com/rehkkj/powerbi-document-compliance-dashboard" target="_blank" rel="noreferrer">Ver dashboard ↗</a>
-        </div>
-        <div class="feature-visual visual-bars" aria-hidden="true">
-          <span style="--h:38%"></span><span style="--h:56%"></span><span style="--h:47%"></span><span style="--h:72%"></span><span style="--h:64%"></span><span style="--h:88%"></span>
-          <strong>BI</strong>
-        </div>
-      </article>
-
-      <article class="feature reverse reveal">
-        <div class="feature-copy">
-          <span class="feature-number">02 / WEB</span>
-          <h3>Interface direta, sem enfeite desnecessário.</h3>
-          <p>Sites e aplicações com HTML, CSS e JavaScript, pensados para abrir rápido, funcionar no celular e deixar o conteúdo respirar.</p>
-          <a href="#projetos">Ver projetos web ↓</a>
-        </div>
-        <div class="feature-visual visual-code" aria-hidden="true">
-          <code><i>const</i> rennan = {<br />&nbsp;&nbsp;foco: <b>"Dados &amp; Web"</b>,<br />&nbsp;&nbsp;stack: [<b>"Power BI"</b>, <b>"SQL"</b>, <b>"JS"</b>],<br />&nbsp;&nbsp;local: <b>"Brasília/DF"</b><br />};</code>
-        </div>
-      </article>
-
-      <article class="feature reveal">
-        <div class="feature-copy">
-          <span class="feature-number">03 / PRODUTO</span>
-          <h3>Projeto pessoal também é laboratório.</h3>
-          <p>Biblioteca digital, visual personalizado para Power BI, plataforma de estudos e loja de cosméticos: cada projeto testa uma forma diferente de resolver problema real.</p>
-          <a href="https://github.com/rehkkj" target="_blank" rel="noreferrer">Explorar GitHub ↗</a>
-        </div>
-        <div class="feature-visual visual-orbit" aria-hidden="true"><span></span><span></span><span></span><strong>8</strong><small>projetos</small></div>
-      </article>
-
-      <article class="feature reverse reveal">
-        <div class="feature-copy">
-          <span class="feature-number">04 / FORMAÇÃO</span>
-          <h3>Base técnica em evolução constante.</h3>
-          <p>ADS na UniProjeção, 4º período, certificado Google Data Analytics e estudos contínuos de desenvolvimento web.</p>
-          <a href="https://coursera.org/verify/professional-cert/QGGSROIW3LV1" target="_blank" rel="noreferrer">Verificar certificado ↗</a>
-        </div>
-        <div class="feature-visual visual-diploma" aria-hidden="true"><small>GOOGLE</small><strong>Data<br />Analytics</strong><span>Professional Certificate · 2026</span></div>
-      </article>
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <span class="feature-number">01 / ATENA · DADOS</span>
+          <h3>Estratégia antes do gráfico.</h3>
+          <p>Indicador bom responde rápido: dashboards em Power BI com DAX e ETL para conformidade documental e revisão normativa.</p>
+          <img src="imgs/gods/athena.svg" alt="Atena em gravura roxa com coruja e colunas" loading="lazy" />
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-number">02 / APOLO · BI</span>
+          <h3>Luz sobre os números.</h3>
+          <p>Visual personalizado e relatórios executivos que deixam o dado legível para quem decide, sem ruído visual.</p>
+          <img src="imgs/gods/apollo.svg" alt="Apolo em gravura roxa com lira e sol" loading="lazy" />
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-number">03 / HERMES · WEB</span>
+          <h3>Entrega rápida, interface direta.</h3>
+          <p>Sites e aplicações com HTML, CSS e JavaScript, pensados para abrir rápido e funcionar bem no celular.</p>
+          <img src="imgs/gods/hermes.svg" alt="Hermes em gravura roxa com sandálias aladas" loading="lazy" />
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-number">04 / HEFESTO · PRODUTO</span>
+          <h3>Forjado em projeto real.</h3>
+          <p>Biblioteca digital, plataforma de estudos e loja de cosméticos: cada projeto testa uma forma de resolver problema de verdade.</p>
+          <img src="imgs/gods/hephaestus.svg" alt="Hefesto em gravura roxa forjando em uma bigorna" loading="lazy" />
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-number">05 / FORMAÇÃO</span>
+          <h3>Base técnica em evolução.</h3>
+          <p>ADS na UniProjeção, 4º período, com estudos contínuos de desenvolvimento web e dados.</p>
+          <img class="crop-right" src="imgs/gods/athena.svg" alt="Colunas de templo grego em gravura roxa" loading="lazy" />
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-number">06 / CERTIFICADO</span>
+          <h3>Google Data Analytics.</h3>
+          <p>Professional Certificate concluído em 2026, com planilhas, SQL, Tableau e Python. <a href="https://coursera.org/verify/professional-cert/QGGSROIW3LV1" target="_blank" rel="noreferrer">Verificar ↗</a></p>
+          <img class="crop-left" src="imgs/gods/apollo.svg" alt="Detalhe de Apolo em gravura roxa" loading="lazy" />
+        </article>
+      </div>
     </section>
 
     <!-- PROJETOS -->
@@ -241,7 +235,8 @@
     <!-- HABILIDADES -->
     <section class="section skills-section" id="habilidades">
       <div class="chips reveal"><span>Power BI</span><span>SQL</span><span>Python</span><span>Tableau</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub</span></div>
-      <div class="section-head centered reveal">
+      <img class="panorama reveal" src="imgs/gods/apollo.svg" alt="Apolo em gravura roxa panorâmica" loading="lazy" />
+      <div class="section-head reveal">
         <p class="eyebrow dark">HABILIDADES</p>
         <h2>Stack enxuta,<br />uso de verdade.</h2>
         <p>Selecione uma área para ver onde cada ferramenta entra no meu trabalho.</p>
@@ -261,10 +256,13 @@
         <p class="eyebrow">TRAJETÓRIA</p>
         <h2>Onde eu estou<br />agora.</h2>
       </div>
-      <div class="trajectory-grid">
-        <article class="reveal"><span class="feature-number light">TRABALHO</span><h3>Estágio na CASSI</h3><p>Desde junho de 2026, via CIEE, em Governança, Riscos, Controles Internos e Segurança, com foco em dashboards de conformidade.</p><a class="button button-white" href="#contato">Conversar</a></article>
-        <article class="reveal"><span class="feature-number light">FORMAÇÃO</span><h3>ADS — UniProjeção</h3><p>Análise e Desenvolvimento de Sistemas, 4º período desde 2025, somado a estudos contínuos de desenvolvimento web.</p><a class="button button-outline-light" href="#projetos">Ver projetos</a></article>
-        <article class="reveal"><span class="feature-number light">CERTIFICADO</span><h3>Google Data Analytics</h3><p>Professional Certificate concluído em julho de 2026, com planilhas, SQL, Tableau e Python.</p><a class="button button-outline-light" href="https://coursera.org/verify/professional-cert/QGGSROIW3LV1" target="_blank" rel="noreferrer">Verificar ↗</a></article>
+      <div class="trajectory-layout">
+        <div class="trajectory-list">
+          <article class="reveal"><span class="feature-number light">TRABALHO</span><h3>Estágio na CASSI</h3><p>Desde junho de 2026, via CIEE, em Governança, Riscos, Controles Internos e Segurança, com foco em dashboards de conformidade.</p><a class="button button-white" href="#contato">Conversar</a></article>
+          <article class="reveal"><span class="feature-number light">FORMAÇÃO</span><h3>ADS — UniProjeção</h3><p>Análise e Desenvolvimento de Sistemas, 4º período desde 2025, somado a estudos contínuos de desenvolvimento web.</p><a class="button button-outline-light" href="#projetos">Ver projetos</a></article>
+          <article class="reveal"><span class="feature-number light">CERTIFICADO</span><h3>Google Data Analytics</h3><p>Professional Certificate concluído em julho de 2026, com planilhas, SQL, Tableau e Python.</p><a class="button button-outline-light" href="https://coursera.org/verify/professional-cert/QGGSROIW3LV1" target="_blank" rel="noreferrer">Verificar ↗</a></article>
+        </div>
+        <figure class="trajectory-art reveal"><img src="imgs/gods/hephaestus.svg" alt="Hefesto forjando, em gravura roxa" loading="lazy" /></figure>
       </div>
       <div class="command-box reveal">
         <code id="emailCommand">rennanpenga@gmail.com</code>
@@ -274,6 +272,7 @@
 
     <!-- FAQ -->
     <section class="section faq-section" id="faq">
+      <span class="faq-watermark" aria-hidden="true">FAQ</span>
       <div class="section-head centered reveal">
         <p class="eyebrow dark">FAQ</p>
         <h2>Perguntas diretas,<br />respostas diretas.</h2>
@@ -309,7 +308,7 @@
   </main>
 
   <footer>
-    <div class="footer-art" aria-hidden="true"><span>RP</span></div>
+    <div class="footer-transition"><span>DADOS &amp; WEB</span><span class="footer-emblems">☤ ☀ ♆</span><span>BRASÍLIA/DF</span></div>
     <div class="footer-grid">
       <div>
         <strong>RENNAN OLIVEIRA</strong>
@@ -334,9 +333,11 @@
         <a href="#topo">Voltar ao topo ↑</a>
       </nav>
     </div>
+    <div class="footer-art" aria-hidden="true"><img src="imgs/gods/athena.svg" alt="" loading="lazy" /><span>RENNAN</span></div>
     <div class="footer-bottom"><span>© <span id="year"></span> Rennan Oliveira</span><span>Feito com código &amp; café.</span></div>
   </footer>
 
+</div>
   <script src="script.js"></script>
 </body>
 </html>
