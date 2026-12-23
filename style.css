@@ -538,3 +538,10 @@ html[data-theme="dark"] .footer-emblems { color: var(--lilac); }
 }
 .footer-art span { color: rgba(255,255,255,.58); bottom: .14em; }
 .scroll-zoom { opacity: 1 !important; }
+.feature-card p { min-height: 4.7em; margin-bottom: 1.4rem; }
+.feature-card img { margin-top: 0; position: relative; z-index: 1; }
+.panorama { object-position: 18% 30%; }
+.reveal-left { transform: translateX(-72px); }
+.reveal-right { transform: translateX(72px); }
+.reveal { transition-duration: 1s; }
+@media (max-width: 680px) { .feature-card p { min-height: 0; } }
