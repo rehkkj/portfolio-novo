@@ -222,3 +222,24 @@ setTimeout(() => {
   }));
   mark();
 })();
+
+/* Parallax suave nas imagens dos cards, projetos e panorâmica */
+(function cardParallax() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const imgs = document.querySelectorAll(".feature-card img, .project-media img, .panorama");
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const vh = window.innerHeight;
+    imgs.forEach(img => {
+      const r = img.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      const progress = (r.top + r.height / 2 - vh / 2) / vh; // -0.5..0.5
+      img.style.transform = `translateY(${progress * -26}px)`;
+    });
+  }
+  window.addEventListener("scroll", () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+})();
