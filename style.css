@@ -986,8 +986,8 @@ a{transition:color .3s}
   .final-art-sticky img{transform:none}
 }
 
-/* v50c — Querubim com cisne no marinho do tema (não estourar de claro) */
-img[src*="querubim-cisne"]{filter:brightness(.86) contrast(1.05) saturate(.92)!important}
+/* Divisória de contato: busto clássico escuro, no marinho do tema. */
+img[src*="estatua.svg"]{filter:brightness(.94) contrast(1.04) saturate(.96)!important}
 
 
 /* ===== v51 — Assinatura autoral + imersão total na imagem final =====
