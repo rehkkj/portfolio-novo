@@ -1013,29 +1013,29 @@ img[src*="querubim-cisne"]{filter:brightness(.86) contrast(1.05) saturate(.92)!i
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:clamp(14px,2.4vw,26px);
+  gap:clamp(18px,2.6vw,30px);
   padding:0 clamp(20px,5vw,64px);
   font-family:Cinzel,serif;
-  font-size:clamp(25px,3.4vw,46px);
-  font-weight:500;
+  font-size:clamp(19px,2.15vw,31px);
+  font-weight:400;
   line-height:1.15;
-  letter-spacing:.32em;
-  text-indent:.32em;
+  letter-spacing:.46em;
+  text-indent:.46em;
   text-transform:uppercase;
-  color:rgba(238,240,255,.94);
-  text-shadow:0 4px 30px rgba(2,4,20,.72);
+  color:rgba(238,240,255,.86);
+  text-shadow:0 3px 24px rgba(2,4,20,.62);
   white-space:nowrap;
 }
 .final-art-sticky span::before,
 .final-art-sticky span::after{
   content:"";
-  width:min(76px,11vw);
+  width:min(98px,13vw);
   height:1px;
   flex:none;
-  background:linear-gradient(90deg,transparent,rgba(174,191,255,.72));
+  background:linear-gradient(90deg,transparent,rgba(174,191,255,.48));
 }
 .final-art-sticky span::after{
-  background:linear-gradient(90deg,rgba(174,191,255,.72),transparent);
+  background:linear-gradient(90deg,rgba(174,191,255,.48),transparent);
 }
 .footer-grid strong{
   font-family:Cinzel,serif;
@@ -1049,12 +1049,12 @@ img[src*="querubim-cisne"]{filter:brightness(.86) contrast(1.05) saturate(.92)!i
     bottom:5.5vh;
     gap:12px;
     padding:0 18px;
-    font-size:clamp(20px,6vw,27px);
-    letter-spacing:.24em;
-    text-indent:.24em;
+    font-size:clamp(15px,4.4vw,20px);
+    letter-spacing:.34em;
+    text-indent:.34em;
   }
   .final-art-sticky span::before,
-  .final-art-sticky span::after{width:28px}
+  .final-art-sticky span::after{width:24px}
 }
 @media (prefers-reduced-motion:reduce){
   .site-header,.site-header.immersive-hidden{transition:none}
