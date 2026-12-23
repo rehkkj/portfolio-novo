@@ -40,6 +40,7 @@
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
   $$(".reveal").forEach(el => io.observe(el));
+  setTimeout(() => $$(".reveal:not(.in)").forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight) el.classList.add("in"); }), 1200);
 
   /* Contadores animados nos KPIs */
   $$(".kpi-row strong").forEach(el => {
