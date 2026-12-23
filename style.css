@@ -705,3 +705,60 @@ body{padding:var(--frame);background:radial-gradient(120% 60% at 50% 0%,#0a1160 
 .header-actions .button-light:hover{background:#2b44ff;transform:translateY(-1px)}
 @media(max-width:680px){.site-header{top:calc(var(--frame) + 2.4rem);padding-inline:1rem}.site-header.compact{top:var(--frame)}.brand-logo{width:3.6rem}.site-header.compact .brand-logo{width:3rem}.brand-name{display:none}}
 @media(prefers-reduced-motion:reduce){.site-header,.brand-logo{transition:none}}
+
+/* ===== v29 — fundo escuro azul igual ao Hermes (sem folha branca) ===== */
+:root{
+  --bg:#0a0f30; --surface:#10163d; --ink:#eef0ff; --muted:#a9b4ea;
+  --line:rgba(140,162,255,.24); --header-bg:rgba(5,8,43,.86);
+  --blue-soft:#c3ccff; --blue-light:#9fb0ff;
+  --shadow:0 24px 70px rgba(1,2,16,.55);
+  --accent-soft:#1a2260;
+}
+html{background:#04061f}
+body{background:radial-gradient(120% 60% at 50% 0%,#0a1160 0%,#04061f 55%);color:var(--ink)}
+.sheet,main,.page-shell,.section,.faq-section,.skills-section,.certificates{
+  background:linear-gradient(180deg,#0c1238 0%,#080d2c 100%) !important;color:var(--ink)}
+.projects-section,.contact-section{background:linear-gradient(180deg,#0a0f30,#0d1440) !important;color:var(--ink)}
+.hero,.trajectory,footer{background:linear-gradient(160deg,#101a5e,#070b2e 72%) !important;color:#f2f3fb}
+.marquee{color:#5f7cff;background:transparent}
+.eyebrow,.eyebrow.dark,.feature-number{color:#8ca2ff}
+.section-head a,.feature-card p a,.feature-copy a,.project-copy a,.contact-links a{color:#8ca2ff}
+a:hover{color:#c3ccff}
+.section-head> p:last-child,.contact-copy> p,.feature-card p,.feature-copy p,.project-copy p,
+.skill-row span,.cert-row span:not(:first-child),.faq-item>div,.small-note,.contact-form small{color:var(--muted)}
+.feature-card{background:rgba(20,28,78,.5);border:1px solid var(--line);color:var(--ink)}
+.feature-card:hover,.project:hover{box-shadow:0 28px 56px rgba(1,2,20,.55);border-color:rgba(120,145,255,.55)}
+.project{background:transparent;color:var(--ink)}
+.project-media{background:#10163d}
+.project-media img{filter:none !important}
+.chip,.tag,.tags span{background:rgba(29,51,214,.22);color:#c3ccff;border-color:var(--line)}
+.chips span{border-color:rgba(140,162,255,.55);color:#c3ccff;background:rgba(29,51,214,.14)}
+.segmented{background:rgba(13,19,56,.85);border-color:var(--line)}
+.segmented button{color:var(--muted)}
+.segmented button.active{background:#1d33d6;color:#f4f6ff}
+.skill-row,.cert-row,.faq-item,.faq-list,.cert-list,.skill-table{border-color:var(--line)}
+.skill-row em{color:#8ca2ff}
+.skill-row:nth-child(odd){background:rgba(63,92,255,.07)}
+.skill-row:hover,.cert-row:hover{background:rgba(63,92,255,.14)}
+.faq-item>button{color:var(--ink)}
+.faq-item>button span{color:#8ca2ff}
+.faq-watermark{-webkit-text-stroke:1px rgba(140,162,255,.2)}
+.contact-form{background:rgba(13,19,56,.8);border-color:var(--line)}
+.contact-form input,.contact-form textarea{background:#0a0f30;color:var(--ink);border-color:var(--line)}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:#7e8bd0}
+.contact-form input:focus,.contact-form textarea:focus{border-color:#3f5cff;box-shadow:0 0 0 3px rgba(63,92,255,.28)}
+.footer-transition{background:#080d2c;color:var(--muted)}
+.footer-emblems{color:#8ca2ff}
+.footer-grid a:hover,.dropdown a:hover{background:rgba(63,92,255,.3);color:#fff}
+.site-header.compact{background:rgba(5,8,43,.86);color:#f4f6ff;box-shadow:0 1px 0 var(--line)}
+/* mock do dashboard também escuro */
+.browser-frame{background:#0d1338;color:#eef0ff;border-color:rgba(140,162,255,.3)}
+.browser-bar{background:#0a0f30;border-bottom-color:var(--line)}
+.browser-url{background:#141c4e;color:#c3ccff}
+.dashboard-main{background:linear-gradient(180deg,#0d1338,#0a0f30)}
+.dashboard-head small,.kpi-row small{color:#8ca2ff}
+.live-badge{background:rgba(29,51,214,.35);color:#c3ccff}
+.kpi-row article,.chart-card{background:#121a45;border-color:var(--line);color:#eef0ff}
+.kpi-row span,.chart-title small{color:#a9b4ea}
+.grid-lines path{stroke:rgba(140,162,255,.18)}
+.chart-card circle{fill:#0d1338;stroke:#3f5cff}
