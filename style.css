@@ -821,7 +821,7 @@ a{transition:color .3s}
 @media (prefers-reduced-motion:reduce){.skill-bar i{animation:none}}
 
 /* v44: luz correndo eternamente ao redor da borda do Contato */
-.header-actions .button{position:relative;overflow:hidden;isolation:isolate}
+.header-actions .button{position:relative;overflow:hidden;isolation:isolate;border-color:transparent!important}
 .header-actions .button::before{content:"";position:absolute;inset:-150%;z-index:-1;
   background:conic-gradient(from 0deg,transparent 0deg,transparent 300deg,#8ca2ff 335deg,#fff 360deg);
   animation:v44borderRun 2.6s linear infinite}
