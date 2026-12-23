@@ -212,7 +212,8 @@ setTimeout(() => {
       const r = img.getBoundingClientRect();
       if (r.bottom < 0 || r.top > vh) return;
       const progress = (r.top + r.height / 2 - vh / 2) / vh; // -0.5..0.5
-      img.style.transform = `translateY(${progress * -26}px)`;
+      const speed = Number(img.dataset.speed || 30);
+      img.style.transform = `translateY(${progress * -speed}px)`;
     });
   }
   window.addEventListener("scroll", () => {
