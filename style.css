@@ -868,3 +868,11 @@ a{transition:color .3s}
   -webkit-background-clip:text;background-clip:text;color:transparent;animation:v39shine 6s linear infinite}
 @media(max-width:640px){.final-art{min-height:520px}.final-art span{font-size:clamp(34px,11vw,54px)}}
 @media (prefers-reduced-motion:reduce){.final-art span{animation:none}}
+
+/* ===== v47 — Luz correndo SÓ no Contato; nome limpo; clique sem ripple ===== */
+.brand,.brand-name,.final-art span,.footer-art span{animation:none!important}
+.final-art span{background:none;-webkit-background-clip:initial;background-clip:initial;color:#eef0ff}
+.ripple{display:none!important}
+.button,button{transition:transform .18s ease,opacity .18s ease,background-color .25s ease,color .25s ease,border-color .25s ease}
+.button:active,button:active{transform:scale(.98);opacity:.88}
+@media (prefers-reduced-motion:reduce){.button:active,button:active{transform:none}}
