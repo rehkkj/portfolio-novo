@@ -1,31 +1,10 @@
-# Portfólio Roxo — template pronto
+# Rennan Oliveira — Portfólio
 
-Template de portfólio em HTML, CSS e JavaScript puro, com tema roxo,
-animações de rolagem, fundo dither animado no hero, menu em tela cheia,
-tema claro/escuro, projetos, habilidades com abas, FAQ e formulário de
-contato via e-mail.
+Portfólio pessoal de Rennan de Oliveira Penga: dados, Power BI e desenvolvimento web.
 
-O visual foi inspirado em sites editoriais duotônicos, mas todo o código,
-os textos e a identidade são próprios e editáveis.
+## Site no ar
 
-## Como usar
+- **Render:** https://rennan-portfolio.onrender.com
+- **GitHub:** https://github.com/rehkkj/portfolio-novo
 
-Abra o `index.html` no navegador ou publique a pasta no GitHub Pages:
-**Settings → Pages → Deploy from a branch → main / (root)**.
-
-## Onde editar
-
-- **Textos e projetos:** `index.html` (procure por `EDITE AQUI`).
-- **Cores:** topo do `style.css`, nas variáveis `--purple`, `--bg`, `--ink` etc.
-- **E-mail e habilidades:** topo do `script.js` (`CONTACT_EMAIL` e `SKILLS`).
-- **Prints dos projetos:** pasta `imgs/` — troque os arquivos mantendo os nomes
-  ou ajuste os caminhos no `index.html`.
-
-## Estrutura
-
-```text
-index.html   página completa
-style.css    tema roxo, layout e animações
-script.js    menu, tema, abas, FAQ, formulário e fundo animado
-imgs/        prints dos projetos
-```
+Tema único em gravura duotônica azul, com animações de parallax, reveal e microinterações. HTML, CSS e JavaScript puros — sem build: basta abrir o `index.html` ou publicar a raiz do repositório em qualquer hospedagem estática (Render, GitHub Pages etc.).
