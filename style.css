@@ -601,3 +601,20 @@ body, .sheet, .projects-section, .contact-section { transition: none; }
 
 /* overflow-x: clip não quebra o sticky (hidden quebrava) */
 html, body { overflow-x: clip; }
+
+/* Certificados: tabela editorial, hover instantâneo */
+.cert-list { margin-top: 3rem; border-top: 1px solid var(--line); }
+.cert-row {
+  display: grid; grid-template-columns: 1fr auto auto; gap: 2rem; align-items: baseline;
+  padding: 1rem .5rem; border-bottom: 1px dotted var(--line);
+}
+.cert-row span:first-child { font-size: 1.05rem; }
+.cert-row span:not(:first-child) {
+  font-family: "Space Mono", monospace; font-size: .72rem;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--muted); white-space: nowrap;
+}
+.cert-row:hover { background: rgba(124,58,237,.1); }
+@media (max-width: 700px) {
+  .cert-row { grid-template-columns: 1fr auto; gap: .4rem 1rem; }
+  .cert-row span:nth-child(2) { display: none; }
+}
