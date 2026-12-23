@@ -508,3 +508,8 @@ h1,h2,h3,p,a,span,strong,code{overflow-wrap:break-word}
 /* Fallback: conteúdo sempre visível sem JS ou se o reveal falhar */
 .reveal{opacity:1}
 .js .reveal.in,.js .reveal.out{opacity:1}
+
+/* ===== v34 RADICAL: nada nasce invisível ===== */
+.reveal,.js .reveal,.reveal.out,.js .reveal.out{opacity:1!important;transform:none!important;visibility:visible!important}
+.js .hero h1 .word>span,.hero h1 .word>span{transform:none!important}
+.chart-area,.chart-card circle{opacity:1!important}

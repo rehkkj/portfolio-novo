@@ -36,7 +36,7 @@
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add("in"); e.target.classList.remove("out"); }
-      else if (e.target.classList.contains("in")) e.target.classList.add("out");
+      
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
   $$(".reveal").forEach(el => io.observe(el));
