@@ -207,21 +207,6 @@ setTimeout(() => {
   update();
 })();
 
-/* Pré-definições de cor */
-(function presets() {
-  const saved = localStorage.getItem("portfolio-preset");
-  if (saved) document.documentElement.dataset.preset = saved;
-  const buttons = document.querySelectorAll("[data-preset-btn]");
-  function mark() {
-    buttons.forEach(b => b.classList.toggle("active", b.dataset.presetBtn === document.documentElement.dataset.preset));
-  }
-  buttons.forEach(b => b.addEventListener("click", () => {
-    document.documentElement.dataset.preset = b.dataset.presetBtn;
-    localStorage.setItem("portfolio-preset", b.dataset.presetBtn);
-    mark();
-  }));
-  mark();
-})();
 
 /* Parallax suave nas imagens dos cards, projetos e panorâmica */
 (function cardParallax() {
@@ -242,4 +227,24 @@ setTimeout(() => {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
   }, { passive: true });
   update();
+})();
+
+/* Animações extras: progresso, parallax geral, reveal em tudo */
+(function premiumFx(){
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const bar=document.createElement("div");bar.className="scroll-progress";document.body.appendChild(bar);
+  const targets=document.querySelectorAll(".panorama,.trajectory-art img,.footer-art img,.section-head");
+  let ticking=false;
+  function update(){
+    const max=document.documentElement.scrollHeight-innerHeight;
+    bar.style.width=(max>0?(scrollY/max)*100:0)+"%";
+    targets.forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+      const p=(r.top+r.height/2-innerHeight/2)/innerHeight;
+      el.style.transform=`translateY(${p*-18}px)`;});
+    ticking=false;
+  }
+  addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
+  update();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll(".reveal:not(.visible),.feature-card,.project,.cert-card").forEach(el=>{el.classList.add("reveal");io.observe(el);});
 })();
