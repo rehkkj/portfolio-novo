@@ -88,9 +88,19 @@
       const p = reduced ? 0.5 : Math.max(0, Math.min(1, -fr.top / travel));
       finalArt.style.setProperty("--final-p", p.toFixed(4));
 
-      /* Imersão total: o header some só enquanto a imagem final ocupa
-         a tela inteira; volta antes da imagem e quando o footer entra. */
-      const immersive = fr.top <= 2 && fr.bottom >= vh - 2;
+      /* Imersão total: header some na introdução, na imagem final
+         e continua sumido no footer integrado a ela. */
+      const footerEl = document.querySelector("footer");
+      const footTop = footerEl ? footerEl.getBoundingClientRect().top : Infinity;
+      const introEl = document.querySelector(".intro-art");
+      const ir = introEl ? introEl.getBoundingClientRect() : null;
+      if (introEl && ir) {
+        const itravel = Math.max(1, ir.height - vh);
+        const ip = reduced ? 0.5 : Math.max(0, Math.min(1, -ir.top / itravel));
+        introEl.style.setProperty("--intro-p", ip.toFixed(4));
+      }
+      const immersive = (fr.top <= 2 && fr.bottom >= vh - 2) || footTop < vh - 2 ||
+        (ir && ir.top <= 2 && ir.bottom >= vh - 2);
       if (header.classList.contains("immersive-hidden") !== immersive) {
         header.classList.toggle("immersive-hidden", immersive);
         header.inert = immersive;
