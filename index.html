@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="light">
+<html lang="pt-BR" data-theme="light" data-preset="roxo">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=18" />
+  <link rel="stylesheet" href="style.css?v=19" />
 </head>
 <body>
 <div class="sheet">
@@ -38,6 +38,13 @@
     </nav>
     <div class="header-actions">
       <a class="button button-small button-light" href="#contato">Contato</a>
+      <div class="preset-picker" role="group" aria-label="Pré-definições de cor">
+        <button type="button" data-preset-btn="azul" title="Azul" aria-label="Tema azul"></button>
+        <button type="button" data-preset-btn="amarelo" title="Amarelo" aria-label="Tema amarelo"></button>
+        <button type="button" data-preset-btn="vermelho" title="Vermelho" aria-label="Tema vermelho"></button>
+        <button type="button" data-preset-btn="roxo" title="Roxo" aria-label="Tema roxo"></button>
+        <button type="button" data-preset-btn="preto-branco" title="Preto e branco" aria-label="Tema preto e branco"></button>
+      </div>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema"></button>
       <button class="menu-button" id="menuButton" type="button" aria-label="Abrir menu" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -359,6 +366,6 @@
   </footer>
 
 </div>
-  <script src="script.js?v=18"></script>
+  <script src="script.js?v=19"></script>
 </body>
 </html>

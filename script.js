@@ -206,3 +206,19 @@ setTimeout(() => {
   }, { passive: true });
   update();
 })();
+
+/* Pré-definições de cor */
+(function presets() {
+  const saved = localStorage.getItem("portfolio-preset");
+  if (saved) document.documentElement.dataset.preset = saved;
+  const buttons = document.querySelectorAll("[data-preset-btn]");
+  function mark() {
+    buttons.forEach(b => b.classList.toggle("active", b.dataset.presetBtn === document.documentElement.dataset.preset));
+  }
+  buttons.forEach(b => b.addEventListener("click", () => {
+    document.documentElement.dataset.preset = b.dataset.presetBtn;
+    localStorage.setItem("portfolio-preset", b.dataset.presetBtn);
+    mark();
+  }));
+  mark();
+})();

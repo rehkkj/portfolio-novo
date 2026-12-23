@@ -628,3 +628,55 @@ html, body { overflow-x: clip; }
 /* Parallax do fundo do hero (igual à referência: fundo a ~2/3 da velocidade) */
 .hero-god { scale: 1.18; }
 #ditherCanvas { will-change: transform; }
+
+/* ===== Pré-definições de cor: azul, amarelo, vermelho, roxo, preto/branco ===== */
+:root { --god-filter: none; }
+html[data-preset="azul"] {
+  --purple: #1d4ed8; --purple-strong: #1e40af; --purple-deep: #172554;
+  --purple-soft: #dbeafe; --lilac: #93c5fd; --bg: #f5f8ff; --ink: #101c3f;
+  --muted: #55648a; --line: rgba(30, 64, 175, .18);
+  --header-bg: rgba(245, 248, 255, .92); --god-filter: hue-rotate(-55deg) saturate(1.15);
+}
+html[data-preset="amarelo"] {
+  --purple: #b45309; --purple-strong: #92400e; --purple-deep: #451a03;
+  --purple-soft: #fef3c7; --lilac: #fcd34d; --bg: #fffaf0; --ink: #3a2403;
+  --muted: #7a6234; --line: rgba(146, 64, 14, .2);
+  --header-bg: rgba(255, 250, 240, .92); --god-filter: hue-rotate(135deg) saturate(1.2);
+}
+html[data-preset="vermelho"] {
+  --purple: #b91c1c; --purple-strong: #991b1b; --purple-deep: #450a0a;
+  --purple-soft: #fee2e2; --lilac: #fca5a5; --bg: #fff7f7; --ink: #3f1010;
+  --muted: #855555; --line: rgba(153, 27, 27, .18);
+  --header-bg: rgba(255, 247, 247, .92); --god-filter: hue-rotate(85deg) saturate(1.25);
+}
+html[data-preset="roxo"] { --god-filter: none; }
+html[data-preset="preto-branco"] {
+  --purple: #171717; --purple-strong: #262626; --purple-deep: #0a0a0a;
+  --purple-soft: #e5e5e5; --lilac: #a3a3a3; --bg: #fafafa; --ink: #171717;
+  --muted: #525252; --line: rgba(23, 23, 23, .18);
+  --header-bg: rgba(250, 250, 250, .92); --god-filter: grayscale(1) contrast(1.05);
+}
+html[data-preset="azul"][data-theme="dark"] { --bg: #050b1f; --surface: #0b1733; --ink: #eef4ff; --muted: #b9c9ec; --purple-soft: #122452; --header-bg: rgba(5, 11, 31, .92); }
+html[data-preset="amarelo"][data-theme="dark"] { --bg: #1c1202; --surface: #2b1c05; --ink: #fff7e0; --muted: #e8d3a1; --purple-soft: #3a2708; --header-bg: rgba(28, 18, 2, .92); }
+html[data-preset="vermelho"][data-theme="dark"] { --bg: #1c0505; --surface: #2e0a0a; --ink: #ffefef; --muted: #eec2c2; --purple-soft: #3d1010; --header-bg: rgba(28, 5, 5, .92); }
+html[data-preset="preto-branco"][data-theme="dark"] { --bg: #0a0a0a; --surface: #171717; --ink: #fafafa; --muted: #d4d4d4; --purple-soft: #262626; --header-bg: rgba(10, 10, 10, .92); }
+
+/* Imagens dos deuses acompanham a cor do preset */
+.hero-god, .feature-card img, .panorama, .trajectory-art img, .footer-art img {
+  filter: var(--god-filter);
+  transition: filter .3s ease;
+}
+
+/* Seletor de presets */
+.preset-picker { display: flex; gap: .35rem; align-items: center; }
+.preset-picker button {
+  width: 18px; height: 18px; border-radius: 50%; cursor: pointer;
+  border: 2px solid rgba(255,255,255,.75); padding: 0;
+}
+.preset-picker button[data-preset-btn="azul"] { background: #1d4ed8; }
+.preset-picker button[data-preset-btn="amarelo"] { background: #f59e0b; }
+.preset-picker button[data-preset-btn="vermelho"] { background: #dc2626; }
+.preset-picker button[data-preset-btn="roxo"] { background: #7c3aed; }
+.preset-picker button[data-preset-btn="preto-branco"] { background: linear-gradient(90deg, #171717 50%, #fafafa 50%); }
+.preset-picker button.active { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (max-width: 640px) { .preset-picker { display: none; } }
