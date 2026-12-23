@@ -330,8 +330,9 @@ footer { overflow: hidden; background: linear-gradient(160deg, var(--purple), va
   .menu-button { display: none; }
 }
 @media (max-width: 680px) {
-  .announcement { font-size: .62rem; }
-  .site-header { top: 2.7rem; }
+  .announcement { font-size: .58rem; letter-spacing: .04em; padding-inline: .6rem; }
+  .site-header { top: 2.7rem; padding-inline: 1rem; }
+  .brand-mark { flex: none; }
   .brand-name { display: none; }
   .hero { padding-top: 8.5rem; }
   .dashboard-mock { grid-template-columns: 1fr; }
