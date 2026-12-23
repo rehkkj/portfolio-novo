@@ -528,3 +528,12 @@ html[data-theme="dark"] .footer-emblems { color: var(--lilac); }
   .feature-card h3 { min-height: 0; }
   .panorama { aspect-ratio: 2 / 1; }
 }
+
+/* Revelação segura + contraste do hero */
+.reveal-clip { clip-path: none; transform: translateY(34px) scale(.985); }
+.reveal-clip.visible { clip-path: none; transform: none; }
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(46,16,101,.42), rgba(46,16,101,.08) 62%, transparent 78%);
+}
+.footer-art span { color: rgba(255,255,255,.58); bottom: .14em; }

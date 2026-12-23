@@ -68,7 +68,7 @@ const revealObserver = new IntersectionObserver((entries) => {
       revealObserver.unobserve(entry.target);
     }
   });
-}, { threshold: 0.12 });
+}, { threshold: 0.01, rootMargin: "0px 0px 80px 0px" });
 document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
 
 document.querySelectorAll("[data-count]").forEach((element) => {
@@ -246,3 +246,11 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   window.addEventListener("resize", updateParallax);
   updateParallax();
 })();
+
+/* Segurança: nenhum conteúdo pode ficar preso invisível por animação. */
+setTimeout(() => {
+  document.querySelectorAll(".reveal:not(.visible)").forEach((element) => {
+    const rect = element.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 1.5) element.classList.add("visible");
+  });
+}, 2500);
