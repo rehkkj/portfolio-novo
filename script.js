@@ -63,9 +63,15 @@
   /* Parallax: imagens, panoramas, watermark, footer — um rAF só */
   const px = [];
   $$("[data-speed]").forEach(el => px.push({ el, f: +el.dataset.speed / 1000, base: 1.18 }));
-  $$(".trajectory-art img, .footer-art img, .project-media img").forEach(el =>
+  $$(".trajectory-art img, .footer-art img, .project-media img, .hero-god").forEach(el =>
     px.push({ el, f: 0.045, base: 1.12 }));
   const watermark = $(".faq-watermark");
+  /* Divisórias do tema (panorâmicas): parallax pelo object-position,
+     a imagem desliza dentro da moldura ao descer a página. */
+  const panoramas = $$(".panorama").map(el => {
+    const m = /([\d.]+)%\s*$/.exec(el.style.objectPosition || "");
+    return { el, base: m ? parseFloat(m[1]) : 50 };
+  });
   let ticking = false;
   const parallax = () => {
     ticking = false;
@@ -78,6 +84,13 @@
       if (r.bottom < -80 || r.top > vh + 80) continue;
       const off = (r.top + r.height / 2 - vh / 2) * -f;
       el.style.transform = `translateY(${off.toFixed(1)}px) scale(${base})`;
+    }
+    for (const { el, base } of panoramas) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > vh + 80) continue;
+      const p = (r.top + r.height / 2 - vh / 2) / vh; /* -0.5..0.5 aprox. */
+      const y = Math.max(0, Math.min(100, base + p * 26));
+      el.style.objectPosition = `center ${y.toFixed(1)}%`;
     }
     if (watermark) {
       const r = watermark.parentElement.getBoundingClientRect();
@@ -210,7 +223,7 @@
 
 
   /* Microinterações v39: ripple em todo botão + tilt sutil nos cards */
-  $$("button").forEach(btn => btn.addEventListener("click", e => {
+  $$("button:not([data-skill-tab])").forEach(btn => btn.addEventListener("click", e => {
     if (reduced) return;
     const r = btn.getBoundingClientRect(), rip = document.createElement("span");
     rip.className = "ripple";
