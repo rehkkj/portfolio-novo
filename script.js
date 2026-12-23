@@ -32,7 +32,8 @@ const menuClose = document.getElementById("menuClose");
 const themeToggle = document.getElementById("themeToggle");
 
 function updateHeader() {
-  header.classList.toggle("compact", window.scrollY > window.innerHeight * 0.72);
+  const nearEnd = window.scrollY + window.innerHeight > document.documentElement.scrollHeight - 420;
+  header.classList.toggle("compact", window.scrollY > window.innerHeight * 1.5 && !nearEnd);
 }
 window.addEventListener("scroll", updateHeader, { passive: true });
 updateHeader();
@@ -61,15 +62,7 @@ themeToggle.addEventListener("click", () => {
   localStorage.setItem("portfolio-theme", next);
 });
 
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.01, rootMargin: "0px 0px 80px 0px" });
-document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+document.querySelectorAll(".reveal").forEach((element) => element.classList.add("visible"));
 
 document.querySelectorAll("[data-count]").forEach((element) => {
   const target = Number(element.dataset.count);
@@ -185,67 +178,7 @@ function drawDither(time) {
   }
   requestAnimationFrame(drawDither);
 }
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  requestAnimationFrame(drawDither);
-} else {
-  drawDither(0);
-}
-
-/* ============================================================
-   Animações enquanto rola a página:
-   - entradas alternadas da esquerda/direita com atraso em cascata
-   - imagens reveladas com recorte (clip) subindo
-   - parallax suave no deus do hero, dashboard, imagens e rodapé
-   ============================================================ */
-(() => {
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduced) return;
-
-  document.querySelectorAll(".feature-card, .project").forEach((card, index) => {
-    card.classList.add(index % 2 ? "reveal-right" : "reveal-left");
-    card.style.transitionDelay = `${(index % 3) * 110}ms`;
-  });
-  /* Imagens nunca dependem de revelação para aparecer: só ganham parallax. */
-  document.querySelectorAll(".feature-card img, .project-media, .panorama, .trajectory-art")
-    .forEach((element) => element.classList.add("scroll-zoom"));
-
-  const parallaxItems = [
-    { element: document.querySelector(".hero-god"), speed: 0.08, base: "scale(1.08)" },
-    { element: document.querySelector(".browser-frame"), speed: -0.045, base: "" },
-    { element: document.querySelector(".panorama"), speed: 0.05, base: "" },
-    { element: document.querySelector(".trajectory-art img"), speed: 0.07, base: "" },
-    { element: document.querySelector(".footer-art span"), speed: -0.06, base: "translateX(-50%)" },
-  ].filter((item) => item.element);
-
-  const innerImages = document.querySelectorAll(".feature-card img, .project-media img");
-  let ticking = false;
-
-  function updateParallax() {
-    const viewportCenter = window.innerHeight / 2;
-    parallaxItems.forEach(({ element, speed, base }) => {
-      const rect = element.getBoundingClientRect();
-      if (rect.bottom < -100 || rect.top > window.innerHeight + 100) return;
-      const offset = (rect.top + rect.height / 2 - viewportCenter) * speed;
-      element.style.transform = `${base} translateY(${offset.toFixed(1)}px)`.trim();
-    });
-    innerImages.forEach((image) => {
-      const rect = image.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
-      const progress = (rect.top + rect.height / 2 - viewportCenter) / window.innerHeight;
-      image.style.transform = `scale(1.08) translateY(${(progress * -18).toFixed(1)}px)`;
-    });
-    ticking = false;
-  }
-
-  window.addEventListener("scroll", () => {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(updateParallax);
-    }
-  }, { passive: true });
-  window.addEventListener("resize", updateParallax);
-  updateParallax();
-})();
+drawDither(0);
 
 /* Segurança: nenhum conteúdo pode ficar preso invisível por animação. */
 setTimeout(() => {
