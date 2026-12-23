@@ -491,3 +491,16 @@ html[data-theme="dark"] .footer-emblems { color: var(--lilac); }
 
 .contact-form { border-radius: 8px; }
 .reveal { transform: translateY(16px); transition-duration: .55s; }
+
+/* Animações de rolagem */
+.reveal { transition: opacity .85s cubic-bezier(.22,.61,.36,1), transform .85s cubic-bezier(.22,.61,.36,1), clip-path .95s cubic-bezier(.22,.61,.36,1); }
+.reveal-left { transform: translateX(-46px); }
+.reveal-right { transform: translateX(46px); }
+.reveal-clip { clip-path: inset(0 0 100% 0); transform: translateY(24px); }
+.reveal-clip.visible { clip-path: inset(0 0 0 0); }
+.feature-card img, .project-media img, .panorama, .trajectory-art img { will-change: transform; }
+.hero-god, .browser-frame, .footer-art span { will-change: transform; }
+.section-head h2, .contact-copy h2 { will-change: transform, opacity; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-left, .reveal-right, .reveal-clip { transform: none; clip-path: none; }
+}
