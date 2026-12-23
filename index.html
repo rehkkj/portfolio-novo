@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="light" data-preset="azul">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=22" />
+  <link rel="stylesheet" href="style.css?v=23" />
 </head>
 <body>
 <div class="sheet">
@@ -38,7 +38,6 @@
     </nav>
     <div class="header-actions">
       <a class="button button-small button-light" href="#contato">Contato</a>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema"></button>
       <button class="menu-button" id="menuButton" type="button" aria-label="Abrir menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -120,8 +119,8 @@
               <svg viewBox="0 0 720 220" role="img" aria-label="Gráfico ilustrativo crescente">
                 <defs>
                   <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#a855f7" stop-opacity=".55" />
-                    <stop offset="1" stop-color="#a855f7" stop-opacity="0" />
+                    <stop offset="0" stop-color="#586af4" stop-opacity=".55" />
+                    <stop offset="1" stop-color="#586af4" stop-opacity="0" />
                   </linearGradient>
                 </defs>
                 <g class="grid-lines"><path d="M0 45H720M0 95H720M0 145H720M0 195H720" /></g>
@@ -339,7 +338,7 @@
         <label>Nome<input name="nome" type="text" placeholder="Seu nome" required /></label>
         <label>E-mail<input name="email" type="email" placeholder="voce@email.com" required /></label>
         <label>Mensagem<textarea name="mensagem" rows="5" placeholder="Conta rapidinho o que você precisa…" required></textarea></label>
-        <button class="button button-purple" type="submit">Enviar mensagem →</button>
+        <button class="button button-blue" type="submit">Enviar mensagem →</button>
         <small id="formStatus">O envio abre seu aplicativo de e-mail.</small>
       </form>
     </section>
@@ -375,6 +374,6 @@
   </footer>
 
 </div>
-  <script src="script.js?v=22"></script>
+  <script src="script.js?v=23"></script>
 </body>
 </html>

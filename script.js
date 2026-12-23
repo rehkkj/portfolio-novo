@@ -1,5 +1,5 @@
 /* ============================================================
-   TEMPLATE PORTFÓLIO ROXO — interações
+   TEMPLATE PORTFÓLIO AZUL — interações
    EDITE AQUI: e-mail de contato e habilidades exibidas.
    ============================================================ */
 const CONTACT_EMAIL = "rennanpenga@gmail.com";
@@ -28,7 +28,6 @@ const header = document.querySelector(".site-header");
 const menuOverlay = document.getElementById("menuOverlay");
 const menuButton = document.getElementById("menuButton");
 const menuClose = document.getElementById("menuClose");
-const themeToggle = document.getElementById("themeToggle");
 
 function updateHeader() {
   const nearEnd = window.scrollY + window.innerHeight > document.documentElement.scrollHeight - 420;
@@ -53,13 +52,6 @@ document.querySelectorAll(".menu-group-title").forEach((button) => {
   button.addEventListener("click", () => button.closest(".menu-group").classList.toggle("open"));
 });
 
-const savedTheme = localStorage.getItem("portfolio-theme");
-if (savedTheme) document.documentElement.dataset.theme = savedTheme;
-themeToggle.addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = next;
-  localStorage.setItem("portfolio-theme", next);
-});
 
 document.querySelectorAll(".reveal").forEach((element) => element.classList.add("visible"));
 
@@ -170,7 +162,7 @@ function drawDither(time) {
       const strength = Math.max(0, edge * 0.72 + wave * 0.22 + Math.max(0, 0.32 - mouseDistance) * 0.8 - 0.18);
       if (strength <= 0.02) continue;
       context.beginPath();
-      context.fillStyle = `rgba(255,255,255,${Math.min(strength, 0.78)})`;
+      context.fillStyle = `rgba(244,246,255,${Math.min(strength)})`;
       context.arc(x, y, 0.7 + strength * 2.1, 0, Math.PI * 2);
       context.fill();
     }
