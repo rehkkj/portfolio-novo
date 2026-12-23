@@ -66,7 +66,7 @@
   $$(".trajectory-art img, .project-media img, .hero-god").forEach(el =>
     px.push({ el, f: 0.06, base: 1.14 }));
   $$('img[src*="imgs/gravura/"]').forEach(el => {
-    if (el.classList.contains("panorama") || el.hasAttribute("data-speed")) return;
+    if (el.classList.contains("panorama") || el.hasAttribute("data-speed") || el.closest(".final-art")) return;
     if (px.some(p => p.el === el)) return;
     px.push({ el, f: 0.06, base: 1.14 });
   });
@@ -74,15 +74,20 @@
   /* Divisórias do tema (panorâmicas): parallax pelo object-position,
      a imagem desliza dentro da moldura ao descer a página. */
   /* v46: divisórias + imagem final — translateY forte dentro da moldura */
-  const panoramas = $$(".divider .panorama, .final-art img").map(el => ({
-    el, amp: el.closest(".final-art") ? 0.16 : 0.14
-  }));
+  const panoramas = $$(".divider .panorama").map(el => ({ el, amp: 0.14 }));
+  const finalArt = $(".final-art");
   let ticking = false;
   const parallax = () => {
     ticking = false;
     const vh = innerHeight;
     const doc = document.documentElement;
     bar.style.width = (scrollY / (doc.scrollHeight - vh) * 100) + "%";
+    if (finalArt) {
+      const fr = finalArt.getBoundingClientRect();
+      const travel = Math.max(1, fr.height - vh);
+      const p = reduced ? 0.5 : Math.max(0, Math.min(1, -fr.top / travel));
+      finalArt.style.setProperty("--final-p", p.toFixed(4));
+    }
     if (reduced) return;
     for (const { el, f, base } of px) {
       const r = el.getBoundingClientRect();

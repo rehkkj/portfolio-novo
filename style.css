@@ -876,3 +876,115 @@ a{transition:color .3s}
 .button,button{transition:transform .18s ease,opacity .18s ease,background-color .25s ease,color .25s ease,border-color .25s ease}
 .button:active,button:active{transform:scale(.98);opacity:.88}
 @media (prefers-reduced-motion:reduce){.button:active,button:active{transform:none}}
+
+/* ===== v50 — Header limpo: luz SOMENTE na borda do Contato =====
+   Causa do retângulo fantasma sobre "Certificados": o ::before da luz
+   do Contato herdava o transform:translateX(-120%) do shine genérico
+   de .button::before (e o translateX(120%) no hover), desenhando a
+   borda luminosa deslocada para a esquerda, fora do botão.
+   Aqui o pseudo fica preso ao perímetro do Contato, sem deslocamento,
+   sem shine e sem efeito magnético no header. */
+.site-header .header-actions .button{
+  transform:none!important;
+  overflow:visible;
+}
+.site-header .header-actions .button::before{
+  content:""!important;
+  position:absolute!important;
+  inset:-1px!important;
+  transform:none!important;
+  transition:none!important;
+  pointer-events:none!important;
+}
+.site-header .header-actions .button:hover::before,
+.site-header .header-actions .button:focus-visible::before{
+  transform:none!important;
+}
+.site-header .header-actions .button::after{
+  content:none!important;
+  display:none!important;
+}
+/* links da nav: nenhum pseudo retangular, só a linha inferior do scroll-spy */
+.site-header .desktop-nav>a::before,
+.site-header .nav-item>a::before{
+  content:none!important;
+  display:none!important;
+}
+
+/* ===== v50b — Imagem final imersiva: dobro de altura, tela cheia por um momento =====
+   Seção de 200svh com palco sticky de 100svh: ao rolar, a gravura ocupa
+   a tela inteira e fica (parallax/zoom lentos pelo progresso --final-p)
+   antes de liberar para o footer. Edição editorial: moldura dupla fina,
+   vinheta marinho e "Epílogo" no topo — não é imagem crua. */
+.final-art{
+  height:200svh;
+  min-height:1120px;
+  overflow:visible;
+}
+.final-art-sticky{
+  position:sticky;
+  top:0;
+  height:100svh;
+  min-height:560px;
+  overflow:hidden;
+  background:#05082b;
+}
+.final-art-sticky img{
+  position:absolute;
+  left:0;
+  top:-12%;
+  width:100%;
+  height:124%;
+  object-fit:cover;
+  transform:translateY(calc((0.5 - var(--final-p,0)) * 11vh)) scale(calc(1.04 + var(--final-p,0) * 0.07));
+  will-change:transform;
+}
+.final-art::after{content:none}
+.final-art-sticky::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 50% 42%,transparent 55%,rgba(5,8,43,.55) 100%),
+    linear-gradient(180deg,rgba(5,8,43,.62),transparent 30%,transparent 55%,rgba(5,8,43,.94));
+}
+.final-art-frame{
+  position:absolute;
+  inset:clamp(14px,2.4vw,30px);
+  z-index:2;
+  pointer-events:none;
+  border:1px solid rgba(174,191,255,.42);
+  outline:3px double rgba(140,162,255,.28);
+  outline-offset:-9px;
+}
+.final-art-sticky small{
+  position:absolute;
+  top:calc(clamp(14px,2.4vw,30px) + 18px);
+  left:0;
+  right:0;
+  z-index:3;
+  text-align:center;
+  font-family:Cinzel,serif;
+  letter-spacing:.42em;
+  text-indent:.42em;
+  text-transform:uppercase;
+  font-size:12px;
+  color:rgba(219,228,255,.86);
+}
+.final-art-sticky span{
+  bottom:7vh;
+  z-index:3;
+  text-shadow:0 6px 44px rgba(2,4,20,.85);
+}
+@media(max-width:640px){
+  .final-art{min-height:1040px}
+  .final-art-sticky{min-height:520px}
+  .final-art-frame{inset:12px;outline-offset:-7px}
+}
+@media (prefers-reduced-motion:reduce){
+  .final-art-sticky img{transform:none}
+}
+
+/* v50c — Querubim com cisne no marinho do tema (não estourar de claro) */
+img[src*="querubim-cisne"]{filter:brightness(.86) contrast(1.05) saturate(.92)!important}
