@@ -828,3 +828,15 @@ a{transition:color .3s}
 .header-actions .button::after{content:"";position:absolute;inset:1.5px;z-index:-1;background:var(--bg,#0a0f30)}
 @keyframes v44borderRun{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.header-actions .button::before{animation:none}}
+
+/* v45: luz suave percorrendo TODO o perímetro do Contato, devagar */
+@property --v45a{syntax:"<angle>";initial-value:0deg;inherits:false}
+.header-actions .button{overflow:visible;border:1px solid rgba(140,162,255,.28)!important}
+.header-actions .button::before{inset:-1px;z-index:0;border-radius:inherit;padding:1.5px;
+  background:conic-gradient(from var(--v45a),transparent 0deg,rgba(140,162,255,.15) 40deg,rgba(174,191,255,.85) 90deg,rgba(140,162,255,.15) 140deg,transparent 180deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  animation:v45borderRun 7s linear infinite}
+.header-actions .button::after{display:none}
+@keyframes v45borderRun{to{--v45a:360deg}}
+@media (prefers-reduced-motion:reduce){.header-actions .button::before{animation:none}}
