@@ -1,4 +1,4 @@
-/* Rennan Oliveira — Observatório Azul: sistema de animações próprio */
+/* Rennan Penga — Observatório Azul: sistema de animações próprio */
 (() => {
   "use strict";
   const $ = (s, c = document) => c.querySelector(s);
@@ -87,6 +87,17 @@
       const travel = Math.max(1, fr.height - vh);
       const p = reduced ? 0.5 : Math.max(0, Math.min(1, -fr.top / travel));
       finalArt.style.setProperty("--final-p", p.toFixed(4));
+
+      /* Imersão total: o header some só enquanto a imagem final ocupa
+         a tela inteira; volta antes da imagem e quando o footer entra. */
+      const immersive = fr.top <= 2 && fr.bottom >= vh - 2;
+      if (header.classList.contains("immersive-hidden") !== immersive) {
+        header.classList.toggle("immersive-hidden", immersive);
+        header.inert = immersive;
+        if (immersive && header.contains(document.activeElement)) {
+          document.activeElement.blur();
+        }
+      }
     }
     if (reduced) return;
     for (const { el, f, base } of px) {
