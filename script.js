@@ -66,7 +66,7 @@
   $$(".trajectory-art img, .project-media img, .hero-god").forEach(el =>
     px.push({ el, f: 0.06, base: 1.14 }));
   $$('img[src*="imgs/gravura/"]').forEach(el => {
-    if (el.classList.contains("panorama") || el.hasAttribute("data-speed") || el.closest(".final-art")) return;
+    if (el.classList.contains("panorama") || el.hasAttribute("data-speed") || el.closest(".final-art") || el.closest(".intro-art")) return;
     if (px.some(p => p.el === el)) return;
     px.push({ el, f: 0.06, base: 1.14 });
   });
@@ -98,6 +98,7 @@
         const itravel = Math.max(1, ir.height - vh);
         const ip = reduced ? 0.5 : Math.max(0, Math.min(1, -ir.top / itravel));
         introEl.style.setProperty("--intro-p", ip.toFixed(4));
+        introEl.style.setProperty("--intro-e", Math.pow(ip, 1.65).toFixed(4));
       }
       const immersive = (fr.top <= 2 && fr.bottom >= vh - 2) || footTop < vh - 2 ||
         (ir && ir.top <= 2 && ir.bottom >= vh - 2);
