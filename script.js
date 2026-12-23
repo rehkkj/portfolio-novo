@@ -1,242 +1,276 @@
-/* ============================================================
-   TEMPLATE PORTFÓLIO AZUL — interações
-   EDITE AQUI: e-mail de contato e habilidades exibidas.
-   ============================================================ */
-const CONTACT_EMAIL = "rennanpenga@gmail.com";
+/* Rennan Oliveira — Observatório Azul: sistema de animações próprio */
+(() => {
+  "use strict";
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(pointer: fine)").matches;
 
-const SKILLS = {
-  dados: [
-    ["Power BI", "DAX · dashboards · análise"],
-    ["SQL", "consulta e organização de dados"],
-    ["Python", "análise e automação"],
-    ["Tableau", "visualização de dados"],
-  ],
-  web: [
-    ["HTML", "estrutura das páginas"],
-    ["CSS", "layout, responsividade e animação"],
-    ["JavaScript", "interações · em estudo"],
-    ["GitHub Pages", "publicação de sites"],
-  ],
-  ferramentas: [
-    ["GitHub", "repositórios e versionamento"],
-    ["SharePoint", "fontes e documentos corporativos"],
-    ["ETL", "preparação de dados para BI"],
-  ],
-};
+  /* Barra de progresso */
+  const bar = document.createElement("div");
+  bar.className = "progress-bar";
+  document.body.appendChild(bar);
 
-const header = document.querySelector(".site-header");
-const menuOverlay = document.getElementById("menuOverlay");
-const menuButton = document.getElementById("menuButton");
-const menuClose = document.getElementById("menuClose");
+  /* Header: encolhe ao descer, sem sobrepor (sticky no fluxo) */
+  const header = $(".site-header");
+  const onScrollHeader = () => header.classList.toggle("scrolled", scrollY > 40);
+  addEventListener("scroll", onScrollHeader, { passive: true });
+  onScrollHeader();
 
-function updateHeader() {
-  header.classList.toggle("compact", window.scrollY > 40);
-}
-window.addEventListener("scroll", updateHeader, { passive: true });
-updateHeader();
+  /* Split-text do hero, palavra por palavra */
+  const h1 = $(".hero h1");
+  if (h1 && !reduced) {
+    h1.innerHTML = h1.innerHTML.split("<br>").map(line =>
+      line.trim().split(" ").map((w, i) =>
+        `<span class="word"><span style="transition-delay:${i * 90}ms">${w}</span></span>`).join(" ")
+    ).join("<br>");
+    requestAnimationFrame(() => $(".hero").classList.add("in"));
+  } else if (h1) $(".hero").classList.add("in");
 
-function setMenu(open) {
-  menuOverlay.classList.toggle("open", open);
-  menuOverlay.setAttribute("aria-hidden", String(!open));
-  menuButton.setAttribute("aria-expanded", String(open));
-  document.body.style.overflow = open ? "hidden" : "";
-}
-menuButton.addEventListener("click", () => setMenu(true));
-menuClose.addEventListener("click", () => setMenu(false));
-menuOverlay.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") setMenu(false);
-});
-document.querySelectorAll(".menu-group-title").forEach((button) => {
-  button.addEventListener("click", () => button.closest(".menu-group").classList.toggle("open"));
-});
-
-
-document.querySelectorAll(".reveal").forEach((element) => element.classList.add("visible"));
-
-document.querySelectorAll("[data-count]").forEach((element) => {
-  const target = Number(element.dataset.count);
-  const started = performance.now();
-  const duration = 1200;
-  function tick(now) {
-    const progress = Math.min((now - started) / duration, 1);
-    element.textContent = Math.round(target * (1 - Math.pow(1 - progress, 3)));
-    if (progress < 1) requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-});
-
-const skillTable = document.getElementById("skillTable");
-function renderSkills(area) {
-  skillTable.innerHTML = SKILLS[area]
-    .map(([name, detail], index) => `
-      <div class="skill-row" style="animation-delay:${index * 70}ms">
-        <strong>${name}</strong>
-        <span><em>0${index + 1}</em> · ${detail}</span>
-      </div>`)
-    .join("");
-}
-document.querySelectorAll("[data-skill-tab]").forEach((button) => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll("[data-skill-tab]").forEach((item) => item.classList.remove("active"));
-    button.classList.add("active");
-    renderSkills(button.dataset.skillTab);
+  /* Reveal com variantes + stagger automático + saída suave */
+  const variants = ["from-left", "from-right", "zoom", "tilt", ""];
+  $$(".reveal").forEach((el, i) => {
+    if (!el.closest(".hero")) el.classList.add(variants[i % variants.length]);
+    el.style.setProperty("--rd", `${(i % 4) * 90}ms`);
   });
-});
-renderSkills("dados");
-
-document.querySelectorAll(".faq-item > button").forEach((button) => {
-  button.addEventListener("click", () => {
-    const item = button.closest(".faq-item");
-    const wasOpen = item.classList.contains("open");
-    document.querySelectorAll(".faq-item").forEach((faq) => {
-      faq.classList.remove("open");
-      faq.querySelector("button span").textContent = "+";
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); e.target.classList.remove("out"); }
+      else if (e.target.classList.contains("in")) e.target.classList.add("out");
     });
-    if (!wasOpen) {
-      item.classList.add("open");
-      button.querySelector("span").textContent = "−";
-    }
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  $$(".reveal").forEach(el => io.observe(el));
+
+  /* Contadores animados nos KPIs */
+  $$(".kpi-row strong").forEach(el => {
+    const target = parseInt(el.textContent, 10);
+    if (isNaN(target) || reduced) return;
+    const suffix = el.textContent.replace(/[0-9]/g, "");
+    new IntersectionObserver(([e], obs) => {
+      if (!e.isIntersecting) return;
+      obs.disconnect();
+      const t0 = performance.now();
+      const tick = t => {
+        const p = Math.min((t - t0) / 1200, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }).observe(el);
   });
-});
 
-document.getElementById("copyEmail").addEventListener("click", async (event) => {
-  const button = event.currentTarget;
-  try {
-    await navigator.clipboard.writeText(CONTACT_EMAIL);
-    button.textContent = "E-mail copiado ✓";
-  } catch {
-    button.textContent = CONTACT_EMAIL;
-  }
-  setTimeout(() => { button.textContent = "Copiar e-mail"; }, 2200);
-});
-
-document.getElementById("contactForm").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const subject = encodeURIComponent(`Contato pelo portfólio — ${data.get("nome")}`);
-  const body = encodeURIComponent(`${data.get("mensagem")}\n\n— ${data.get("nome")} (${data.get("email")})`);
-  document.getElementById("formStatus").textContent = "Abrindo seu e-mail…";
-  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-});
-
-document.getElementById("year").textContent = new Date().getFullYear();
-
-/* Fundo dither animado do hero: pontos que respiram em ondas. */
-const canvas = document.getElementById("ditherCanvas");
-const context = canvas.getContext("2d");
-let width = 0;
-let height = 0;
-let mouseX = 0.5;
-let mouseY = 0.35;
-
-function resizeCanvas() {
-  const rect = canvas.parentElement.getBoundingClientRect();
-  const ratio = Math.min(window.devicePixelRatio || 1, 2);
-  width = rect.width;
-  height = rect.height;
-  canvas.width = width * ratio;
-  canvas.height = height * ratio;
-  context.setTransform(ratio, 0, 0, ratio, 0, 0);
-}
-window.addEventListener("resize", resizeCanvas);
-resizeCanvas();
-
-canvas.parentElement.addEventListener("pointermove", (event) => {
-  const rect = canvas.parentElement.getBoundingClientRect();
-  mouseX = (event.clientX - rect.left) / rect.width;
-  mouseY = (event.clientY - rect.top) / rect.height;
-});
-
-function drawDither(time) {
-  context.clearRect(0, 0, width, height);
-  const gap = width < 640 ? 13 : 16;
-  for (let y = gap; y < height; y += gap) {
-    for (let x = gap; x < width; x += gap) {
-      const nx = x / width;
-      const ny = y / height;
-      const edge = Math.pow(Math.abs(nx - 0.5) * 2, 2.2) + Math.pow(ny, 2.4);
-      const mouseDistance = Math.hypot(nx - mouseX, ny - mouseY);
-      const wave = Math.sin(nx * 9 + ny * 5 + time * 0.0011) * 0.5 + 0.5;
-      const strength = Math.max(0, edge * 0.72 + wave * 0.22 + Math.max(0, 0.32 - mouseDistance) * 0.8 - 0.18);
-      if (strength <= 0.02) continue;
-      context.beginPath();
-      context.fillStyle = `rgba(244,246,255,${Math.min(strength)})`;
-      context.arc(x, y, 0.7 + strength * 2.1, 0, Math.PI * 2);
-      context.fill();
+  /* Parallax: imagens, panoramas, watermark, footer — um rAF só */
+  const px = [];
+  $$("[data-speed]").forEach(el => px.push({ el, f: +el.dataset.speed / 1000, base: 1.18 }));
+  $$(".panorama, .trajectory-art img, .footer-art img, .project-media img").forEach(el =>
+    px.push({ el, f: 0.045, base: 1.12 }));
+  const watermark = $(".faq-watermark");
+  let ticking = false;
+  const parallax = () => {
+    ticking = false;
+    const vh = innerHeight;
+    const doc = document.documentElement;
+    bar.style.width = (scrollY / (doc.scrollHeight - vh) * 100) + "%";
+    if (reduced) return;
+    for (const { el, f, base } of px) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > vh + 80) continue;
+      const off = (r.top + r.height / 2 - vh / 2) * -f;
+      el.style.transform = `translateY(${off.toFixed(1)}px) scale(${base})`;
     }
+    if (watermark) {
+      const r = watermark.parentElement.getBoundingClientRect();
+      watermark.style.transform = `translateX(${((vh - r.top) * 0.06).toFixed(1)}px)`;
+    }
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }, { passive: true });
+  addEventListener("resize", parallax);
+  parallax();
+
+  /* Campo de estrelas no hero + estrela cadente ocasional */
+  const hero = $(".hero");
+  if (hero && !reduced) {
+    const field = document.createElement("div");
+    field.className = "starfield";
+    for (let i = 0; i < 90; i++) {
+      const s = document.createElement("i");
+      s.className = "star";
+      const size = Math.random() * 2.4 + 0.8;
+      s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${size}px;height:${size}px;--d:${2 + Math.random() * 3.5}s;animation-delay:${Math.random() * 3}s`;
+      field.appendChild(s);
+    }
+    hero.prepend(field);
+    setInterval(() => {
+      if (document.hidden || hero.getBoundingClientRect().bottom < 0) return;
+      const sh = document.createElement("i");
+      sh.className = "shooting";
+      sh.style.cssText = `left:${55 + Math.random() * 40}%;top:${Math.random() * 35}%`;
+      field.appendChild(sh);
+      setTimeout(() => sh.remove(), 1200);
+    }, 5200);
   }
-  requestAnimationFrame(drawDither);
-}
-drawDither(0);
 
-/* Segurança: nenhum conteúdo pode ficar preso invisível por animação. */
-setTimeout(() => {
-  document.querySelectorAll(".reveal:not(.visible)").forEach((element) => {
-    const rect = element.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 1.5) element.classList.add("visible");
-  });
-}, 2500);
-
-/* Parallax do fundo do hero: a ilustração sobe a ~2/3 da velocidade do conteúdo */
-(function heroParallax() {
-  const god = document.querySelector(".hero-god");
-  const canvas = document.getElementById("ditherCanvas");
-  const hero = document.querySelector(".hero");
-  if (!god || !hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  let ticking = false;
-  function update() {
-    ticking = false;
-    const y = Math.min(window.scrollY, hero.offsetHeight);
-    const shift = `translateY(${y * 0.34}px)`;
-    god.style.transform = shift;
-    if (canvas) canvas.style.transform = shift;
+  /* Canvas dither sutil atrás do hero */
+  const canvas = $("#ditherCanvas");
+  if (canvas && !reduced) {
+    const ctx = canvas.getContext("2d");
+    let w, h, t = 0;
+    const resize = () => { w = canvas.width = canvas.offsetWidth; h = canvas.height = canvas.offsetHeight; };
+    resize(); addEventListener("resize", resize);
+    (function draw() {
+      t += 0.008;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "rgba(140,162,255,.5)";
+      const gap = 26;
+      for (let x = gap; x < w; x += gap)
+        for (let y = gap; y < h; y += gap) {
+          const d = Math.sin(x * 0.008 + t) + Math.cos(y * 0.01 - t);
+          if (d > 0.9) { ctx.beginPath(); ctx.arc(x, y, (d - 0.9) * 2.2, 0, 7); ctx.fill(); }
+        }
+      if (hero.getBoundingClientRect().bottom > 0 && !document.hidden) requestAnimationFrame(draw);
+      else setTimeout(() => requestAnimationFrame(draw), 600);
+    })();
   }
-  window.addEventListener("scroll", () => {
-    if (!ticking) { ticking = true; requestAnimationFrame(update); }
-  }, { passive: true });
-  update();
-})();
 
-
-/* Parallax suave nas imagens dos cards, projetos e panorâmica */
-(function cardParallax() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const imgs = document.querySelectorAll(".feature-card img, .project-media img, .panorama");
-  let ticking = false;
-  function update() {
-    ticking = false;
-    const vh = window.innerHeight;
-    imgs.forEach(img => {
-      const r = img.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh) return;
-      const progress = (r.top + r.height / 2 - vh / 2) / vh; // -0.5..0.5
-      const speed = Number(img.dataset.speed || 30);
-      img.style.transform = `translateY(${progress * -speed}px)`;
+  /* Brilho que segue o cursor + spotlight nos cards */
+  if (fine && !reduced) {
+    const glow = document.createElement("div");
+    glow.className = "cursor-glow";
+    document.body.appendChild(glow);
+    addEventListener("pointermove", e => {
+      glow.style.left = e.clientX + "px";
+      glow.style.top = e.clientY + "px";
+    }, { passive: true });
+    $$(".feature-card, .project").forEach(card => {
+      card.addEventListener("pointermove", e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+        card.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+      });
     });
   }
-  window.addEventListener("scroll", () => {
-    if (!ticking) { ticking = true; requestAnimationFrame(update); }
-  }, { passive: true });
-  update();
-})();
 
-/* Animações extras: progresso, parallax geral, reveal em tudo */
-(function premiumFx(){
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const bar=document.createElement("div");bar.className="scroll-progress";document.body.appendChild(bar);
-  const targets=document.querySelectorAll(".panorama,.trajectory-art img,.footer-art img");
-  let ticking=false;
-  function update(){
-    const max=document.documentElement.scrollHeight-innerHeight;
-    bar.style.width=(max>0?(scrollY/max)*100:0)+"%";
-    targets.forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
-      const p=(r.top+r.height/2-innerHeight/2)/innerHeight;
-      el.style.transform=`translateY(${p*-18}px)`;});
-    ticking=false;
+  /* Botões magnéticos + ripple */
+  $$(".button").forEach(btn => {
+    if (fine && !reduced) {
+      btn.addEventListener("pointermove", e => {
+        const r = btn.getBoundingClientRect();
+        btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px,${(e.clientY - r.top - r.height / 2) * 0.28}px)`;
+      });
+      btn.addEventListener("pointerleave", () => btn.style.transform = "");
+    }
+    btn.addEventListener("click", e => {
+      const r = btn.getBoundingClientRect(), rip = document.createElement("span");
+      rip.className = "ripple";
+      const size = Math.max(r.width, r.height);
+      rip.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
+      btn.appendChild(rip);
+      setTimeout(() => rip.remove(), 700);
+    });
+  });
+
+  /* Tilt 3D suave no mock do dashboard */
+  const frame = $(".browser-frame");
+  if (frame && fine && !reduced) {
+    frame.addEventListener("pointermove", e => {
+      const r = frame.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      frame.style.transform = `perspective(1400px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+    });
+    frame.addEventListener("pointerleave", () => frame.style.transform = "");
   }
-  addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
-  update();
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target);}}),{threshold:.12});
-  document.querySelectorAll(".reveal:not(.visible),.feature-card,.project,.cert-card").forEach(el=>{el.classList.add("reveal");io.observe(el);});
+
+  /* Menu mobile */
+  const overlay = $("#menuOverlay"), menuBtn = $("#menuButton");
+  const setMenu = open => {
+    overlay.classList.toggle("open", open);
+    overlay.setAttribute("aria-hidden", !open);
+    menuBtn.setAttribute("aria-expanded", open);
+    document.body.style.overflow = open ? "hidden" : "";
+  };
+  menuBtn.addEventListener("click", () => setMenu(!overlay.classList.contains("open")));
+  $("#menuClose").addEventListener("click", () => setMenu(false));
+  $$(".menu-links a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  $$(".menu-group-title").forEach(t =>
+    t.addEventListener("click", () => t.parentElement.classList.toggle("open")));
+  addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
+  /* Scroll-spy na navegação */
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      $$(".desktop-nav a").forEach(a =>
+        a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  ["sobre", "projetos", "habilidades", "trajetoria", "faq"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) spy.observe(el);
+  });
+
+  /* Abas de habilidades */
+  const skills = {
+    dados: [
+      ["Power BI", "Dashboards executivos e de conformidade, com modelagem e indicadores.", 92],
+      ["DAX + ETL", "Medidas, tratamento e integração de fontes como SharePoint.", 85],
+      ["SQL", "Consultas, limpeza e análise exploratória de dados.", 78],
+      ["Python", "Automação e análise no ecossistema do certificado Google.", 68],
+      ["Tableau", "Visualização e storytelling com dados.", 70]
+    ],
+    web: [
+      ["HTML + CSS", "Sites responsivos, layout editorial e interfaces acessíveis.", 90],
+      ["JavaScript", "Interações, animações e aplicações no navegador — em evolução.", 72],
+      ["UI / Produto", "Do catálogo ao checkout: telas pensadas para uso real.", 80]
+    ],
+    ferramentas: [
+      ["GitHub", "Versionamento, portfólio e publicação de projetos.", 86],
+      ["SharePoint", "Fonte e organização documental no ambiente corporativo.", 74],
+      ["Planilhas", "Organização, limpeza e análise rápida de dados.", 88]
+    ]
+  };
+  const table = $("#skillTable");
+  const renderSkills = key => {
+    table.innerHTML = skills[key].map(([name, desc, pct], i) =>
+      `<div class="skill-row" style="animation-delay:${i * 80}ms"><strong>${name}</strong><p>${desc}</p>
+       <span class="skill-bar"><i data-w="${pct}"></i></span></div>`).join("");
+    requestAnimationFrame(() => requestAnimationFrame(() =>
+      $$(".skill-bar i", table).forEach(b => b.style.width = b.dataset.w + "%")));
+  };
+  $$("[data-skill-tab]").forEach(btn => btn.addEventListener("click", () => {
+    $$("[data-skill-tab]").forEach(b => b.classList.toggle("active", b === btn));
+    renderSkills(btn.dataset.skillTab);
+  }));
+  renderSkills("dados");
+
+  /* FAQ accordion (um aberto por vez) */
+  $$(".faq-item button").forEach(btn => btn.addEventListener("click", () => {
+    const item = btn.parentElement, wasOpen = item.classList.contains("open");
+    $$(".faq-item").forEach(i => {
+      i.classList.remove("open");
+      i.querySelector("button span").textContent = "+";
+    });
+    if (!wasOpen) { item.classList.add("open"); btn.querySelector("span").textContent = "−"; }
+  }));
+
+  /* Copiar e-mail com feedback */
+  const copyBtn = $("#copyEmail");
+  copyBtn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("#emailCommand").textContent.trim()); }
+    catch { /* clipboard indisponível: mantém o texto visível para copiar manual */ }
+    const old = copyBtn.textContent;
+    copyBtn.textContent = "Copiado ✓";
+    setTimeout(() => copyBtn.textContent = old, 2000);
+  });
+
+  /* Formulário -> mailto */
+  $("#contactForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const subject = encodeURIComponent(`Contato pelo portfólio — ${f.get("nome")}`);
+    const body = encodeURIComponent(`${f.get("mensagem")}\n\n— ${f.get("nome")} (${f.get("email")})`);
+    $("#formStatus").textContent = "Abrindo seu aplicativo de e-mail…";
+    location.href = `mailto:rennanpenga@gmail.com?subject=${subject}&body=${body}`;
+  });
+
+  $("#year").textContent = new Date().getFullYear();
 })();
