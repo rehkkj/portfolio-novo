@@ -741,3 +741,11 @@ a{transition:color .3s}
   .project-media,.project-media img{aspect-ratio:1279/382}
   .project-generated{min-height:0!important;padding:18px 14px}
 }
+
+/* ===== v40 — Marquee contínuo, lento e sem buraco ===== */
+.marquee{transform:none}
+.marquee-track{display:flex;width:max-content;white-space:nowrap;letter-spacing:.3em;
+  animation:marquee 48s linear infinite!important}
+.marquee-track span{flex:none;padding-right:.3em}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none!important}}
