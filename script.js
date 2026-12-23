@@ -133,22 +133,32 @@
     })();
   }
 
-  /* Brilho que segue o cursor + spotlight nos cards */
+  /* Brilho azul que segue o mouse em todos os cards e botões.
+     Delegação: cobre também linhas criadas depois (habilidades) e
+     acende o card pai junto quando o mouse está num botão dentro dele. */
   if (fine && !reduced) {
     const glow = document.createElement("div");
     glow.className = "cursor-glow";
     document.body.appendChild(glow);
+    const glowTargets = [
+      ".feature-card", ".project", ".browser-frame", ".kpi-row article",
+      ".skill-row", ".trajectory-list article", ".command-box", ".cert-row",
+      ".faq-item", ".contact-form", ".chips span", ".tags span",
+      ".segmented", ".dropdown", ".button", "button"
+    ].join(",");
     addEventListener("pointermove", e => {
       glow.style.left = e.clientX + "px";
       glow.style.top = e.clientY + "px";
+      let el = e.target;
+      while (el && el !== document.body) {
+        if (el.matches && el.matches(glowTargets)) {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty("--glow-x", (e.clientX - r.left) + "px");
+          el.style.setProperty("--glow-y", (e.clientY - r.top) + "px");
+        }
+        el = el.parentElement;
+      }
     }, { passive: true });
-    $$(".feature-card, .project").forEach(card => {
-      card.addEventListener("pointermove", e => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
-        card.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
-      });
-    });
   }
 
   /* Botões magnéticos + ripple */

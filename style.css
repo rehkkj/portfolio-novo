@@ -550,3 +550,57 @@ footer{border-top:3px double var(--rule)}
 /* conteúdo sempre visível */
 .reveal,.js .reveal,.reveal.out{opacity:1!important;transform:none!important;visibility:visible!important}
 @media(max-width:640px){.sheet{outline-offset:-5px}h1,h2{line-height:1.12}.section-head{padding-bottom:.8rem}}
+
+
+/* ===== v36 — Brilho azul que segue o mouse em TODOS os cards e botões =====
+   Spotlight editorial: halo azul centrado no cursor, borda acendendo.
+   Só com mouse de verdade (hover + pointer fino): celular intacto.
+   Conteúdo sempre visível; prints dos projetos sem tingimento (brilho
+   fica atrás do conteúdo do card, só no fundo/borda). */
+@media (hover:hover) and (pointer:fine){
+  .feature-card,.project,.browser-frame,.kpi-row article,.skill-row,
+  .trajectory-list article,.command-box,.cert-row,.faq-item,.contact-form,
+  .chips span,.tags span,.segmented,.dropdown,.button,button{
+    --glow-size:340px;
+    isolation:isolate;
+  }
+  .button,button,.chips span,.tags span,.segmented{--glow-size:190px}
+  .feature-card,.project,.browser-frame,.kpi-row article,.skill-row,
+  .trajectory-list article,.command-box,.cert-row,.faq-item,.contact-form,
+  .chips span,.tags span,.segmented,.button,button:not(.menu-close){position:relative}
+  /* conteúdo acima do halo: texto e prints nunca tingem */
+  .feature-card>*,.project>*,.browser-frame>*,.kpi-row article>*,
+  .skill-row>*,.trajectory-list article>*,.command-box>*,.cert-row>*,
+  .faq-item>*,.contact-form>*{position:relative;z-index:1}
+  .trajectory-list article::before{z-index:2}
+  /* desliga o spotlight antigo duplicado do Sobre */
+  .feature-card::before{opacity:0!important}
+  .feature-card::after,.project::after,.browser-frame::after,
+  .kpi-row article::after,.skill-row::after,.trajectory-list article::after,
+  .command-box::after,.cert-row::after,.faq-item::after,.contact-form::after,
+  .chips span::after,.tags span::after,.segmented::after,.dropdown::after,
+  .button::after,button::after{
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    opacity:0;transition:opacity .35s ease;
+    background:radial-gradient(var(--glow-size) circle at var(--glow-x,50%) var(--glow-y,50%),
+      rgba(168,196,255,.42),rgba(77,104,255,.24) 34%,rgba(43,68,231,.10) 55%,transparent 72%);
+  }
+  .feature-card:hover::after,.project:hover::after,.browser-frame:hover::after,
+  .kpi-row article:hover::after,.skill-row:hover::after,
+  .trajectory-list article:hover::after,.command-box:hover::after,
+  .cert-row:hover::after,.faq-item:hover::after,.contact-form:hover::after,
+  .chips span:hover::after,.tags span:hover::after,.segmented:hover::after,
+  .dropdown:hover::after,.button:hover::after,button:hover::after{opacity:1}
+  /* borda acende junto, no filete editorial */
+  .feature-card:hover,.project:hover,.browser-frame:hover,.kpi-row article:hover,
+  .skill-row:hover,.command-box:hover,.cert-row:hover,.faq-item:hover,
+  .contact-form:hover,.chips span:hover,.tags span:hover,.segmented:hover,
+  .dropdown:hover,.button:hover,button:hover{
+    border-color:rgba(168,196,255,.85)!important;
+    box-shadow:0 0 0 1px rgba(140,162,255,.35),0 0 30px rgba(77,104,255,.38)!important;
+  }
+  .trajectory-list article:hover{border-left-color:#a8c4ff}
+  /* símbolos animados do footer removidos */
+  .footer-emblems{display:none!important;animation:none!important}
+}
+.footer-emblems{display:none!important;animation:none!important}
