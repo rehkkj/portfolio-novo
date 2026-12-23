@@ -618,3 +618,9 @@ html, body { overflow-x: clip; }
   .cert-row { grid-template-columns: 1fr auto; gap: .4rem 1rem; }
   .cert-row span:nth-child(2) { display: none; }
 }
+
+/* Hover dos cards: volta ao zoom suave anterior (sem glitch) */
+.feature-card img, .project-media img { transition: transform .55s cubic-bezier(.22,1,.36,1), filter .4s ease; }
+.feature-card:hover img { transform: scale(1.045) !important; filter: none; box-shadow: none; }
+.project:hover .project-media { box-shadow: none; }
+.project:hover .project-media img { transform: scale(1.035) !important; filter: grayscale(0); }
