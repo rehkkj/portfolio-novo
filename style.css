@@ -405,3 +405,102 @@ footer{border-top:1px solid var(--line2);background:linear-gradient(180deg,#0a0f
   .reveal{opacity:1;transform:none}
   .hero h1 .word>span{transform:none}
 }
+
+
+/* ===== v32: sem logo + mobile de verdade (360–430px) ===== */
+.brand-name{white-space:nowrap}
+html,body{overflow-x:clip;max-width:100%}
+.sheet{max-width:100%}
+img,svg,canvas,video{max-width:100%}
+h1,h2,h3,p,a,span,strong,code{overflow-wrap:break-word}
+@media(max-width:700px){
+  :root{--frame:5px}
+  .announcement{padding:8px 10px;font-size:10px;gap:8px;text-align:center}
+  .announcement span{display:block}
+  .site-header{top:var(--frame);gap:10px;padding:12px 14px}
+  .site-header.scrolled{padding-top:10px;padding-bottom:10px}
+  .brand-name{display:block;font-size:13px;letter-spacing:.16em}
+  .header-actions{margin-left:auto;gap:8px}
+  .header-actions .button-small{padding:10px 16px;min-height:44px}
+  .menu-button{width:46px;height:46px;flex:none}
+  .menu-overlay{inset:var(--frame);padding:20px 18px}
+  .menu-links a{padding:13px 8px;font-size:19px;min-height:48px}
+  .menu-group-title{padding:18px 4px;min-height:52px}
+  .hero{padding:44px 18px 48px}
+  .hero::after{width:340px;height:340px;right:-150px;top:-140px}
+  .hero-god{width:150px;right:-24px;top:8px;opacity:.28}
+  .eyebrow{font-size:10.5px;letter-spacing:.22em;line-height:1.7}
+  .hero h1{font-size:clamp(34px,10.5vw,44px);line-height:1.08;margin:16px 0 18px}
+  .hero-subtitle{font-size:16px}
+  .hero-actions{gap:14px;margin-top:26px}
+  .hero-actions .button{min-height:50px;padding:14px 22px}
+  .browser-frame{margin-top:40px;border-radius:16px;transform:none}
+  .browser-url{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62vw}
+  .dashboard-main{padding:18px 14px}
+  .dashboard-head h2{font-size:24px}
+  .kpi-row{grid-template-columns:1fr;gap:10px}
+  .kpi-row strong{font-size:28px}
+  .marquee{transform:none}
+  .section,.trajectory{padding:52px 18px}
+  .section-head{margin-bottom:34px}
+  .section-head h2,.contact-copy h2{font-size:clamp(28px,8.5vw,38px)}
+  .section-head p,.contact-copy p{font-size:16px}
+  #projetos .section-head,#certificados .section-head{text-align:left;margin-left:0}
+  .feature-grid{grid-template-columns:1fr;gap:16px}
+  .feature-card{padding:22px 18px}
+  .feature-card:nth-child(n){transform:none}
+  .montage{gap:8px;margin-top:18px}
+  .montage img{height:140px}
+  .project-list{gap:18px}
+  .project{grid-template-columns:1fr;gap:18px;padding:16px;border-radius:18px}
+  .project:nth-child(even){grid-template-columns:1fr}
+  .project:nth-child(even) .project-media{order:0}
+  .project-media,.project-media img{min-height:0}
+  .project-media img{height:auto;aspect-ratio:16/10}
+  .project-generated{padding:28px 16px;min-height:200px}
+  .project-copy h3{font-size:25px}
+  .project-links{display:flex;flex-wrap:wrap;gap:10px 18px}
+  .project-links a,.project-copy>a{display:inline-flex;align-items:center;min-height:44px;margin-right:0}
+  .tags span{padding:8px 12px}
+  .chips{gap:8px}
+  .chips span{padding:9px 14px;font-size:14px;animation:none}
+  .panorama{height:190px;border-radius:16px;margin-bottom:34px}
+  .segmented{display:flex;width:100%}
+  .segmented button{flex:1;padding:12px 6px;min-height:48px;font-size:14px}
+  .skill-row{grid-template-columns:1fr;gap:8px;padding:16px}
+  .skill-bar{width:100%}
+  .trajectory-list article{padding-left:20px}
+  .trajectory-list h3{font-size:23px}
+  .trajectory-art{position:static}
+  .trajectory-art img{height:300px}
+  .command-box{padding:16px;margin-top:36px}
+  .command-box code{font-size:13px;word-break:break-all}
+  .command-box button{min-height:48px;width:100%}
+  .cert-row{grid-template-columns:1fr;gap:3px;padding:15px 4px}
+  .cert-row:hover{padding-left:4px}
+  .faq-watermark{font-size:110px;top:150px;right:-24px;opacity:.6}
+  .faq-item button{padding:17px 16px;font-size:16px;min-height:56px}
+  .faq-item p{padding:0 16px 18px}
+  .contact-section{grid-template-columns:1fr;gap:28px}
+  .contact-links a{display:flex;align-items:center;min-height:48px;font-size:16px;word-break:break-all}
+  .contact-form{padding:20px 16px}
+  .contact-form input,.contact-form textarea{font-size:16px;padding:14px}
+  .contact-form .button{width:100%;justify-content:center;min-height:52px}
+  .footer-transition{padding:16px 18px;letter-spacing:.18em;flex-wrap:wrap}
+  .footer-grid{grid-template-columns:1fr;gap:26px;padding:34px 18px}
+  .footer-grid a{display:flex;align-items:center;min-height:40px}
+  .footer-art{height:230px}
+  .footer-art span{font-size:clamp(26px,9vw,40px);white-space:normal;padding:0 10px}
+  .footer-bottom{padding:16px 18px;font-size:13px}
+  /* animações leves no celular */
+  .cursor-glow{display:none}
+  .reveal{transform:translateY(22px);transition-duration:.6s}
+  .reveal.from-left,.reveal.from-right{transform:translateY(22px)}
+  .feature-card.reveal:nth-child(n).in{transform:none}
+}
+@media(max-width:380px){
+  .brand-name{font-size:12px;letter-spacing:.12em}
+  .header-actions .button-small{padding:10px 12px;font-size:13px}
+  .hero h1{font-size:33px}
+  .montage img{height:118px}
+}
