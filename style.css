@@ -513,3 +513,40 @@ h1,h2,h3,p,a,span,strong,code{overflow-wrap:break-word}
 .reveal,.js .reveal,.reveal.out,.js .reveal.out{opacity:1!important;transform:none!important;visibility:visible!important}
 .js .hero h1 .word>span,.hero h1 .word>span{transform:none!important}
 .chart-area,.chart-card circle{opacity:1!important}
+
+/* ===== v35 — Editorial clássico em gravura azul =====
+   Documento antigo premium: cantos retos, linhas finas duplas,
+   serifada forte, números romanos, hachura. Nada de card redondinho. */
+*{border-radius:0!important}
+:root{--ink:#e8ecff;--paper:#0a0f30;--rule:rgba(150,168,255,.45);--rule-soft:rgba(150,168,255,.18);--accent:#4d63ff}
+body{background:#05082b;background-image:repeating-linear-gradient(0deg,rgba(120,140,255,.025) 0 1px,transparent 1px 4px)}
+.sheet{border:1px solid var(--rule);outline:3px double var(--rule-soft);outline-offset:-9px;background:linear-gradient(180deg,#0b1136,#080d2c)}
+h1,h2,h3,.section-head h2,.hero h1{font-family:"Playfair Display",Georgia,serif!important;font-weight:600;letter-spacing:.01em;text-transform:none}
+.eyebrow,.feature-number,.nav-links a,.menu-links a,.button,.tags li,.segmented button{font-family:Cinzel,serif!important;letter-spacing:.22em;text-transform:uppercase}
+p,li,td,.faq-item p{font-family:"Playfair Display",Georgia,serif;font-size:1.06em;line-height:1.65}
+.section{border-top:1px solid var(--rule);position:relative}
+.section::before{content:"";position:absolute;top:3px;left:0;right:0;border-top:1px solid var(--rule-soft)}
+.section-head{border-bottom:3px double var(--rule);padding-bottom:1.1rem}
+.section-head .eyebrow::before{font-family:Cinzel,serif;color:#8ca2ff}
+#sobre .section-head .eyebrow::before{content:"Capítulo I · "}
+#projetos .section-head .eyebrow::before{content:"Capítulo II · "}
+#habilidades .section-head .eyebrow::before{content:"Capítulo III · "}
+#trajetoria .section-head .eyebrow::before{content:"Capítulo IV · "}
+#certificados .section-head .eyebrow::before{content:"Capítulo V · "}
+#faq .section-head .eyebrow::before{content:"Capítulo VI · "}
+#contato .section-head .eyebrow::before{content:"Capítulo VII · "}
+.feature-card,.project,.faq-item,.cert-row,.skill-table,.panorama,.montage img,.project-media img{border:1px solid var(--rule-soft)!important;box-shadow:none!important;background:rgba(10,16,52,.55)}
+.feature-card{border-top:3px double var(--rule)!important}
+.button{border:1px solid var(--rule)!important;background:transparent!important;color:var(--ink)!important;padding:.95em 1.6em}
+.button:hover{background:var(--accent)!important;color:#fff!important}
+.tags li{border:1px solid var(--rule-soft);background:transparent;padding:.35em .8em;font-size:.62rem}
+.site-header{border-bottom:3px double var(--rule);backdrop-filter:none}
+.hero h1{font-size:clamp(2.6rem,7vw,5.6rem);line-height:1.04}
+.hero .lead::first-letter{font-family:"Playfair Display",serif;font-size:3.2em;float:left;line-height:.85;padding:.04em .12em 0 0;color:#8ca2ff}
+img{filter:none}
+.montage img,.panorama img,.trajectory-art img{outline:1px solid var(--rule-soft);outline-offset:5px}
+.faq-item{border-left:3px double var(--rule)!important}
+footer{border-top:3px double var(--rule)}
+/* conteúdo sempre visível */
+.reveal,.js .reveal,.reveal.out{opacity:1!important;transform:none!important;visibility:visible!important}
+@media(max-width:640px){.sheet{outline-offset:-5px}h1,h2{line-height:1.12}.section-head{padding-bottom:.8rem}}
