@@ -674,3 +674,20 @@ a{transition:color .25s,opacity .25s}
 
 /* Prints dos projetos: cores originais, sem filtro */
 .project-media img{filter:none !important}
+
+/* ===== Imersivo estilo Hermes: margem pequena + frame azul + scroll customizado ===== */
+:root{--frame:clamp(6px,.7vw,11px)}
+html{background:#04061f;scrollbar-width:thin;scrollbar-color:#2b44ff #04061f}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#04061f;border-left:1px solid rgba(63,92,255,.35)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#3f5cff,#1d2fd6);border:2px solid #04061f;border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#6d84ff,#2b44ff)}
+::-webkit-scrollbar-corner{background:#04061f}
+body{padding:var(--frame);background:radial-gradient(120% 60% at 50% 0%,#0a1160 0%,#04061f 55%)}
+.sheet{max-width:none;border:1px solid rgba(90,118,255,.6);box-shadow:0 0 0 1px rgba(29,47,214,.35),0 0 42px rgba(29,47,214,.28);overflow:clip}
+.site-header{max-width:none}
+.site-header.compact{top:var(--frame);width:calc(100% - 2*var(--frame))}
+.menu-overlay{inset:var(--frame);border:1px solid rgba(140,162,255,.5)}
+.scroll-progress{top:var(--frame);left:var(--frame);max-width:calc(100% - 2*var(--frame));background:linear-gradient(90deg,#3f5cff,#8ca2ff);box-shadow:0 0 12px rgba(63,92,255,.8)}
+.hero{min-height:calc(100svh - 2*var(--frame))}
+@media(max-width:680px){:root{--frame:5px}::-webkit-scrollbar{width:6px}}
