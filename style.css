@@ -1229,3 +1229,50 @@ footer{position:relative;z-index:5;margin-top:-34svh;
   .intro-art-sticky>img{transform:none}
 }
 .intro-art-sticky em{animation:none}
+
+/* ===== v60 — Introdução de verdade, distinta do epílogo =====
+   O epílogo é assinatura discreta centrada na base com moldura dupla.
+   A abertura é cartão de título: sem moldura, nome grande alinhado à
+   esquerda, especialidades em chips, entrada animada em cascata ao
+   carregar, convite pra rolar com linha pulsante e barrinha de
+   progresso na borda inferior conforme rola. */
+.intro-art-frame{display:none}
+.intro-art-sticky::after{background:
+  linear-gradient(90deg,rgba(5,8,43,.78),rgba(5,8,43,.25) 55%,transparent 80%),
+  linear-gradient(180deg,rgba(5,8,43,.55),transparent 28%,transparent 52%,rgba(5,8,43,.94));
+  opacity:1}
+.intro-art-sticky::before{content:"";position:absolute;left:0;bottom:0;z-index:4;
+  height:2px;width:100%;transform-origin:left;transform:scaleX(var(--intro-p,0));
+  background:linear-gradient(90deg,#5f7bff,#c9d6ff);opacity:.9}
+@keyframes introRise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+.intro-art-sticky small{top:calc(clamp(14px,2.4vw,30px) + 14px);left:clamp(22px,5vw,64px);
+  right:auto;text-align:left;text-indent:0;
+  animation:introRise .9s var(--ease) .15s backwards}
+.intro-art-sticky span{left:clamp(22px,5vw,64px);right:auto;bottom:27vh;padding:0;
+  justify-content:flex-start;text-align:left;white-space:normal;
+  font-size:clamp(34px,6.2vw,76px);line-height:1.08;letter-spacing:.14em;text-indent:0;
+  color:rgba(238,240,255,.96);text-shadow:0 8px 54px rgba(2,4,20,.9);
+  animation:introRise 1s var(--ease) .35s backwards}
+.intro-art-sticky span::before,.intro-art-sticky span::after{display:none}
+.intro-meta{left:clamp(22px,5vw,64px);right:auto;bottom:19.5vh;justify-content:flex-start;
+  flex-wrap:wrap;gap:10px;padding-right:22px;
+  animation:introRise 1s var(--ease) .6s backwards}
+.intro-meta i{border:1px solid rgba(174,191,255,.45);padding:8px 14px 8px calc(14px + .32em);
+  letter-spacing:.32em;text-indent:0;background:rgba(5,8,43,.38);backdrop-filter:blur(3px)}
+.intro-art-sticky em{left:clamp(22px,5vw,64px);right:auto;bottom:11vh;text-align:left;text-indent:0;
+  display:flex;align-items:center;gap:16px;
+  animation:introRise 1s var(--ease) .85s backwards}
+.intro-art-sticky em::after{content:"";width:64px;height:1px;flex:none;
+  background:linear-gradient(90deg,rgba(174,191,255,.85),transparent);
+  animation:introLine 2.2s ease-in-out infinite;transform-origin:left}
+@keyframes introLine{0%,100%{transform:scaleX(.45);opacity:.5}50%{transform:scaleX(1);opacity:1}}
+@media(max-width:640px){
+  .intro-art-sticky span{bottom:30vh;font-size:clamp(32px,10.5vw,46px);letter-spacing:.1em}
+  .intro-meta{bottom:20vh}
+  .intro-meta i{padding:7px 10px 7px calc(10px + .24em);letter-spacing:.24em;font-size:10px}
+  .intro-art-sticky em{bottom:12vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .intro-art-sticky small,.intro-art-sticky span,.intro-meta,.intro-art-sticky em,
+  .intro-art-sticky em::after{animation:none}
+}
