@@ -64,7 +64,12 @@
   const px = [];
   $$("[data-speed]").forEach(el => px.push({ el, f: +el.dataset.speed / 1000, base: 1.18 }));
   $$(".trajectory-art img, .footer-art img, .project-media img, .hero-god").forEach(el =>
-    px.push({ el, f: 0.045, base: 1.12 }));
+    px.push({ el, f: 0.06, base: 1.14 }));
+  $$('img[src*="imgs/gravura/"]').forEach(el => {
+    if (el.classList.contains("panorama") || el.hasAttribute("data-speed")) return;
+    if (px.some(p => p.el === el)) return;
+    px.push({ el, f: 0.06, base: 1.14 });
+  });
   const watermark = $(".faq-watermark");
   /* Divisórias do tema (panorâmicas): parallax pelo object-position,
      a imagem desliza dentro da moldura ao descer a página. */
@@ -89,7 +94,7 @@
       const r = el.getBoundingClientRect();
       if (r.bottom < -80 || r.top > vh + 80) continue;
       const p = (r.top + r.height / 2 - vh / 2) / vh; /* -0.5..0.5 aprox. */
-      const y = Math.max(0, Math.min(100, base + p * 26));
+      const y = Math.max(0, Math.min(100, base + p * 36));
       el.style.objectPosition = `center ${y.toFixed(1)}%`;
     }
     if (watermark) {
@@ -297,7 +302,7 @@
   const renderSkills = key => {
     table.innerHTML = skills[key].map(([name, desc, pct], i) =>
       `<div class="skill-row" style="animation-delay:${i * 80}ms"><strong>${name}</strong><p>${desc}</p>
-       <span class="skill-bar"><i data-w="${pct}"></i></span></div>`).join("");
+       <span class="skill-bar"><i data-w="${pct}" style="width:${pct}%"></i></span></div>`).join("");
     requestAnimationFrame(() => requestAnimationFrame(() =>
       $$(".skill-bar i", table).forEach(b => b.style.width = b.dataset.w + "%")));
   };
