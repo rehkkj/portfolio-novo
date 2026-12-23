@@ -537,3 +537,4 @@ html[data-theme="dark"] .footer-emblems { color: var(--lilac); }
   background: radial-gradient(ellipse at center, rgba(46,16,101,.42), rgba(46,16,101,.08) 62%, transparent 78%);
 }
 .footer-art span { color: rgba(255,255,255,.58); bottom: .14em; }
+.scroll-zoom { opacity: 1 !important; }

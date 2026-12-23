@@ -205,9 +205,9 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     card.classList.add(index % 2 ? "reveal-right" : "reveal-left");
     card.style.transitionDelay = `${(index % 3) * 110}ms`;
   });
+  /* Imagens nunca dependem de revelação para aparecer: só ganham parallax. */
   document.querySelectorAll(".feature-card img, .project-media, .panorama, .trajectory-art")
-    .forEach((element) => element.classList.add("reveal", "reveal-clip"));
-  document.querySelectorAll(".reveal-clip").forEach((element) => revealObserver.observe(element));
+    .forEach((element) => element.classList.add("scroll-zoom"));
 
   const parallaxItems = [
     { element: document.querySelector(".hero-god"), speed: 0.08, base: "scale(1.08)" },
