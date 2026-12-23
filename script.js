@@ -28,7 +28,7 @@
   } else if (h1) $(".hero").classList.add("in");
 
   /* Reveal com variantes + stagger automático + saída suave */
-  const variants = ["from-left", "from-right", "zoom", "tilt", ""];
+  const variants = ["from-left", "from-right", "zoom", "tilt"];
   $$(".reveal").forEach((el, i) => {
     if (!el.closest(".hero")) el.classList.add(variants[i % variants.length]);
     el.style.setProperty("--rd", `${(i % 4) * 90}ms`);
@@ -137,7 +137,7 @@
      Intensidade cai conforme o cursor afasta da borda mais próxima
      (encostado = 1, a ~130px para dentro = 0). Também acende ao se
      aproximar por fora, antes de entrar no card/botão. */
-  if (fine && !reduced) {
+  if (!reduced) {
     const glowTargets = [
       ".feature-card", ".project", ".browser-frame", ".kpi-row article",
       ".skill-row", ".trajectory-list article", ".command-box", ".cert-row",
@@ -167,6 +167,7 @@
       });
     };
     addEventListener("pointermove", e => {
+      if (e.pointerType && e.pointerType !== "mouse") return;
       lastMove = { x: e.clientX, y: e.clientY };
       if (!glowRaf) glowRaf = requestAnimationFrame(applyGlow);
     }, { passive: true });
@@ -206,6 +207,26 @@
     });
     frame.addEventListener("pointerleave", () => frame.style.transform = "");
   }
+
+
+  /* Microinterações v39: ripple em todo botão + tilt sutil nos cards */
+  $$("button").forEach(btn => btn.addEventListener("click", e => {
+    if (reduced) return;
+    const r = btn.getBoundingClientRect(), rip = document.createElement("span");
+    rip.className = "ripple";
+    const size = Math.max(r.width, r.height);
+    rip.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
+    if (getComputedStyle(btn).position === "static") btn.style.position = "relative";
+    btn.appendChild(rip); setTimeout(() => rip.remove(), 700);
+  }));
+  if (fine && !reduced) $$(".feature-card,.project").forEach(card => {
+    card.addEventListener("pointermove", e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = `perspective(1100px) rotateY(${(x * 2.4).toFixed(2)}deg) rotateX(${(-y * 2.4).toFixed(2)}deg)`;
+    });
+    card.addEventListener("pointerleave", () => card.style.transform = "");
+  });
 
   /* Menu mobile */
   const overlay = $("#menuOverlay"), menuBtn = $("#menuButton");
