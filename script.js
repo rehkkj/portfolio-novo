@@ -21,7 +21,6 @@ const SKILLS = {
     ["GitHub", "repositórios e versionamento"],
     ["SharePoint", "fontes e documentos corporativos"],
     ["ETL", "preparação de dados para BI"],
-    ["Databricks", "estudos de Lakehouse e Spark"],
   ],
 };
 
