@@ -233,7 +233,7 @@ setTimeout(() => {
 (function premiumFx(){
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const bar=document.createElement("div");bar.className="scroll-progress";document.body.appendChild(bar);
-  const targets=document.querySelectorAll(".panorama,.trajectory-art img,.footer-art img,.section-head");
+  const targets=document.querySelectorAll(".panorama,.trajectory-art img,.footer-art img");
   let ticking=false;
   function update(){
     const max=document.documentElement.scrollHeight-innerHeight;
