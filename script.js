@@ -30,8 +30,7 @@ const menuButton = document.getElementById("menuButton");
 const menuClose = document.getElementById("menuClose");
 
 function updateHeader() {
-  const nearEnd = window.scrollY + window.innerHeight > document.documentElement.scrollHeight - 420;
-  header.classList.toggle("compact", window.scrollY > window.innerHeight * 1.5 && !nearEnd);
+  header.classList.toggle("compact", window.scrollY > 40);
 }
 window.addEventListener("scroll", updateHeader, { passive: true });
 updateHeader();
