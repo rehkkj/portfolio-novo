@@ -665,3 +665,9 @@ a{transition:color .25s,opacity .25s}
 .montage img:nth-child(2){margin-top:2.2rem}
 .feature-card:hover .montage img{filter:saturate(1.08) contrast(1.05)}
 .project-media img,.project:hover .project-media img{filter:grayscale(.3) sepia(.4) hue-rotate(195deg) saturate(1.6) contrast(1.05)}
+
+/* Footer: montagem azul em alta qualidade, nome legível */
+.footer-art{position:relative;overflow:hidden;background:#05082b}
+.footer-art img{width:100%;max-width:1920px;height:clamp(340px,52vw,620px);object-fit:cover;object-position:center 38%;opacity:1;filter:saturate(1.08) contrast(1.04);margin-inline:auto}
+.footer-art::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(180deg,transparent,rgba(4,7,38,.82));pointer-events:none}
+.footer-art span{z-index:2;color:#eef0ff;text-shadow:0 4px 34px rgba(4,7,38,.9),0 1px 0 rgba(4,7,38,.8)}
