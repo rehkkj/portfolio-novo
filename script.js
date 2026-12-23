@@ -133,32 +133,48 @@
     })();
   }
 
-  /* Brilho azul que segue o mouse em todos os cards e botões.
-     Delegação: cobre também linhas criadas depois (habilidades) e
-     acende o card pai junto quando o mouse está num botão dentro dele. */
+  /* Border spotlight: só o trecho da borda perto do mouse acende.
+     Intensidade cai conforme o cursor afasta da borda mais próxima
+     (encostado = 1, a ~130px para dentro = 0). Também acende ao se
+     aproximar por fora, antes de entrar no card/botão. */
   if (fine && !reduced) {
-    const glow = document.createElement("div");
-    glow.className = "cursor-glow";
-    document.body.appendChild(glow);
     const glowTargets = [
       ".feature-card", ".project", ".browser-frame", ".kpi-row article",
       ".skill-row", ".trajectory-list article", ".command-box", ".cert-row",
       ".faq-item", ".contact-form", ".chips span", ".tags span",
       ".segmented", ".dropdown", ".button", "button"
     ].join(",");
-    addEventListener("pointermove", e => {
-      glow.style.left = e.clientX + "px";
-      glow.style.top = e.clientY + "px";
-      let el = e.target;
-      while (el && el !== document.body) {
-        if (el.matches && el.matches(glowTargets)) {
-          const r = el.getBoundingClientRect();
-          el.style.setProperty("--glow-x", (e.clientX - r.left) + "px");
-          el.style.setProperty("--glow-y", (e.clientY - r.top) + "px");
+    let glowRaf = 0, lastMove = null;
+    const applyGlow = () => {
+      glowRaf = 0;
+      if (!lastMove) return;
+      const { x, y } = lastMove;
+      document.querySelectorAll(glowTargets).forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (!r.width || x < r.left - 90 || x > r.right + 90 ||
+            y < r.top - 90 || y > r.bottom + 90) {
+          if (el.style.getPropertyValue("--glow-o") !== "0")
+            el.style.setProperty("--glow-o", "0");
+          return;
         }
-        el = el.parentElement;
-      }
+        const lx = x - r.left, ly = y - r.top;
+        /* distância até a borda: negativa fora, positiva dentro */
+        const dist = Math.min(lx, ly, r.width - lx, r.height - ly);
+        const o = Math.max(0, Math.min(1, 1 - Math.abs(dist) / 130));
+        el.style.setProperty("--glow-x", lx + "px");
+        el.style.setProperty("--glow-y", ly + "px");
+        el.style.setProperty("--glow-o", o.toFixed(3));
+      });
+    };
+    addEventListener("pointermove", e => {
+      lastMove = { x: e.clientX, y: e.clientY };
+      if (!glowRaf) glowRaf = requestAnimationFrame(applyGlow);
     }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", () => {
+      lastMove = null;
+      document.querySelectorAll(glowTargets).forEach(el =>
+        el.style.setProperty("--glow-o", "0"));
+    });
   }
 
   /* Botões magnéticos + ripple */

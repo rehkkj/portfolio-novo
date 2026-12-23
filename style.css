@@ -629,3 +629,42 @@ footer{border-top:3px double var(--rule)}
   aspect-ratio:1/1;background-color:transparent;
   filter:drop-shadow(0 0 18px rgba(77,104,255,.45));
 }
+
+
+/* ===== v38 — Border spotlight: brilho SÓ no trecho da borda perto do mouse =====
+   Substitui o halo interno da v36: o interior do card/botão não acende.
+   A máscara recorta o gradiente para uma faixa de ~1,5px na borda; a
+   intensidade (--glow-o, calculada no JS pela distância até a borda mais
+   próxima) é máxima encostado na borda e some ao afastar para o centro. */
+.cursor-glow{display:none!important}
+@media (hover:hover) and (pointer:fine){
+  .feature-card::after,.project::after,.browser-frame::after,
+  .kpi-row article::after,.skill-row::after,.trajectory-list article::after,
+  .command-box::after,.cert-row::after,.faq-item::after,.contact-form::after,
+  .chips span::after,.tags span::after,.segmented::after,.dropdown::after,
+  .button::after,button::after{
+    inset:-1px;z-index:3;padding:1.5px;border-radius:inherit;
+    opacity:var(--glow-o,0);transition:opacity .25s ease;
+    background:radial-gradient(150px circle at var(--glow-x,50%) var(--glow-y,50%),
+      rgba(220,232,255,1),rgba(140,175,255,.85) 32%,rgba(77,104,255,.35) 58%,transparent 75%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+            mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+            mask-composite:exclude;
+    filter:drop-shadow(0 0 6px rgba(120,155,255,.75));
+  }
+  .button::after,button::after,.chips span::after,.tags span::after{
+    background:radial-gradient(90px circle at var(--glow-x,50%) var(--glow-y,50%),
+      rgba(220,232,255,1),rgba(140,175,255,.85) 32%,rgba(77,104,255,.35) 58%,transparent 75%);
+  }
+  /* nada de card inteiro aceso: sem troca de cor da borda toda, sem sombra geral */
+  .feature-card:hover,.project:hover,.browser-frame:hover,.kpi-row article:hover,
+  .skill-row:hover,.command-box:hover,.cert-row:hover,.faq-item:hover,
+  .contact-form:hover,.chips span:hover,.tags span:hover,.segmented:hover,
+  .dropdown:hover,.button:hover,button:hover{
+    border-color:var(--rule)!important;box-shadow:none!important;
+  }
+}
+@media (hover:hover) and (pointer:fine){
+  .button:hover{background:transparent!important;color:var(--ink)!important}
+}
