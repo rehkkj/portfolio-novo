@@ -63,7 +63,7 @@
   /* Parallax: imagens, panoramas, watermark, footer — um rAF só */
   const px = [];
   $$("[data-speed]").forEach(el => px.push({ el, f: +el.dataset.speed / 1000, base: 1.18 }));
-  $$(".panorama, .trajectory-art img, .footer-art img, .project-media img").forEach(el =>
+  $$(".trajectory-art img, .footer-art img, .project-media img").forEach(el =>
     px.push({ el, f: 0.045, base: 1.12 }));
   const watermark = $(".faq-watermark");
   let ticking = false;

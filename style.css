@@ -604,3 +604,28 @@ footer{border-top:3px double var(--rule)}
   .footer-emblems{display:none!important;animation:none!important}
 }
 .footer-emblems{display:none!important;animation:none!important}
+
+
+/* ===== v37 — Panorâmicas sem estourar + ícone circular de verdade =====
+   As gravuras têm no máximo 850px de largura: a faixa nunca passa disso
+   (sem ampliar além do natural), altura menor, sem parallax/scale e sem
+   listras por cima. A estátua (474×850, vertical) vira painel retrato
+   emoldurado em vez de faixa larga forçada. */
+.panorama{
+  display:block;width:min(850px,100%);height:clamp(190px,28vw,320px);
+  margin-inline:auto;object-fit:cover;object-position:center;
+  image-rendering:auto;filter:none!important;transform:none!important;
+  outline:1px solid var(--rule-soft);outline-offset:6px;
+}
+.panorama-portrait{width:min(474px,100%);height:clamp(320px,52vw,440px)}
+@media(max-width:640px){
+  .panorama{height:200px;outline-offset:4px}
+  .panorama-portrait{height:340px}
+}
+/* OmniVisual: o anel é círculo de verdade, sem quadrado sobrando
+   (o border-radius:0 editorial tinha quadrado o donut) */
+.donut{
+  border-radius:50%!important;clip-path:circle(50% at 50% 50%);
+  aspect-ratio:1/1;background-color:transparent;
+  filter:drop-shadow(0 0 18px rgba(77,104,255,.45));
+}
