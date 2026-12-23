@@ -210,7 +210,7 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   document.querySelectorAll(".reveal-clip").forEach((element) => revealObserver.observe(element));
 
   const parallaxItems = [
-    { element: document.querySelector(".hero-god"), speed: 0.16, base: "translateX(-50%)" },
+    { element: document.querySelector(".hero-god"), speed: 0.08, base: "scale(1.08)" },
     { element: document.querySelector(".browser-frame"), speed: -0.045, base: "" },
     { element: document.querySelector(".panorama"), speed: 0.05, base: "" },
     { element: document.querySelector(".trajectory-art img"), speed: 0.07, base: "" },
