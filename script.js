@@ -187,3 +187,23 @@ setTimeout(() => {
     if (rect.top < window.innerHeight * 1.5) element.classList.add("visible");
   });
 }, 2500);
+
+/* Parallax do fundo do hero: a ilustração sobe a ~2/3 da velocidade do conteúdo */
+(function heroParallax() {
+  const god = document.querySelector(".hero-god");
+  const canvas = document.getElementById("ditherCanvas");
+  const hero = document.querySelector(".hero");
+  if (!god || !hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const y = Math.min(window.scrollY, hero.offsetHeight);
+    const shift = `translateY(${y * 0.34}px)`;
+    god.style.transform = shift;
+    if (canvas) canvas.style.transform = shift;
+  }
+  window.addEventListener("scroll", () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+})();

@@ -624,3 +624,7 @@ html, body { overflow-x: clip; }
 .feature-card:hover img { transform: scale(1.045) !important; filter: none; box-shadow: none; }
 .project:hover .project-media { box-shadow: none; }
 .project:hover .project-media img { transform: scale(1.035) !important; filter: grayscale(0); }
+
+/* Parallax do fundo do hero (igual à referência: fundo a ~2/3 da velocidade) */
+.hero-god { scale: 1.18; }
+#ditherCanvas { will-change: transform; }
