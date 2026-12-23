@@ -680,3 +680,12 @@ html[data-preset="preto-branco"][data-theme="dark"] { --bg: #0a0a0a; --surface: 
 .preset-picker button[data-preset-btn="preto-branco"] { background: linear-gradient(90deg, #171717 50%, #fafafa 50%); }
 .preset-picker button.active { outline: 2px solid currentColor; outline-offset: 2px; }
 @media (max-width: 640px) { .preset-picker button { width: 14px; height: 14px; } }
+
+/* Efeito gravura duotônica: contraste + encaixe das imagens dos deuses */
+.hero-god { opacity: .5; mix-blend-mode: luminosity; }
+.feature-card img, .panorama, .trajectory-art img, .footer-art img {
+  filter: var(--god-filter) contrast(1.14) brightness(1.03);
+  object-position: center 24%;
+}
+.panorama { object-position: center 30%; }
+.footer-art img { object-position: center 16%; }
