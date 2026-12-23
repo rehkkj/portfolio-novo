@@ -762,3 +762,11 @@ a:hover{color:#c3ccff}
 .kpi-row span,.chart-title small{color:#a9b4ea}
 .grid-lines path{stroke:rgba(140,162,255,.18)}
 .chart-card circle{fill:#0d1338;stroke:#3f5cff}
+
+/* v30: hero discreto + cards sem hover */
+.hero{background:radial-gradient(900px 520px at 82% 18%,rgba(43,68,255,.32),transparent 60%),linear-gradient(160deg,#0c1448,#060a2c 72%) !important}
+.hero-god{scale:1 !important;animation:none !important;opacity:.34 !important;mix-blend-mode:screen;object-fit:contain !important;object-position:right center;width:min(560px,46vw) !important;height:88% !important;right:1.5% !important;left:auto !important;top:6% !important;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 98%);mask-image:radial-gradient(closest-side,#000 55%,transparent 98%)}
+.hero::after{background:linear-gradient(90deg,rgba(6,10,44,.88),rgba(6,10,44,.35) 55%,transparent) !important}
+@media(max-width:760px){.hero-god{width:78vw !important;opacity:.22 !important;right:-18% !important}}
+.feature-card:hover,.project:hover{transform:none !important;box-shadow:none !important;border-color:rgba(140,162,255,.24) !important}
+.feature-card:hover img,.project:hover .project-media img,.feature-card:hover .montage img{transform:none !important;filter:none !important;box-shadow:none !important}
