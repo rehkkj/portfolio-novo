@@ -71,7 +71,8 @@ a{color:inherit}
 .desktop-nav>a::after,.nav-item>a::after{content:"";position:absolute;left:0;bottom:2px;height:2px;width:100%;
   background:linear-gradient(90deg,var(--accent2),var(--sky));transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
 .desktop-nav>a:hover,.nav-item>a:hover,.desktop-nav>a.active,.nav-item>a.active{color:#fff}
-.desktop-nav>a:hover::after,.nav-item>a:hover::after,.desktop-nav>a.active::after{transform:scaleX(1);transform-origin:left}
+.desktop-nav>a:hover::after,.nav-item>a:hover::after,.desktop-nav>a.active::after,.nav-item>a.active::after{transform:scaleX(1);transform-origin:left}
+.header-actions .button.active{box-shadow:0 0 0 2px var(--sky),0 0 18px rgba(90,140,255,.55)}
 .nav-item{position:relative}
 .dropdown{position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,8px);min-width:230px;
   background:rgba(13,20,64,.97);border:1px solid var(--line);border-radius:14px;padding:8px;

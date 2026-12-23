@@ -256,18 +256,22 @@
     t.addEventListener("click", () => t.parentElement.classList.toggle("open")));
   addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
-  /* Scroll-spy na navegação */
-  const spy = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      $$(".desktop-nav a").forEach(a =>
-        a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+  /* Scroll-spy na navegação: a linha acompanha a seção visível */
+  const spyIds = ["sobre", "projetos", "habilidades", "trajetoria", "certificados", "contato"];
+  const spyLinks = $$(".desktop-nav > a, .nav-item > a, .header-actions a[href^='#']");
+  const updateSpy = () => {
+    const mark = scrollY + innerHeight * 0.4;
+    let current = "";
+    spyIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top + scrollY <= mark) current = id;
     });
-  }, { rootMargin: "-40% 0px -55% 0px" });
-  ["sobre", "projetos", "habilidades", "trajetoria", "faq"].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) spy.observe(el);
-  });
+    spyLinks.forEach(a =>
+      a.classList.toggle("active", a.getAttribute("href") === "#" + current));
+  };
+  addEventListener("scroll", updateSpy, { passive: true });
+  addEventListener("resize", updateSpy);
+  updateSpy();
 
   /* Abas de habilidades */
   const skills = {
