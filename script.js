@@ -63,7 +63,7 @@
   /* Parallax: imagens, panoramas, watermark, footer — um rAF só */
   const px = [];
   $$("[data-speed]").forEach(el => px.push({ el, f: +el.dataset.speed / 1000, base: 1.18 }));
-  $$(".trajectory-art img, .footer-art img, .project-media img, .hero-god").forEach(el =>
+  $$(".trajectory-art img, .project-media img, .hero-god").forEach(el =>
     px.push({ el, f: 0.06, base: 1.14 }));
   $$('img[src*="imgs/gravura/"]').forEach(el => {
     if (el.classList.contains("panorama") || el.hasAttribute("data-speed")) return;
@@ -73,10 +73,10 @@
   const watermark = $(".faq-watermark");
   /* Divisórias do tema (panorâmicas): parallax pelo object-position,
      a imagem desliza dentro da moldura ao descer a página. */
-  const panoramas = $$(".panorama").map(el => {
-    const m = /([\d.]+)%\s*$/.exec(el.style.objectPosition || "");
-    return { el, base: m ? parseFloat(m[1]) : 50 };
-  });
+  /* v46: divisórias + imagem final — translateY forte dentro da moldura */
+  const panoramas = $$(".divider .panorama, .final-art img").map(el => ({
+    el, amp: el.closest(".final-art") ? 0.16 : 0.14
+  }));
   let ticking = false;
   const parallax = () => {
     ticking = false;
@@ -90,12 +90,12 @@
       const off = (r.top + r.height / 2 - vh / 2) * -f;
       el.style.transform = `translateY(${off.toFixed(1)}px) scale(${base})`;
     }
-    for (const { el, base } of panoramas) {
-      const r = el.getBoundingClientRect();
-      if (r.bottom < -80 || r.top > vh + 80) continue;
-      const p = (r.top + r.height / 2 - vh / 2) / vh; /* -0.5..0.5 aprox. */
-      const y = Math.max(0, Math.min(100, base + p * 36));
-      el.style.objectPosition = `center ${y.toFixed(1)}%`;
+    for (const { el, amp } of panoramas) {
+      const frame = el.parentElement.getBoundingClientRect();
+      if (frame.bottom < -80 || frame.top > vh + 80) continue;
+      const p = (frame.top + frame.height / 2 - vh / 2) / (vh / 2 + frame.height / 2); /* -1..1 */
+      const y = -p * frame.height * amp;
+      el.style.setProperty("--py", y.toFixed(1) + "px");
     }
     if (watermark) {
       const r = watermark.parentElement.getBoundingClientRect();
