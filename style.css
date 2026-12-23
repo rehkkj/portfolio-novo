@@ -819,3 +819,12 @@ a{transition:color .3s}
 @keyframes v43skillGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(max-width:700px){.skill-bar{height:10px;width:100%}}
 @media (prefers-reduced-motion:reduce){.skill-bar i{animation:none}}
+
+/* v44: luz correndo eternamente ao redor da borda do Contato */
+.header-actions .button{position:relative;overflow:hidden;isolation:isolate}
+.header-actions .button::before{content:"";position:absolute;inset:-150%;z-index:-1;
+  background:conic-gradient(from 0deg,transparent 0deg,transparent 300deg,#8ca2ff 335deg,#fff 360deg);
+  animation:v44borderRun 2.6s linear infinite}
+.header-actions .button::after{content:"";position:absolute;inset:1.5px;z-index:-1;background:var(--bg,#0a0f30)}
+@keyframes v44borderRun{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.header-actions .button::before{animation:none}}
