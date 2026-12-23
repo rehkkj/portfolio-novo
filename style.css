@@ -679,4 +679,4 @@ html[data-preset="preto-branco"][data-theme="dark"] { --bg: #0a0a0a; --surface: 
 .preset-picker button[data-preset-btn="roxo"] { background: #7c3aed; }
 .preset-picker button[data-preset-btn="preto-branco"] { background: linear-gradient(90deg, #171717 50%, #fafafa 50%); }
 .preset-picker button.active { outline: 2px solid currentColor; outline-offset: 2px; }
-@media (max-width: 640px) { .preset-picker { display: none; } }
+@media (max-width: 640px) { .preset-picker button { width: 14px; height: 14px; } }
