@@ -196,7 +196,7 @@
     });
   }
 
-  /* Botões magnéticos + ripple */
+  /* Botões magnéticos */
   $$(".button").forEach(btn => {
     if (fine && !reduced) {
       btn.addEventListener("pointermove", e => {
@@ -205,14 +205,6 @@
       });
       btn.addEventListener("pointerleave", () => btn.style.transform = "");
     }
-    btn.addEventListener("click", e => {
-      const r = btn.getBoundingClientRect(), rip = document.createElement("span");
-      rip.className = "ripple";
-      const size = Math.max(r.width, r.height);
-      rip.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
-      btn.appendChild(rip);
-      setTimeout(() => rip.remove(), 700);
-    });
   });
 
   /* Tilt 3D suave no mock do dashboard */
@@ -227,16 +219,7 @@
   }
 
 
-  /* Microinterações v39: ripple em todo botão + tilt sutil nos cards */
-  $$("button:not([data-skill-tab])").forEach(btn => btn.addEventListener("click", e => {
-    if (reduced) return;
-    const r = btn.getBoundingClientRect(), rip = document.createElement("span");
-    rip.className = "ripple";
-    const size = Math.max(r.width, r.height);
-    rip.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
-    if (getComputedStyle(btn).position === "static") btn.style.position = "relative";
-    btn.appendChild(rip); setTimeout(() => rip.remove(), 700);
-  }));
+  /* Microinterações: tilt sutil nos cards */
   if (fine && !reduced) $$(".feature-card,.project").forEach(card => {
     card.addEventListener("pointermove", e => {
       const r = card.getBoundingClientRect();
