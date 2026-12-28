@@ -354,3 +354,23 @@
 
   $("#year").textContent = new Date().getFullYear();
 })();
+
+/* v62: parallax forte do hero minimalista — fundo bem mais lento que o texto */
+(() => {
+  const bg = document.querySelector(".hero-min-bg");
+  const inner = document.querySelector(".hero-min-inner");
+  if (!bg || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const y = scrollY, vh = innerHeight;
+    if (y > vh * 1.2) return;
+    bg.style.transform = `translateY(${(y * 0.45).toFixed(1)}px)`;
+    if (inner) {
+      inner.style.transform = `translateY(${(-y * 0.12).toFixed(1)}px)`;
+      inner.style.opacity = Math.max(0, 1 - y / (vh * 0.85)).toFixed(3);
+    }
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+})();

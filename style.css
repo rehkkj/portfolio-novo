@@ -1276,3 +1276,41 @@ footer{position:relative;z-index:5;margin-top:-34svh;
   .intro-art-sticky small,.intro-art-sticky span,.intro-meta,.intro-art-sticky em,
   .intro-art-sticky em::after{animation:none}
 }
+
+/* ===== v62: hero minimalista tela cheia + site enxuto ===== */
+.sheet{margin:0;border:0;border-radius:0;box-shadow:none;background:linear-gradient(180deg,var(--bg2),var(--bg) 30%,#080d2c)}
+.sheet::before{display:none}
+.site-header{position:fixed;top:0;left:0;right:0;padding:22px clamp(20px,5vw,64px);background:transparent;border:0}
+.site-header.scrolled{padding-top:12px;padding-bottom:12px;background:rgba(8,12,44,.9);box-shadow:none;border-bottom:1px solid var(--line2)}
+.desktop-nav{gap:clamp(20px,4.5vw,64px)}
+.desktop-nav>a{font-size:12px;letter-spacing:.28em}
+.button{border-radius:0;box-shadow:none;padding:15px 34px}
+.button::before{display:none}
+.button-white,.button-blue{background:#eef0ff;color:#0a0f30}
+.button-white:hover,.button-blue:hover{background:#fff;box-shadow:none}
+.button-light{background:transparent;border-color:rgba(238,240,255,.5)}
+.menu-button{border-radius:0}
+.hero-min{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:clip;padding:120px 20px 80px}
+.hero-min-bg{position:absolute;inset:-18% 0;will-change:transform}
+.hero-min-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero-min::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,40,.55),rgba(7,11,40,.25) 45%,rgba(7,11,40,.78))}
+.hero-min-inner{position:relative;z-index:2;max-width:980px;will-change:transform,opacity}
+.hero-min-eyebrow{font-family:var(--display);letter-spacing:.42em;font-size:12px;color:var(--sky);margin-bottom:28px}
+.hero-min h1{font-family:"Playfair Display",serif;font-weight:500;font-size:clamp(52px,10.5vw,138px);line-height:1.02;letter-spacing:.01em;color:#f4f6ff;text-shadow:0 4px 40px rgba(4,6,28,.65)}
+.hero-min-sub{margin:30px auto 0;max-width:560px;font-size:clamp(16px,2vw,19px);color:#d6dcff;text-shadow:0 2px 18px rgba(4,6,28,.8)}
+.hero-min-actions{margin-top:42px;display:flex;gap:30px;align-items:center;justify-content:center;flex-wrap:wrap}
+.hero-min-scroll{position:absolute;z-index:2;bottom:26px;left:50%;transform:translateX(-50%);color:#d6dcff;text-decoration:none;font-size:22px;opacity:.85}
+/* resto enxuto: sem moldura, sombra ou enfeite */
+.section,.trajectory{padding-top:clamp(72px,11vh,120px);padding-bottom:clamp(72px,11vh,120px)}
+.feature-card,.project,.cert-row,.skill-table,.command-box,.contact-form input,.contact-form textarea{border:0!important;box-shadow:none!important;background:transparent!important;border-radius:0!important}
+.feature-card{padding:0}
+.feature-card:nth-child(2),.feature-card:nth-child(4){transform:none}
+.project-media{border:0!important;border-radius:0;box-shadow:none!important}
+.tags span{border:0;background:transparent;padding:0 14px 0 0;color:var(--sky)}
+.reveal{opacity:1!important;transform:none!important}
+.progress-bar,.cursor-glow{display:none!important}
+@media (max-width:760px){
+  .hero-min h1{font-size:clamp(44px,14vw,72px)}
+  .hero-min{padding-top:104px}
+  .site-header{padding:16px 18px}
+}
