@@ -526,12 +526,6 @@
     p.tags.forEach(t => tags.append(el("span", null, t)));
     info.append(tags);
     const actions = el("div", "pw-actions");
-    if (p.live) {
-      const toggle = el("button", null, showLive ? "Ver print" : "Ver ao vivo aqui");
-      toggle.type = "button";
-      toggle.addEventListener("click", () => { showLive = !showLive; render(); });
-      actions.append(toggle);
-    }
     p.links.forEach(l => {
       const a = el("a", null, l.label);
       a.href = l.href; a.target = "_blank"; a.rel = "noreferrer";
