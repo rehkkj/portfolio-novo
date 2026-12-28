@@ -100,11 +100,28 @@
   bar.className = "progress-bar";
   document.body.appendChild(bar);
 
-  /* Header: encolhe ao descer, sem sobrepor (sticky no fluxo) */
+  /* Header v85: no topo transparente com o nome; ao descer some,
+     ao subir reaparece em grafite com o ícone no lugar do nome. */
   const header = $(".site-header");
-  const onScrollHeader = () => header.classList.toggle("scrolled", scrollY > 40);
-  addEventListener("scroll", onScrollHeader, { passive: true });
-  onScrollHeader();
+  let lastY = scrollY;
+  const showHeader = () => header.classList.remove("header-hidden");
+  const hideHeader = () => {
+    header.classList.add("header-hidden");
+    $$(".nav-has-mega.mega-open").forEach(w => w.classList.remove("mega-open"));
+    if (header.contains(document.activeElement)) document.activeElement.blur();
+  };
+  const updateHeader = () => {
+    const y = scrollY;
+    header.classList.toggle("scrolled", y > 40);
+    const menuOpen = document.querySelector(".menu-overlay.open");
+    if (y < 80 || menuOpen) showHeader();
+    else if (y > lastY + 6 && y > 160) hideHeader();
+    else if (y < lastY - 6) showHeader();
+    if (Math.abs(y - lastY) > 6) lastY = y;
+  };
+  addEventListener("scroll", updateHeader, { passive: true });
+  header.addEventListener("focusin", showHeader);
+  updateHeader();
 
   /* Split-text do hero, palavra por palavra */
   const h1 = $(".hero h1");
@@ -177,10 +194,6 @@
       const p = reduced ? 0.5 : Math.max(0, Math.min(1, -fr.top / travel));
       finalArt.style.setProperty("--final-p", p.toFixed(4));
 
-      /* Imersão total: header some na introdução, na imagem final
-         e continua sumido no footer integrado a ela. */
-      const footerEl = document.querySelector("footer");
-      const footTop = footerEl ? footerEl.getBoundingClientRect().top : Infinity;
       const introEl = document.querySelector(".intro-art");
       const ir = introEl ? introEl.getBoundingClientRect() : null;
       if (introEl && ir) {
@@ -188,15 +201,6 @@
         const ip = reduced ? 0.5 : Math.max(0, Math.min(1, -ir.top / itravel));
         introEl.style.setProperty("--intro-p", ip.toFixed(4));
         introEl.style.setProperty("--intro-e", Math.pow(ip, 1.65).toFixed(4));
-      }
-      const immersive = (fr.top <= 2 && fr.bottom >= vh - 2) || footTop < vh - 2 ||
-        (ir && ir.top <= 2 && ir.bottom >= vh - 2);
-      if (header.classList.contains("immersive-hidden") !== immersive) {
-        header.classList.toggle("immersive-hidden", immersive);
-        header.inert = immersive;
-        if (immersive && header.contains(document.activeElement)) {
-          document.activeElement.blur();
-        }
       }
     }
     if (reduced) return;
