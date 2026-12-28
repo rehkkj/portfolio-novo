@@ -1446,3 +1446,9 @@ footer{background:#c7c7c4;border-top-color:#acaca8;color:#14161a}
   .section,.trajectory{padding-left:22px;padding-right:22px}
   .footer-grid,.footer-bottom,.footer-transition{padding-left:22px;padding-right:22px}
 }
+
+/* ===== v68: imagens decorativas todas na gravura azul do hero/footer =====
+   Prints de projeto (.project-media) ficam nas cores originais, sem filtro. */
+.hero-min-bg img,.trajectory-art img,.final-art img,.footer-art img,
+.montage img,.panorama img{
+  filter:grayscale(1) contrast(1.06) brightness(.92) sepia(1) hue-rotate(192deg) saturate(3.2)}
