@@ -114,18 +114,26 @@
   const headerSwapY = () => heroEl
     ? heroEl.offsetTop + heroEl.offsetHeight - header.offsetHeight
     : innerHeight * 0.9;
+  let settleTimer = 0;
   const updateHeader = () => {
     const y = scrollY, swapY = headerSwapY();
-    /* nome/transparente durante todo o hero; grafite+olho só depois dele,
+    /* nome/transparente durante todo o hero; grafite+logo só depois dele,
        com histerese para não piscar na fronteira */
     if (header.classList.contains("scrolled")) {
       if (y < swapY - 24) header.classList.remove("scrolled");
     } else if (y > swapY + 24) header.classList.add("scrolled");
     const menuOpen = document.querySelector(".menu-overlay.open");
-    if (y <= swapY || menuOpen) showHeader();
-    else if (y > lastY + 6) hideHeader();
-    else if (y < lastY - 6) showHeader();
-    if (Math.abs(y - lastY) > 6) lastY = y;
+    if (y <= swapY || menuOpen) {
+      clearTimeout(settleTimer);
+      showHeader();
+    } else if (Math.abs(y - lastY) > 4) {
+      /* rolando, em qualquer sentido: header some; quando a rolagem
+         para/assenta, ele reaparece */
+      hideHeader();
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(showHeader, 220);
+    }
+    if (Math.abs(y - lastY) > 4) lastY = y;
   };
   addEventListener("scroll", updateHeader, { passive: true });
   header.addEventListener("focusin", showHeader);

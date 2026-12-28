@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=90" />
+  <link rel="stylesheet" href="style.css?v=91" />
 </head>
 <body class="win-page">
   <div class="win-bg" aria-hidden="true"><img src="imgs/gravura/intro-anjos.svg?v=61" alt="" /></div>
@@ -141,13 +141,13 @@
   const hideH=()=>{header.classList.add("header-hidden");
     document.querySelectorAll(".nav-has-mega.mega-open").forEach(w=>w.classList.remove("mega-open"));
     if(header.contains(document.activeElement)) document.activeElement.blur();};
+  let settleT=0;
   const updH=()=>{const y=scrollY,swapY=innerHeight*0.9;
     if(header.classList.contains("scrolled")){if(y<swapY-24)header.classList.remove("scrolled");}
     else if(y>swapY+24)header.classList.add("scrolled");
-    if(y<=swapY) showH();
-    else if(y>lastY+6) hideH();
-    else if(y<lastY-6) showH();
-    if(Math.abs(y-lastY)>6) lastY=y;};
+    if(y<=swapY){clearTimeout(settleT);showH();}
+    else if(Math.abs(y-lastY)>4){hideH();clearTimeout(settleT);settleT=setTimeout(showH,220);}
+    if(Math.abs(y-lastY)>4) lastY=y;};
   addEventListener("scroll",updH,{passive:true});
   header.addEventListener("focusin",showH);
   updH();
