@@ -1755,3 +1755,46 @@ h1,h2,h3,.section-head h2,.hero h1,.hero-min h1,.contact-copy h2{
 .pw-nav button,.contact-section .button-blue{font-weight:300!important}
 .skill-row strong,.cert-row{font-weight:400}
 .hero-min-sub,.section-head p,.feature-card p,.project-copy p{font-weight:300}
+
+/* ===== v75: janela de projetos maior, conteúdo cabendo dentro,
+   rodapé da janela baixo e discreto ===== */
+.win-shell{padding:10px clamp(12px,2.5vw,36px) 18px}
+.win-window{width:min(1360px,100%)}
+.win-body{grid-template-columns:240px 1fr}
+.win-main{max-height:calc(100vh - 215px);min-height:0;overflow:hidden}
+.win-stage{aspect-ratio:auto;height:min(64vh,640px);max-height:none;overflow:hidden}
+.win-stage iframe,.pw-stage iframe{
+  width:133.34%;height:133.34%;transform:scale(.75);transform-origin:0 0}
+.win-stage img.pw-print{object-fit:contain}
+/* rodapé da janela: baixo, botões menores, mais área pro projeto */
+.win-window .pw-info,.pw-window .pw-info{padding:14px 24px 16px}
+.win-window .pw-info .feature-number,.pw-window .pw-info .feature-number{
+  display:inline;margin:0 10px 0 0}
+.win-window .pw-info h3,.pw-window .pw-info h3{
+  display:inline;font-size:20px;margin:0}
+.win-window .pw-info p,.pw-window .pw-info p{
+  margin:8px auto 10px;font-size:14px;line-height:1.45;max-width:760px}
+.win-window .pw-info .tags,.pw-window .pw-info .tags{margin-bottom:12px}
+.win-window .pw-actions,.pw-window .pw-actions{gap:8px}
+.win-window .pw-actions a,.win-window .pw-actions button,
+.pw-window .pw-actions a,.pw-window .pw-actions button{
+  padding:9px 18px;font-size:11px;letter-spacing:.16em}
+.pw-nav{padding:8px 12px}
+.pw-nav button{padding:9px 10px;font-size:11px}
+.pw-bar{padding:9px 14px}
+/* janela rápida da home também maior */
+.pw-backdrop{padding:18px}
+.pw-window{width:min(1280px,100%)}
+.pw-stage{aspect-ratio:auto;height:min(64vh,640px);max-height:none;overflow:hidden}
+.pw-body{overflow:hidden}
+@media(max-width:760px){
+  .win-shell{padding:8px 8px 12px}
+  .win-window{width:100%}
+  .win-main{max-height:none;overflow:visible}
+  .win-stage{height:52vh}
+  .win-stage iframe,.pw-stage iframe{
+    width:125%;height:125%;transform:scale(.8)}
+  .pw-backdrop{padding:0}
+  .pw-stage{height:54vh}
+  .win-window .pw-info,.pw-window .pw-info{padding:12px 16px 14px}
+}
