@@ -11,25 +11,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="style.css?v=70" />
+  <link rel="stylesheet" href="style.css?v=71" />
 </head>
 <body>
 <div class="sheet">
 
   <header class="site-header" id="topo">
-    <a class="brand" href="#topo" aria-label="Rennan Penga — início">
-
-      <span class="brand-name">RENNAN PENGA</span>
-    </a>
-    <nav class="desktop-nav" aria-label="Navegação principal">
+    <nav class="desktop-nav nav-left" aria-label="Navegação principal">
       <a href="#sobre">Sobre</a>
       <a href="#projetos">Projetos</a>
       <a href="#habilidades">Habilidades</a>
-      <a href="#trajetoria">Trajetória</a>
-      <a href="#certificados">Certificados</a>
     </nav>
+    <a class="brand" href="#topo" aria-label="Rennan Penga — início">
+      <span class="brand-name">RENNAN PENGA</span>
+    </a>
     <div class="header-actions">
-      <a class="button button-small button-light" href="#contato">Contato</a>
+      <nav class="desktop-nav nav-right" aria-label="Mais seções">
+        <a href="#trajetoria">Trajetória</a>
+        <a href="#certificados">Certificados</a>
+        <a class="nav-cta" href="#contato">Contato</a>
+      </nav>
       <button class="menu-button" id="menuButton" type="button" aria-label="Abrir menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -257,6 +258,6 @@
   </footer>
 
 </div>
-  <script src="script.js?v=70"></script>
+  <script src="script.js?v=71"></script>
 </body>
 </html>

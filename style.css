@@ -1508,3 +1508,47 @@ footer{color:#eceef5}
 .projetos-page .back-link{display:inline-block;margin-bottom:48px;color:#a9baff;text-decoration:none}
 .projetos-page .back-link:hover{color:#fff}
 @media(max-width:760px){.projetos-page{padding:84px 22px}}
+
+/* ===== v71: header nome no meio + links dos dois lados, hover único
+   discreto; botão de enviar proporcional; textarea sem alça ===== */
+.site-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  padding:22px clamp(20px,5vw,64px)}
+.site-header .brand{justify-self:center;text-align:center}
+.site-header .nav-left{justify-self:start}
+.site-header .header-actions{justify-self:end;display:flex;align-items:center;gap:18px}
+.site-header .desktop-nav{display:flex;gap:clamp(18px,3.2vw,44px)}
+.site-header .desktop-nav>a,.site-header .nav-cta{
+  font-size:12px;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;
+  color:#d6dcff;padding:6px 2px;position:relative;transition:color .3s ease,opacity .3s ease}
+.site-header .desktop-nav>a::after,.site-header .nav-cta::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#a9baff;
+  transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.site-header .desktop-nav>a:hover,.site-header .nav-cta:hover,
+.site-header .desktop-nav>a.active{color:#fff}
+.site-header .desktop-nav>a:hover::after,.site-header .nav-cta:hover::after,
+.site-header .desktop-nav>a.active::after{transform:scaleX(1)}
+.site-header.scrolled .desktop-nav>a,.site-header.scrolled .nav-cta{color:#b6bccf}
+.site-header.scrolled .desktop-nav>a:hover,.site-header.scrolled .nav-cta:hover,
+.site-header.scrolled .desktop-nav>a.active{color:#fff}
+.site-header .brand-name{transition:opacity .3s ease}
+.site-header .brand:hover .brand-name{opacity:.75}
+@media(max-width:900px){
+  .site-header{grid-template-columns:1fr auto 1fr;padding:16px 18px}
+  .site-header .desktop-nav{display:none}
+  .site-header .brand{grid-column:2}
+  .site-header .header-actions{grid-column:3}
+}
+/* formulário limpo no escuro, sem alça de redimensionar */
+.contact-form textarea{resize:none}
+.contact-form input,.contact-form textarea{width:100%;box-sizing:border-box;
+  background:transparent;outline:none}
+.contact-form input:focus,.contact-form textarea:focus{border-bottom-color:#8ca2ff}
+/* botão enviar: minimalista, proporcional, uma linha */
+.contact-section .button-blue{
+  display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+  width:auto;max-width:100%;padding:14px 36px;font-size:13px;letter-spacing:.22em;
+  text-transform:uppercase;background:transparent;color:#eceef5;
+  border:1px solid rgba(236,238,245,.45);border-radius:0;box-shadow:none;
+  transition:background-color .35s ease,color .35s ease,border-color .35s ease}
+.contact-section .button-blue:hover{background:#eceef5;color:#262b3d;border-color:#eceef5}
+.contact-form{align-items:start}
