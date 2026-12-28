@@ -1685,3 +1685,73 @@ body:not(.js) .win-panel{display:block}
 @media(prefers-reduced-motion:reduce){
   .win-window,.win-panel.active{animation:none}
 }
+
+/* ===== v74: header espaçado de verdade + tipografia fina =====
+   Nome empilhado bem no centro, categorias espalhadas pela largura
+   dos dois lados, botão limpo à direita, tudo leve. */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:120;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  padding:26px clamp(24px,4vw,56px);background:transparent;border:0;box-shadow:none;
+  transition:background-color .35s ease,padding .35s ease}
+.site-header.scrolled{padding-top:14px;padding-bottom:14px;
+  background:rgba(38,43,61,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(236,238,245,.12)}
+.site-header .nav-left{justify-self:stretch;width:100%}
+.site-header .header-actions{justify-self:stretch;width:100%;margin:0;
+  display:flex;align-items:center}
+.site-header .desktop-nav{display:flex;align-items:center;width:100%;
+  justify-content:space-evenly;gap:12px}
+.site-header .nav-right{justify-content:space-evenly}
+.site-header .brand{justify-self:center;text-align:center;text-decoration:none;
+  padding:0 clamp(8px,2vw,28px)}
+.site-header .brand-name{display:flex;flex-direction:column;align-items:center;
+  font-family:"Oswald",sans-serif;font-weight:400;font-size:21px;line-height:.98;
+  letter-spacing:.14em;color:#f4f6ff;text-transform:uppercase;white-space:nowrap}
+.site-header .brand-name span{display:block}
+.site-header .desktop-nav>a{
+  font-family:"Oswald",sans-serif;font-weight:300;font-size:13.5px;
+  letter-spacing:.22em;text-transform:uppercase;text-decoration:none;
+  color:rgba(236,238,245,.88);padding:8px 4px;position:relative;white-space:nowrap;
+  transition:color .3s ease}
+.site-header .desktop-nav>a::after{content:"";position:absolute;left:4px;right:4px;
+  bottom:2px;height:1px;background:#eceef5;transform:scaleX(0);
+  transform-origin:left;transition:transform .35s ease}
+.site-header .desktop-nav>a:hover,.site-header .desktop-nav>a.active{color:#fff}
+.site-header .desktop-nav>a:hover::after,.site-header .desktop-nav>a.active::after{transform:scaleX(1)}
+/* botão de ação limpo, como o da referência: claro, fino, sem sombra */
+.site-header .desktop-nav>a.nav-cta{
+  background:#eceef5;color:#262b3d;padding:11px 22px;letter-spacing:.2em;
+  font-weight:400;transition:background-color .3s ease,color .3s ease}
+.site-header .desktop-nav>a.nav-cta::after{display:none}
+.site-header .desktop-nav>a.nav-cta:hover{background:#fff;color:#10142a}
+.site-header .menu-button{display:none}
+@media(max-width:900px){
+  .site-header{grid-template-columns:1fr auto 1fr;padding:18px 18px}
+  .site-header.scrolled{padding-top:12px;padding-bottom:12px}
+  .site-header .desktop-nav{display:none}
+  .site-header .brand{grid-column:2;padding:0}
+  .site-header .brand-name{font-size:17px}
+  .site-header .header-actions{grid-column:3;justify-content:flex-end;width:auto}
+  .site-header .menu-button{display:block;width:42px;height:42px;padding:11px;
+    background:transparent;border:1px solid rgba(236,238,245,.4);border-radius:0;cursor:pointer}
+  .site-header .menu-button span{display:block;height:1.5px;background:#eceef5;margin:5px 0}
+  .site-header .menu-link{text-decoration:none}
+}
+/* página de projetos: mesmo header sobre a gravura, janela abaixo dele */
+.win-header{position:relative}
+.win-shell{padding-top:12px;justify-content:flex-start}
+.win-window{margin-top:clamp(8px,3vh,36px)}
+@media(max-width:900px){.win-shell{padding-top:6px}}
+
+/* tipografia fina no site inteiro */
+body,p,li,td{font-weight:300}
+strong,b{font-weight:500}
+h1,h2,h3,.section-head h2,.hero h1,.hero-min h1,.contact-copy h2{
+  font-weight:300!important;letter-spacing:.02em}
+.hero-min h1{font-weight:200!important;letter-spacing:.01em}
+.feature-card h3,.project-copy h3,.trajectory-list h3,.pw-info h3{font-weight:300!important}
+.eyebrow,.feature-number,.button,.tags span,.segmented button,
+.menu-links a,.menu-group-title,.win-item,.pw-actions a,.pw-actions button,
+.pw-nav button,.contact-section .button-blue{font-weight:300!important}
+.skill-row strong,.cert-row{font-weight:400}
+.hero-min-sub,.section-head p,.feature-card p,.project-copy p{font-weight:300}
