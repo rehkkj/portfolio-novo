@@ -1424,3 +1424,25 @@ footer{background:#c7c7c4;border-top-color:#acaca8;color:#14161a}
 ::-webkit-scrollbar-track{background:#c7c7c4}
 ::-webkit-scrollbar-thumb{background:#8f8f8b;border-color:#c7c7c4}
 ::-webkit-scrollbar-thumb:hover{background:#6f7178}
+
+/* ===== v67: tudo no centro, coluna contida com margem dos lados ===== */
+.section,.trajectory{padding-left:clamp(24px,8vw,140px);padding-right:clamp(24px,8vw,140px)}
+.section>*{max-width:980px;margin-left:auto;margin-right:auto}
+.section-head{text-align:center}
+.section-head p{margin-left:auto;margin-right:auto}
+.feature-grid,.project-list,.cert-list,.segmented,.command-box{max-width:980px;margin-left:auto;margin-right:auto}
+.feature-card{text-align:center}
+.project{text-align:left}
+.skills-section .segmented{display:flex;justify-content:center}
+.contact-section{max-width:980px;margin-left:auto;margin-right:auto}
+.contact-copy{text-align:center}
+.contact-links{display:flex;flex-direction:column;align-items:center}
+.footer-grid,.footer-bottom,.footer-transition{max-width:980px;margin-left:auto;margin-right:auto;
+  padding-left:clamp(24px,8vw,140px);padding-right:clamp(24px,8vw,140px)}
+.footer-grid{text-align:center}
+.footer-grid nav{justify-items:center}
+.footer-bottom{justify-content:center;text-align:center}
+@media(max-width:760px){
+  .section,.trajectory{padding-left:22px;padding-right:22px}
+  .footer-grid,.footer-bottom,.footer-transition{padding-left:22px;padding-right:22px}
+}
