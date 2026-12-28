@@ -1801,3 +1801,8 @@ h1,h2,h3,.section-head h2,.hero h1,.hero-min h1,.contact-copy h2{
 .no-site-note{opacity:.75;font-size:.92em}
 .no-site-badge{position:absolute;top:14px;left:14px;z-index:2;padding:6px 12px;border:1px solid rgba(255,255,255,.35);border-radius:99px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(20,24,40,.55);color:#eceef5}
 .win-reading{position:relative}
+/* v77: rodape da janela nunca cortado */
+.win-main{overflow-y:auto!important;overscroll-behavior:contain;scrollbar-width:thin;max-height:calc(100dvh - 205px)}
+.win-stage{height:min(50dvh,560px)}
+.win-window .pw-info,.pw-window .pw-info{padding-bottom:20px}
+@media(max-width:900px){.win-main{max-height:none;overflow:visible!important}.win-stage{height:44dvh}}
