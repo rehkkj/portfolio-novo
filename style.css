@@ -2248,3 +2248,21 @@ footer{margin-top:-16svh}
   transition:color .18s ease,background-color .18s ease,border-color .18s ease,opacity .18s ease}
 .button:hover,.pw-actions a:hover,.pw-actions button:hover,.pw-nav button:hover,
 .command-box button:hover,.segmented button:hover{box-shadow:none!important;transform:none!important}
+
+/* v92: nome e logo nunca sobrepostos, nem no hover */
+.site-header:not(.scrolled) .brand .brand-name,
+.site-header:not(.scrolled) .brand:hover .brand-name,
+.site-header:not(.scrolled) .brand:focus-visible .brand-name{opacity:1;visibility:visible}
+.site-header:not(.scrolled) .brand .brand-icon,
+.site-header:not(.scrolled) .brand:hover .brand-icon,
+.site-header:not(.scrolled) .brand:focus-visible .brand-icon{opacity:0;visibility:hidden}
+.site-header.scrolled .brand .brand-name,
+.site-header.scrolled .brand:hover .brand-name,
+.site-header.scrolled .brand:focus-visible .brand-name{opacity:0!important;visibility:hidden;pointer-events:none}
+.site-header.scrolled .brand .brand-icon,
+.site-header.scrolled .brand:hover .brand-icon,
+.site-header.scrolled .brand:focus-visible .brand-icon{opacity:1;visibility:visible}
+.site-header .brand-name,.site-header .brand-icon{
+  transition:opacity .3s ease,transform .35s var(--ease-out),visibility 0s linear .3s}
+.site-header:not(.scrolled) .brand-name,.site-header.scrolled .brand-icon{
+  transition:opacity .3s ease,transform .35s var(--ease-out),visibility 0s}
