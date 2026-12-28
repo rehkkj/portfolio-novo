@@ -1,37 +1,68 @@
-/* v63: scroll suave leve (inércia curta, estilo Lenis) — só roda do
-   mouse/trackpad; toque, teclado e barra de rolagem seguem nativos.
-   Começa a mover na hora e assenta rápido, sem sensação de atraso. */
+/* v65: scroll suave mais forte (inércia longa, estilo Lenis) — só roda
+   do mouse/trackpad. Botão do meio (autoscroll nativo), barra de rolagem,
+   toque e teclado mandam: o smooth cede na hora e sincroniza a posição. */
 (() => {
   "use strict";
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (!matchMedia("(pointer: fine)").matches) return;
   const root = document.documentElement;
-  root.style.scrollBehavior = "auto"; // o lerp abaixo cuida da suavidade
+  root.style.scrollBehavior = "auto";
   const maxY = () => Math.max(0, root.scrollHeight - innerHeight);
   const clamp = y => Math.min(maxY(), Math.max(0, y));
-  let target = scrollY, raf = 0, tween = 0;
-  const stopTween = () => { if (tween) cancelAnimationFrame(tween); tween = 0; };
+  let target = scrollY, expected = scrollY, raf = 0, tween = 0;
+  let autoscroll = false, middleDownAt = 0; // botão do meio: navegador no comando
+  const cancelAll = () => {
+    if (raf) cancelAnimationFrame(raf);
+    if (tween) cancelAnimationFrame(tween);
+    raf = tween = 0;
+    target = expected = scrollY;
+  };
   const step = () => {
     raf = 0;
     const diff = target - scrollY;
-    if (Math.abs(diff) < 0.5) { scrollTo(0, target); return; }
-    scrollTo(0, scrollY + diff * 0.16);
+    if (Math.abs(diff) < 0.5) { expected = target; scrollTo(0, target); return; }
+    expected = scrollY + diff * 0.075; // deslize longo e elegante
+    scrollTo(0, expected);
     raf = requestAnimationFrame(step);
   };
   const go = () => { if (!raf) raf = requestAnimationFrame(step); };
   addEventListener("wheel", e => {
-    if (e.ctrlKey || e.metaKey) return; // zoom do navegador
+    if (autoscroll || e.ctrlKey || e.metaKey) return; // autoscroll/zoom nativos
     e.preventDefault();
-    stopTween();
-    const unit = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1;
-    target = clamp(target + e.deltaY * unit);
+    if (tween) { cancelAnimationFrame(tween); tween = 0; target = scrollY; }
+    const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1;
+    target = clamp(target + e.deltaY * unit * 1.12);
     go();
   }, { passive: false });
-  /* rolagem nativa (teclado, barra, toque) ressincroniza o alvo */
-  addEventListener("scroll", () => { if (!raf && !tween) target = scrollY; }, { passive: true });
+  /* botão do meio: nunca interceptar; alterna o modo autoscroll */
+  addEventListener("mousedown", e => {
+    if (e.button === 1) {
+      autoscroll = !autoscroll;
+      middleDownAt = performance.now();
+      cancelAll();
+      return;
+    }
+    if (autoscroll) { autoscroll = false; cancelAll(); }
+  }, true);
+  /* segurar o botão do meio e arrastar: ao soltar, volta o smooth */
+  addEventListener("mouseup", e => {
+    if (e.button === 1 && autoscroll && performance.now() - middleDownAt > 350) {
+      autoscroll = false; cancelAll();
+    }
+  }, true);
+  addEventListener("keydown", e => {
+    if (e.key === "Escape" && autoscroll) { autoscroll = false; cancelAll(); }
+  }, true);
+  /* rolagem feita por fora (autoscroll, barra, teclado, toque):
+     se a posição real fugir do esperado, cede e sincroniza */
+  addEventListener("scroll", () => {
+    if (autoscroll || (!raf && !tween)) { target = expected = scrollY; return; }
+    if (Math.abs(scrollY - expected) > 4) cancelAll();
+  }, { passive: true });
   addEventListener("resize", () => { target = clamp(target); }, { passive: true });
   /* âncoras: desliza até a seção e para no lugar exato */
   document.addEventListener("click", e => {
+    if (e.button !== 0) return;
     const a = e.target.closest('a[href^="#"]');
     if (!a) return;
     const id = a.getAttribute("href").slice(1);
@@ -42,13 +73,14 @@
     const from = scrollY, to = clamp(el.getBoundingClientRect().top + scrollY);
     target = to;
     if (raf) cancelAnimationFrame(raf), raf = 0;
-    stopTween();
-    const t0 = performance.now(), dur = Math.min(750, 350 + Math.abs(to - from) * 0.25);
+    if (tween) cancelAnimationFrame(tween);
+    const t0 = performance.now(), dur = Math.min(1200, 550 + Math.abs(to - from) * 0.35);
     const tick = now => {
       const p = Math.min(1, (now - t0) / dur);
-      scrollTo(0, from + (to - from) * (1 - Math.pow(1 - p, 3)));
+      expected = from + (to - from) * (1 - Math.pow(1 - p, 4));
+      scrollTo(0, expected);
       tween = p < 1 ? requestAnimationFrame(tick) : 0;
-      if (!tween) target = scrollY;
+      if (!tween) target = expected = scrollY;
     };
     tween = requestAnimationFrame(tick);
   });
@@ -325,6 +357,12 @@
   $$(".menu-links a").forEach(a => a.addEventListener("click", () => setMenu(false)));
   $$(".menu-group-title").forEach(t =>
     t.addEventListener("click", () => t.parentElement.classList.toggle("open")));
+  /* segurar o botão do meio e arrastar: ao soltar, volta o smooth */
+  addEventListener("mouseup", e => {
+    if (e.button === 1 && autoscroll && performance.now() - middleDownAt > 350) {
+      autoscroll = false; cancelAll();
+    }
+  }, true);
   addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
   /* Scroll-spy na navegação: a linha acompanha a seção visível */
