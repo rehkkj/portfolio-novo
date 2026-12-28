@@ -680,14 +680,16 @@
   "use strict";
   const wraps = [...document.querySelectorAll(".nav-has-mega")];
   let closeTimer = 0, openTimer = 0, openWrap = null, pendingWrap = null;
-  const OPEN_DELAY = 700; // só abre segurando o mouse sobre a categoria
+  const OPEN_DELAY = 1000; // só abre segurando o mouse sobre a categoria
   const closeAll = () => {
     clearTimeout(openTimer); pendingWrap = null;
+    wraps.forEach(w => w.classList.remove("mega-pending"));
     wraps.forEach(w => w.classList.remove("mega-open"));
     openWrap = null;
   };
   const open = w => {
     clearTimeout(closeTimer); clearTimeout(openTimer); pendingWrap = null;
+    wraps.forEach(x => x.classList.remove("mega-pending"));
     if (openWrap && openWrap !== w) openWrap.classList.remove("mega-open");
     w.classList.add("mega-open");
     openWrap = w;
@@ -696,11 +698,15 @@
     clearTimeout(closeTimer); // painel atual não pisca ao trocar de categoria
     if (openWrap === w) return;
     clearTimeout(openTimer);
+    wraps.forEach(x => x.classList.remove("mega-pending"));
     pendingWrap = w;
+    void w.offsetWidth; // reinicia a barra de carregamento na nova categoria
+    w.classList.add("mega-pending");
     openTimer = setTimeout(() => { if (pendingWrap === w) open(w); }, OPEN_DELAY);
   };
   const scheduleClose = () => {
     clearTimeout(openTimer); pendingWrap = null; // saiu antes do atraso: não abre
+    wraps.forEach(w => w.classList.remove("mega-pending"));
     clearTimeout(closeTimer);
     closeTimer = setTimeout(closeAll, 260); // tolerância ao ir do item ao painel
   };

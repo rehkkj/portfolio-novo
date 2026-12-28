@@ -2342,3 +2342,15 @@ footer{
 .mega-item:nth-child(6){transition-delay:350ms}.mega-item:nth-child(7){transition-delay:420ms}
 .mega-item:nth-child(8){transition-delay:490ms}.mega-item:nth-child(9){transition-delay:560ms}
 .mega-item:hover,.mega-item:focus-visible{transition-delay:0s}
+
+/* v96: linha do header = barra de carregamento do atraso do mega menu */
+.site-header .nav-has-mega:hover>a::after{transform:scaleX(0)}
+.site-header .nav-has-mega.mega-pending>a::after{
+  transform:scaleX(1);transition:transform 1s linear}
+.site-header .nav-has-mega.mega-open>a::after,
+.site-header .nav-has-mega:focus-within>a::after{
+  transform:scaleX(1);transition:transform var(--t-panel) var(--ease-out)}
+.site-header .nav-has-mega>a.nav-cta::after{display:none}
+@media (prefers-reduced-motion:reduce){
+  .site-header .nav-has-mega.mega-pending>a::after{transition:none}
+}

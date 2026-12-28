@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=95" />
+  <link rel="stylesheet" href="style.css?v=96" />
 </head>
 <body class="win-page">
   <div class="win-bg" aria-hidden="true"><img src="imgs/gravura/intro-anjos.svg?v=61" alt="" /></div>
@@ -164,14 +164,18 @@
   const wraps=[...document.querySelectorAll(".nav-has-mega")];
   let closeTimer=0,openTimer=0,openWrap=null,pendingWrap=null;
   const closeAll=()=>{clearTimeout(openTimer);pendingWrap=null;
+    wraps.forEach(w=>w.classList.remove("mega-pending"));
     wraps.forEach(w=>w.classList.remove("mega-open"));openWrap=null;};
   const openW=w=>{clearTimeout(closeTimer);clearTimeout(openTimer);pendingWrap=null;
+    wraps.forEach(x=>x.classList.remove("mega-pending"));
     if(openWrap&&openWrap!==w) openWrap.classList.remove("mega-open");
     w.classList.add("mega-open");openWrap=w;};
   const schedOpen=w=>{clearTimeout(closeTimer);if(openWrap===w)return;
-    clearTimeout(openTimer);pendingWrap=w;
-    openTimer=setTimeout(()=>{if(pendingWrap===w)openW(w);},700);};
+    clearTimeout(openTimer);wraps.forEach(x=>x.classList.remove("mega-pending"));
+    pendingWrap=w;void w.offsetWidth;w.classList.add("mega-pending");
+    openTimer=setTimeout(()=>{if(pendingWrap===w)openW(w);},1000);};
   const sched=()=>{clearTimeout(openTimer);pendingWrap=null;
+    wraps.forEach(w=>w.classList.remove("mega-pending"));
     clearTimeout(closeTimer);closeTimer=setTimeout(closeAll,260);};
   if(matchMedia("(hover:hover) and (pointer:fine)").matches)
     wraps.forEach(w=>{w.addEventListener("mouseenter",()=>schedOpen(w));
