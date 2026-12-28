@@ -54,11 +54,29 @@
     msg.className = "msg " + tipo;
   }
 
-  // O link de recuperação chega com a sessão no fragmento da URL.
-  // Se não houver sessão, o link expirou ou já foi usado.
+  // O link de recuperação chega com a sessão no fragmento da URL e o
+  // supabase-js processa isso de forma assíncrona: espera o evento de
+  // recuperação ou uma sessão aparecer antes de declarar o link inválido.
+  let sessaoOk = false;
+  function liberar() {
+    sessaoOk = true;
+    btn.disabled = false;
+    msg.className = "msg";
+    msg.textContent = "";
+  }
+  client.auth.onAuthStateChange((evento, sessao) => {
+    if (sessao && (evento === "PASSWORD_RECOVERY" || evento === "SIGNED_IN" || evento === "INITIAL_SESSION")) {
+      liberar();
+    }
+  });
   async function conferirSessao() {
-    const { data } = await client.auth.getSession();
-    if (!data.session) {
+    btn.disabled = true;
+    for (let i = 0; i < 20 && !sessaoOk; i++) {
+      const { data } = await client.auth.getSession();
+      if (data.session) { liberar(); return; }
+      await new Promise((r) => setTimeout(r, 500));
+    }
+    if (!sessaoOk) {
       mostrar("Este link expirou ou já foi usado. Peça um novo e-mail de recuperação de senha e tente de novo.", "erro");
       btn.disabled = true;
     }
