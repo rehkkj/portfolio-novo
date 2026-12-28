@@ -1798,3 +1798,6 @@ h1,h2,h3,.section-head h2,.hero h1,.hero-min h1,.contact-copy h2{
   .pw-stage{height:54vh}
   .win-window .pw-info,.pw-window .pw-info{padding:12px 16px 14px}
 }
+.no-site-note{opacity:.75;font-size:.92em}
+.no-site-badge{position:absolute;top:14px;left:14px;z-index:2;padding:6px 12px;border:1px solid rgba(255,255,255,.35);border-radius:99px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(20,24,40,.55);color:#eceef5}
+.win-reading{position:relative}
