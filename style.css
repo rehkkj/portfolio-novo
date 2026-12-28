@@ -2333,3 +2333,12 @@ footer{
 .site-header.scrolled.at-footer .desktop-nav>a,
 .site-header.scrolled.at-footer .nav-item>a,
 .site-header.scrolled.at-footer .brand-name{color:#eceef5;text-shadow:0 2px 18px rgba(2,4,20,.8)}
+/* v95b: escrita dos textos do mega menu mais lenta e legível */
+.mega-head{transition:opacity .55s ease,transform .55s var(--ease-out),clip-path .8s var(--ease-out)}
+.mega-item{transition:opacity .55s ease,transform .55s var(--ease-out),clip-path .85s var(--ease-out),
+  background-color var(--t-item) ease,color var(--t-item) ease}
+.mega-item:nth-child(2){transition-delay:70ms}.mega-item:nth-child(3){transition-delay:140ms}
+.mega-item:nth-child(4){transition-delay:210ms}.mega-item:nth-child(5){transition-delay:280ms}
+.mega-item:nth-child(6){transition-delay:350ms}.mega-item:nth-child(7){transition-delay:420ms}
+.mega-item:nth-child(8){transition-delay:490ms}.mega-item:nth-child(9){transition-delay:560ms}
+.mega-item:hover,.mega-item:focus-visible{transition-delay:0s}

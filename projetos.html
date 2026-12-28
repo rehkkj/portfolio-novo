@@ -9,11 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=94" />
+  <link rel="stylesheet" href="style.css?v=95" />
 </head>
 <body class="win-page">
   <div class="win-bg" aria-hidden="true"><img src="imgs/gravura/intro-anjos.svg?v=61" alt="" /></div>
-  <header class="site-header win-header">
+  <header class="site-header win-header scrolled">
     <nav class="desktop-nav nav-left" aria-label="Navegação principal">
       <span class="nav-has-mega"><a href="index.html#sobre" aria-haspopup="true">Sobre</a><span class="mega-panel" role="menu"><span class="mega-inner"><div class="mega-col"><p class="mega-head">Perfil</p><a class="mega-item" href="index.html#sobre"><span class="mega-txt"><strong>Sobre</strong><small>Dados e construção, sem ruído visual</small></span><span class="mega-arrow">→</span></a><a class="mega-item" href="index.html#trajetoria"><span class="mega-txt"><strong>Trajetória</strong><small>Onde eu estou agora</small></span><span class="mega-arrow">→</span></a></div><div class="mega-col"><p class="mega-head">Agora</p><a class="mega-item" href="index.html#trajetoria"><span class="mega-txt"><strong>Estágio na CASSI</strong><small>Governança, riscos e dashboards</small></span><span class="mega-arrow">→</span></a><a class="mega-item" href="index.html#trajetoria"><span class="mega-txt"><strong>ADS — UniProjeção</strong><small>4º período, desde 2025</small></span><span class="mega-arrow">→</span></a></div></span></span></span>
       <span class="nav-has-mega"><a href="projetos.html" class="active" aria-haspopup="true">Projetos</a><span class="mega-panel" role="menu"><span class="mega-inner"><div class="mega-col mega-col-wide"><p class="mega-head">Com site, para abrir e navegar</p><div class="mega-grid"><a class="mega-item" href="projetos.html?p=0"><span class="mega-num">01</span><span class="mega-txt"><strong>Databricks Academy</strong><small>Plataforma de estudos interativa, projeto mais atual</small></span><span class="mega-arrow">→</span></a><a class="mega-item" href="projetos.html?p=1"><span class="mega-num">02</span><span class="mega-txt"><strong>ReadingLibrary</strong><small>Biblioteca digital para PDF, EPUB e CBZ</small></span><span class="mega-arrow">→</span></a><a class="mega-item" href="projetos.html?p=2"><span class="mega-num">03</span><span class="mega-txt"><strong>Aura Beleza</strong><small>Loja de cosméticos multimarcas</small></span><span class="mega-arrow">→</span></a><a class="mega-item" href="projetos.html?p=3"><span class="mega-num">04</span><span class="mega-txt"><strong>Sidean</strong><small>Site institucional de materiais elétricos</small></span><span class="mega-arrow">→</span></a><a class="mega-item" href="projetos.html?p=4"><span class="mega-num">05</span><span class="mega-txt"><strong>TecBlog</strong><small>Blog de tecnologia responsivo</small></span><span class="mega-arrow">→</span></a><a class="mega-item" href="projetos.html?p=5"><span class="mega-num">06</span><span class="mega-txt"><strong>Tela de Login</strong><small>Interface de login e cadastro</small></span><span class="mega-arrow">→</span></a><a class="mega-item" href="projetos.html?p=6"><span class="mega-num">07</span><span class="mega-txt"><strong>Dashboard de Conformidade</strong><small>Power BI para leitura, sem site</small></span><span class="mega-arrow">→</span></a><a class="mega-item" href="projetos.html?p=7"><span class="mega-num">08</span><span class="mega-txt"><strong>OmniVisual BI Studio</strong><small>Visual personalizado para Power BI</small></span><span class="mega-arrow">→</span></a></div></div></span></span></span>
@@ -133,33 +133,48 @@
     if(Math.abs(dx)>70) step(dx<0?1:-1);
   },{passive:true});
 
-  /* v85: mesmo header da home (some ao descer, reaparece ao subir
-     em grafite com ícone) + mega menu por hover/foco */
+  /* v95: projetos sempre grafite com logo; mesma máquina de estados da
+     home: some no início do movimento, reaparece ainda rolando após
+     ~160px no mesmo sentido, histerese de 28px na troca, sem timers */
   const header=document.querySelector(".site-header");
-  let lastY=scrollY;
+  header.classList.add("scrolled");
   const showH=()=>header.classList.remove("header-hidden");
   const hideH=()=>{header.classList.add("header-hidden");
     document.querySelectorAll(".nav-has-mega.mega-open").forEach(w=>w.classList.remove("mega-open"));
     if(header.contains(document.activeElement)) document.activeElement.blur();};
-  let settleT=0;
-  const updH=()=>{const y=scrollY,swapY=innerHeight*0.9;
-    if(header.classList.contains("scrolled")){if(y<swapY-24)header.classList.remove("scrolled");}
-    else if(y>swapY+24)header.classList.add("scrolled");
-    if(y<=swapY){clearTimeout(settleT);showH();}
-    else if(Math.abs(y-lastY)>4){hideH();clearTimeout(settleT);settleT=setTimeout(showH,220);}
-    if(Math.abs(y-lastY)>4) lastY=y;};
-  addEventListener("scroll",updH,{passive:true});
-  header.addEventListener("focusin",showH);
-  updH();
+  const H={y:scrollY,dir:0,travel:0,hidden:false,lastMove:0,pending:0};
+  const frameH=now=>{requestAnimationFrame(frameH);
+    header.classList.add("scrolled");
+    const y=scrollY,delta=y-H.y; H.y=y;
+    if(y<10){H.dir=0;H.travel=0;H.pending=0;
+      if(H.hidden){H.hidden=false;showH();} H.lastMove=now; return;}
+    if(Math.abs(delta)<0.4) return;
+    const idle=now-H.lastMove>220; H.lastMove=now;
+    const dir=delta>0?1:-1;
+    if(H.dir===0||idle){H.dir=dir;H.travel=Math.abs(delta);H.pending=0;
+      if(!H.hidden){H.hidden=true;hideH();} return;}
+    if(dir===H.dir){H.pending=0;
+      if(H.hidden){H.travel+=Math.abs(delta);
+        if(H.travel>=160){H.hidden=false;showH();}}}
+    else{H.pending+=Math.abs(delta);
+      if(H.pending>=28){H.dir=dir;H.travel=H.pending;H.pending=0;
+        if(!H.hidden){H.hidden=true;hideH();}}}};
+  requestAnimationFrame(frameH);
+  header.addEventListener("focusin",()=>{H.hidden=false;showH();});
   const wraps=[...document.querySelectorAll(".nav-has-mega")];
-  let closeTimer=0,openWrap=null;
-  const closeAll=()=>{wraps.forEach(w=>w.classList.remove("mega-open"));openWrap=null;};
-  const openW=w=>{clearTimeout(closeTimer);
+  let closeTimer=0,openTimer=0,openWrap=null,pendingWrap=null;
+  const closeAll=()=>{clearTimeout(openTimer);pendingWrap=null;
+    wraps.forEach(w=>w.classList.remove("mega-open"));openWrap=null;};
+  const openW=w=>{clearTimeout(closeTimer);clearTimeout(openTimer);pendingWrap=null;
     if(openWrap&&openWrap!==w) openWrap.classList.remove("mega-open");
     w.classList.add("mega-open");openWrap=w;};
-  const sched=()=>{clearTimeout(closeTimer);closeTimer=setTimeout(closeAll,220);};
+  const schedOpen=w=>{clearTimeout(closeTimer);if(openWrap===w)return;
+    clearTimeout(openTimer);pendingWrap=w;
+    openTimer=setTimeout(()=>{if(pendingWrap===w)openW(w);},700);};
+  const sched=()=>{clearTimeout(openTimer);pendingWrap=null;
+    clearTimeout(closeTimer);closeTimer=setTimeout(closeAll,260);};
   if(matchMedia("(hover:hover) and (pointer:fine)").matches)
-    wraps.forEach(w=>{w.addEventListener("mouseenter",()=>openW(w));
+    wraps.forEach(w=>{w.addEventListener("mouseenter",()=>schedOpen(w));
       w.addEventListener("mouseleave",sched);});
   wraps.forEach(w=>{w.addEventListener("focusin",()=>openW(w));
     w.addEventListener("focusout",e=>{if(!w.contains(e.relatedTarget)) sched();});});

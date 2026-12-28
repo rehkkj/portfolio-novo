@@ -114,52 +114,63 @@
   const headerSwapY = () => heroEl
     ? heroEl.offsetTop + heroEl.offsetHeight - header.offsetHeight
     : innerHeight * 0.9;
-  /* v93: some no início da rolagem e reaparece ainda rolando, depois de
-     percorrer uma distância curta no mesmo sentido; trocando de sentido,
-     o ciclo repete. Não depende de a rolagem parar. */
-  let headerDir = 0, headerAnchorY = scrollY, headerHidden = false;
-  const HEADER_REVEAL_DIST = 140;
+  /* v95: máquina de estados do header, fonte única = posição lida em rAF.
+     Some no início do movimento, reaparece ainda rolando após percorrer
+     ~160px no mesmo sentido; troca de sentido só conta com 28px de
+     histerese (inércia do scroll suave não faz piscar). Sem timers. */
   const finalEl = document.querySelector(".final-art");
   let atFooter = false;
-  const updateHeader = () => {
+  const H = { y: scrollY, dir: 0, travel: 0, extreme: scrollY,
+              hidden: false, lastMove: 0, pending: 0 };
+  const headerFrame = now => {
+    requestAnimationFrame(headerFrame);
     const y = scrollY, swapY = headerSwapY();
-    /* v94: no epílogo/footer o header volta ao estado do começo:
-       transparente sobre a gravura, com o nome no centro */
     if (finalEl) {
       const fr = finalEl.getBoundingClientRect();
       if (!atFooter && fr.top < 90) atFooter = true;
       else if (atFooter && fr.top > 220) atFooter = false;
       header.classList.toggle("at-footer", atFooter);
     }
-    /* nome/transparente durante todo o hero; grafite+logo só depois dele,
-       com histerese para não piscar na fronteira */
     if (header.classList.contains("scrolled")) {
       if (y < swapY - 24) header.classList.remove("scrolled");
     } else if (y > swapY + 24) header.classList.add("scrolled");
     const menuOpen = document.querySelector(".menu-overlay.open");
+    const delta = y - H.y;
+    H.y = y;
     if (y <= swapY || menuOpen) {
-      headerDir = 0; headerHidden = false; headerAnchorY = y;
-      showHeader();
+      H.dir = 0; H.travel = 0; H.extreme = y; H.pending = 0;
+      if (H.hidden) { H.hidden = false; showHeader(); }
+      H.lastMove = now;
+      return;
+    }
+    if (Math.abs(delta) < 0.4) return;
+    const idle = now - H.lastMove > 220;
+    H.lastMove = now;
+    const dir = delta > 0 ? 1 : -1;
+    if (H.dir === 0 || idle) {
+      /* início de um movimento novo: some e começa a contar o percurso */
+      H.dir = dir; H.travel = Math.abs(delta); H.extreme = y; H.pending = 0;
+      if (!H.hidden) { H.hidden = true; hideHeader(); }
+      return;
+    }
+    if (dir === H.dir) {
+      H.pending = 0;
+      H.extreme = dir > 0 ? Math.max(H.extreme, y) : Math.min(H.extreme, y);
+      if (H.hidden) {
+        H.travel += Math.abs(delta);
+        if (H.travel >= 160) { H.hidden = false; showHeader(); }
+      }
     } else {
-      const delta = y - lastY;
-      if (Math.abs(delta) >= 2) {
-        const dir = delta > 0 ? 1 : -1;
-        if (dir !== headerDir) {
-          headerDir = dir;
-          headerAnchorY = y;
-          headerHidden = true;
-          hideHeader();
-        } else if (headerHidden && Math.abs(y - headerAnchorY) >= HEADER_REVEAL_DIST) {
-          headerHidden = false;
-          showHeader();
-        }
+      /* sentido contrário: só vira o ciclo com histerese de 28px */
+      H.pending += Math.abs(delta);
+      if (H.pending >= 28) {
+        H.dir = dir; H.travel = H.pending; H.pending = 0; H.extreme = y;
+        if (!H.hidden) { H.hidden = true; hideHeader(); }
       }
     }
-    lastY = y;
   };
-  addEventListener("scroll", updateHeader, { passive: true });
-  header.addEventListener("focusin", () => { headerHidden = false; showHeader(); });
-  updateHeader();
+  requestAnimationFrame(headerFrame);
+  header.addEventListener("focusin", () => { H.hidden = false; showHeader(); });
 
   /* Split-text do hero, palavra por palavra */
   const h1 = $(".hero h1");
