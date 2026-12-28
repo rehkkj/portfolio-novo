@@ -1452,3 +1452,49 @@ footer{background:#c7c7c4;border-top-color:#acaca8;color:#14161a}
 .hero-min-bg img,.trajectory-art img,.final-art img,.footer-art img,
 .montage img,.panorama img{
   filter:grayscale(1) contrast(1.06) brightness(.92) sepia(1) hue-rotate(192deg) saturate(3.2)}
+
+/* ===== v69: fundo grafite escuro (foto da referência dele: cinza bem
+   escuro, quase grafite azulado — não branco nem cinza claro) ===== */
+body{background:#262b3d;color:#eceef5}
+.sheet{background:#262b3d}
+.section,.trajectory{background:#262b3d;color:#eceef5}
+.section-head h2,.contact-copy h2,.feature-card h3,.project-copy h3,
+.trajectory-list h3,.skill-row strong{color:#f4f6ff}
+.section-head p,.feature-card p,.project-copy p,.skill-row p,.trajectory-list p,
+.contact-copy p,.contact-form label,.segmented button{color:#b6bccf}
+.eyebrow,.eyebrow.dark,.feature-number,.feature-number.light,.tags span,
+.cert-row span:nth-child(2),.cert-row span:nth-child(3),.contact-form small{color:#98a0b8}
+.feature-card p a,.project-copy>a,.project-links a,.contact-links a,.text-link{color:#a9baff}
+.project-copy>a:hover,.project-links a:hover,.contact-links a:hover{color:#fff}
+.segmented{border-color:rgba(236,238,245,.28)}
+.segmented button.active{background:#eceef5;color:#262b3d}
+.skill-row{border-bottom-color:rgba(236,238,245,.16)}
+.skill-bar{background:rgba(236,238,245,.18)}
+.skill-bar i{background:#8ca2ff}
+.trajectory-list article{border-left-color:rgba(236,238,245,.28)}
+.trajectory-list article::before{background:#262b3d;border-color:#98a0b8}
+.command-box code{color:#eceef5}
+.command-box button{background:#eceef5;color:#262b3d}
+.command-box button:hover{background:#8ca2ff;color:#10142a}
+.cert-list{border-top-color:rgba(236,238,245,.28)}
+.cert-row{border-bottom-color:rgba(236,238,245,.16);color:#eceef5}
+.contact-form input,.contact-form textarea{border-bottom-color:rgba(236,238,245,.4);color:#f4f6ff}
+.contact-form input:focus,.contact-form textarea:focus{border-bottom-color:#8ca2ff}
+.contact-section .button-blue{background:#eceef5;color:#262b3d}
+.contact-section .button-blue:hover{background:#8ca2ff;color:#10142a}
+/* footer sobre a gravura: texto claro de volta */
+footer{color:#eceef5}
+.footer-grid p{color:#b6bccf}
+.footer-transition,.footer-bottom,.footer-grid h3{color:#98a0b8;border-top-color:rgba(236,238,245,.16)}
+.footer-grid a{color:#b6bccf}
+.footer-grid a:hover{color:#fff}
+.footer-emblems{color:#98a0b8}
+/* header depois de rolar acompanha o grafite */
+.site-header.scrolled{background:rgba(38,43,61,.94);border-bottom-color:rgba(236,238,245,.16)}
+.site-header.scrolled .brand-name,.site-header.scrolled .desktop-nav>a,
+.site-header.scrolled .nav-item>a{color:#eceef5}
+.site-header.scrolled .menu-button{border-color:rgba(236,238,245,.4)}
+.site-header.scrolled .menu-button span{background:#eceef5}
+::-webkit-scrollbar-track{background:#262b3d}
+::-webkit-scrollbar-thumb{background:#4a5169;border-color:#262b3d}
+::-webkit-scrollbar-thumb:hover{background:#646c88}
