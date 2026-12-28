@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=96" />
+  <link rel="stylesheet" href="style.css?v=97" />
 </head>
 <body class="win-page">
   <div class="win-bg" aria-hidden="true"><img src="imgs/gravura/intro-anjos.svg?v=61" alt="" /></div>
@@ -133,34 +133,46 @@
     if(Math.abs(dx)>70) step(dx<0?1:-1);
   },{passive:true});
 
-  /* v95: projetos sempre grafite com logo; mesma máquina de estados da
-     home: some no início do movimento, reaparece ainda rolando após
-     ~160px no mesmo sentido, histerese de 28px na troca, sem timers */
+  /* v97: projetos sempre grafite com logo; mesma máquina estabilizada da
+     home: some no início, reaparece rolando após ~160px, histerese de
+     90px, mínimos de 800ms visível/500ms escondido, modo calmo visível
+     ao alternar rápido (2 inversões em 1,5s) ou rolar muito rápido */
   const header=document.querySelector(".site-header");
   header.classList.add("scrolled");
   const showH=()=>header.classList.remove("header-hidden");
   const hideH=()=>{header.classList.add("header-hidden");
     document.querySelectorAll(".nav-has-mega.mega-open").forEach(w=>w.classList.remove("mega-open"));
     if(header.contains(document.activeElement)) document.activeElement.blur();};
-  const H={y:scrollY,dir:0,travel:0,hidden:false,lastMove:0,pending:0};
+  const H={y:scrollY,dir:0,travel:0,hidden:false,lastMove:0,pending:0,
+           shownAt:0,hiddenAt:0,calmUntil:0,flips:[]};
+  const tryHide=now=>{if(H.hidden)return;
+    if(now<H.calmUntil||now-H.shownAt<800)return;
+    H.hidden=true;H.hiddenAt=now;hideH();};
+  const forceShow=now=>{if(!H.hidden)return;
+    H.hidden=false;H.shownAt=now;showH();};
   const frameH=now=>{requestAnimationFrame(frameH);
     header.classList.add("scrolled");
     const y=scrollY,delta=y-H.y; H.y=y;
     if(y<10){H.dir=0;H.travel=0;H.pending=0;
-      if(H.hidden){H.hidden=false;showH();} H.lastMove=now; return;}
+      forceShow(now); H.lastMove=now; return;}
+    if(H.hidden&&H.travel>=160&&now-H.hiddenAt>=500)forceShow(now);
     if(Math.abs(delta)<0.4) return;
+    const dt=Math.max(1,now-H.lastMove);
     const idle=now-H.lastMove>220; H.lastMove=now;
+    if(Math.abs(delta)/dt>3||Math.abs(delta)>48){
+      H.calmUntil=Math.max(H.calmUntil,now+1200); forceShow(now);}
     const dir=delta>0?1:-1;
     if(H.dir===0||idle){H.dir=dir;H.travel=Math.abs(delta);H.pending=0;
-      if(!H.hidden){H.hidden=true;hideH();} return;}
+      tryHide(now); return;}
     if(dir===H.dir){H.pending=0;
-      if(H.hidden){H.travel+=Math.abs(delta);
-        if(H.travel>=160){H.hidden=false;showH();}}}
+      if(H.hidden)H.travel+=Math.abs(delta);}
     else{H.pending+=Math.abs(delta);
-      if(H.pending>=28){H.dir=dir;H.travel=H.pending;H.pending=0;
-        if(!H.hidden){H.hidden=true;hideH();}}}};
+      if(H.pending>=90){
+        H.flips=H.flips.filter(t=>now-t<1500); H.flips.push(now);
+        if(H.flips.length>=2){H.calmUntil=now+2000; forceShow(now);}
+        H.dir=dir;H.travel=H.pending;H.pending=0; tryHide(now);}}};
   requestAnimationFrame(frameH);
-  header.addEventListener("focusin",()=>{H.hidden=false;showH();});
+  header.addEventListener("focusin",()=>forceShow(performance.now()));
   const wraps=[...document.querySelectorAll(".nav-has-mega")];
   let closeTimer=0,openTimer=0,openWrap=null,pendingWrap=null;
   const closeAll=()=>{clearTimeout(openTimer);pendingWrap=null;

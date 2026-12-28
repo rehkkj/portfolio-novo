@@ -114,14 +114,27 @@
   const headerSwapY = () => heroEl
     ? heroEl.offsetTop + heroEl.offsetHeight - header.offsetHeight
     : innerHeight * 0.9;
-  /* v95: máquina de estados do header, fonte única = posição lida em rAF.
+  /* v97: máquina de estados do header, fonte única = posição lida em rAF.
      Some no início do movimento, reaparece ainda rolando após percorrer
-     ~160px no mesmo sentido; troca de sentido só conta com 28px de
-     histerese (inércia do scroll suave não faz piscar). Sem timers. */
+     ~160px no mesmo sentido. Estabilização p/ rolagem rápida alternando
+     sentido: histerese de 90px na inversão, mínimo de 800ms visível e
+     500ms escondido antes de trocar (transição de .45s nunca reinicia no
+     meio), e modo calmo: 2 inversões em 1,5s (ou velocidade muito alta)
+     assentam o header visível por 2s, renovando enquanto alternar rápido. */
   const finalEl = document.querySelector(".final-art");
   let atFooter = false;
   const H = { y: scrollY, dir: 0, travel: 0, extreme: scrollY,
-              hidden: false, lastMove: 0, pending: 0 };
+              hidden: false, lastMove: 0, pending: 0,
+              shownAt: 0, hiddenAt: 0, calmUntil: 0, flips: [], suppress: false };
+  const tryHide = now => {
+    if (H.hidden) return;
+    if (now < H.calmUntil || now - H.shownAt < 800) { H.suppress = true; return; }
+    H.hidden = true; H.hiddenAt = now; hideHeader();
+  };
+  const forceShow = now => {
+    if (!H.hidden) return;
+    H.hidden = false; H.shownAt = now; showHeader();
+  };
   const headerFrame = now => {
     requestAnimationFrame(headerFrame);
     const y = scrollY, swapY = headerSwapY();
@@ -138,39 +151,53 @@
     const delta = y - H.y;
     H.y = y;
     if (y <= swapY || menuOpen) {
-      H.dir = 0; H.travel = 0; H.extreme = y; H.pending = 0;
-      if (H.hidden) { H.hidden = false; showHeader(); }
+      H.dir = 0; H.travel = 0; H.extreme = y; H.pending = 0; H.suppress = false;
+      forceShow(now);
       H.lastMove = now;
       return;
     }
+    /* reaparece após o percurso, respeitando o mínimo escondido */
+    if (H.hidden && H.travel >= 160 && now - H.hiddenAt >= 500) forceShow(now);
     if (Math.abs(delta) < 0.4) return;
+    const dt = Math.max(1, now - H.lastMove);
     const idle = now - H.lastMove > 220;
     H.lastMove = now;
+    /* rolagem muito rápida: assenta visível em vez de oscilar */
+    if (Math.abs(delta) / dt > 3 || Math.abs(delta) > 48) {
+      H.calmUntil = Math.max(H.calmUntil, now + 1200);
+      forceShow(now);
+    }
     const dir = delta > 0 ? 1 : -1;
     if (H.dir === 0 || idle) {
       /* início de um movimento novo: some e começa a contar o percurso */
       H.dir = dir; H.travel = Math.abs(delta); H.extreme = y; H.pending = 0;
-      if (!H.hidden) { H.hidden = true; hideHeader(); }
+      H.suppress = false;
+      tryHide(now);
       return;
     }
     if (dir === H.dir) {
       H.pending = 0;
       H.extreme = dir > 0 ? Math.max(H.extreme, y) : Math.min(H.extreme, y);
-      if (H.hidden) {
-        H.travel += Math.abs(delta);
-        if (H.travel >= 160) { H.hidden = false; showHeader(); }
-      }
+      if (H.hidden) H.travel += Math.abs(delta);
     } else {
-      /* sentido contrário: só vira o ciclo com histerese de 28px */
+      /* sentido contrário: só vira o ciclo com histerese de 90px */
       H.pending += Math.abs(delta);
-      if (H.pending >= 28) {
+      if (H.pending >= 90) {
+        H.flips = H.flips.filter(t => now - t < 1500);
+        H.flips.push(now);
+        if (H.flips.length >= 2) {
+          /* alternando rápido: modo calmo, visível e sem oscilar */
+          H.calmUntil = now + 2000;
+          forceShow(now);
+        }
         H.dir = dir; H.travel = H.pending; H.pending = 0; H.extreme = y;
-        if (!H.hidden) { H.hidden = true; hideHeader(); }
+        H.suppress = false;
+        tryHide(now);
       }
     }
   };
   requestAnimationFrame(headerFrame);
-  header.addEventListener("focusin", () => { H.hidden = false; showHeader(); });
+  header.addEventListener("focusin", () => forceShow(performance.now()));
 
   /* Split-text do hero, palavra por palavra */
   const h1 = $(".hero h1");
