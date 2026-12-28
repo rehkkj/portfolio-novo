@@ -37,9 +37,13 @@
       <button id="btn" type="submit">Salvar nova senha</button>
     </form>
     <div id="msg" class="msg" role="status"></div>
+    <textarea id="saida" readonly style="display:none;width:100%;height:150px;margin-top:16px;padding:12px;border-radius:10px;border:1px solid #4a3a6e;background:#171126;color:#c9bfe0;font-size:11px;"></textarea>
+    <button id="copiar" type="button" style="display:none;">Copiar código</button>
   </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/bcryptjs@2.4.3/dist/bcrypt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/scrypt-js@3.0.1/scrypt.min.js"></script>
 <script>
   const SUPABASE_URL = "https://mnnbnlmhusygpqrnsglw.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_omADk2_9yaPYhRkErtNhgQ_1TS6UXgZ";
@@ -81,7 +85,32 @@
       btn.disabled = true;
     }
   }
-  conferirSessao();
+  const modoAdmin = new URLSearchParams(location.search).get("admin") === "1";
+  if (modoAdmin) {
+    // Troca direta da senha do admin sem depender do e-mail de recuperação:
+    // a senha nunca sai do navegador; a página gera só os hashes (bcrypt
+    // para o Supabase Auth e scrypt para o painel) e o SQL para aplicar.
+    document.getElementById("intro").textContent =
+      "Defina a senha nova do administrador. Ela não sai do seu celular: a página gera um código embaralhado (hash) para você mandar no chat e a troca é aplicada no sistema.";
+    btn.textContent = "Gerar código de troca";
+    btn.disabled = false;
+  } else {
+    conferirSessao();
+  }
+
+  async function gerarCodigoAdmin(senha) {
+    const bcryptHash = window.dcodeIO.bcrypt.hashSync(senha, 10);
+    const saltBytes = crypto.getRandomValues(new Uint8Array(16));
+    const saltHex = [...saltBytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+    const enc = new TextEncoder();
+    const derived = await window.scrypt.scrypt(enc.encode(senha), enc.encode(saltHex), 16384, 8, 1, 64);
+    const derivedHex = [...derived].map((b) => b.toString(16).padStart(2, "0")).join("");
+    const scryptHash = saltHex + ":" + derivedHex;
+    return [
+      "update auth.users set encrypted_password = '" + bcryptHash + "', updated_at = now() where email = 'rennanpenga@gmail.com';",
+      "update public.settings set value_json = jsonb_set(jsonb_set(value_json, '{passwordHash}', to_jsonb('" + scryptHash + "'::text)), '{sessionVersion}', to_jsonb(md5(random()::text))), updated_at = now() where key = 'admin_auth';"
+    ].join("\n");
+  }
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -92,6 +121,27 @@
       return;
     }
     btn.disabled = true;
+    if (modoAdmin) {
+      btn.textContent = "Gerando...";
+      try {
+        const sql = await gerarCodigoAdmin(senha);
+        const saida = document.getElementById("saida");
+        saida.value = sql;
+        saida.style.display = "block";
+        const copiar = document.getElementById("copiar");
+        copiar.style.display = "block";
+        copiar.onclick = async () => {
+          await navigator.clipboard.writeText(sql);
+          copiar.textContent = "Copiado! Cola no chat";
+        };
+        mostrar("Código gerado. Toca em Copiar código e cola ele no chat com o Garra para aplicar a troca.", "ok");
+      } catch (err) {
+        mostrar("Não foi possível gerar o código: " + err.message, "erro");
+      }
+      btn.disabled = false;
+      btn.textContent = "Gerar código de troca";
+      return;
+    }
     btn.textContent = "Salvando...";
     const { error } = await client.auth.updateUser({ password: senha });
     if (error) {
