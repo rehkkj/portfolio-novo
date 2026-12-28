@@ -2354,3 +2354,48 @@ footer{
 @media (prefers-reduced-motion:reduce){
   .site-header .nav-has-mega.mega-pending>a::after{transition:none}
 }
+
+/* ===== v98: brilho correndo ao redor das bordas dos cards, BEM sutil =====
+   Um filete de luz azul cobalto percorre o perímetro devagar, quase
+   imperceptível em repouso. Usa ::before mascarado numa faixa de 1px;
+   o brilho de passar o mouse continua no ::after, mais presente. */
+@property --v98a{syntax:"<angle>";initial-value:0deg;inherits:false}
+.project,.feature-card,.skill-table,.cert-list,.command-box,
+.contact-form,.win-window{position:relative}
+.project::before,.feature-card::before,.skill-table::before,
+.cert-list::before,.command-box::before,.contact-form::before,
+.win-window::before{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  border-radius:0;padding:1px;opacity:1!important;
+  background:conic-gradient(from var(--v98a),
+    transparent 0deg,transparent 255deg,
+    rgba(77,104,255,.05) 300deg,rgba(140,162,255,.22) 335deg,
+    rgba(190,205,255,.34) 352deg,rgba(140,162,255,.22) 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+          mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+          mask-composite:exclude;
+  animation:v98borderRun 14s linear infinite}
+.project:nth-child(even)::before,.cert-list::before{animation-delay:-7s}
+.feature-card:nth-child(2)::before,.contact-form::before{animation-delay:-4s}
+.skill-table::before,.command-box::before{animation-delay:-10s}
+@keyframes v98borderRun{to{--v98a:360deg}}
+/* hover continua mandando: brilho do mouse mais presente que o de repouso */
+@media (hover:hover) and (pointer:fine){
+  .project:hover::before,.feature-card:hover::before,
+  .skill-table:hover::before,.cert-list:hover::before,
+  .command-box:hover::before,.contact-form:hover::before,
+  .win-window:hover::before{opacity:.55!important}}
+@media (prefers-reduced-motion:reduce){
+  .project::before,.feature-card::before,.skill-table::before,
+  .cert-list::before,.command-box::before,.contact-form::before,
+  .win-window::before{animation:none}}
+
+/* v98b: respiro fino entre o nome do header e o título do hero.
+   Só espaçamento e um véu discreto no topo; visual igual. */
+.hero-min{padding-top:154px}
+.site-header:not(.scrolled){
+  background:linear-gradient(180deg,rgba(7,11,40,.42),rgba(7,11,40,.16) 62%,transparent)}
+.site-header:not(.scrolled) .brand-name{
+  text-shadow:0 2px 16px rgba(2,4,20,.85),0 0 34px rgba(2,4,20,.55)}
+@media(max-width:760px){.hero-min{padding-top:132px}}

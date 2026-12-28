@@ -114,24 +114,31 @@
   const headerSwapY = () => heroEl
     ? heroEl.offsetTop + heroEl.offsetHeight - header.offsetHeight
     : innerHeight * 0.9;
-  /* v97: máquina de estados do header, fonte única = posição lida em rAF.
-     Some no início do movimento, reaparece ainda rolando após percorrer
-     ~160px no mesmo sentido. Estabilização p/ rolagem rápida alternando
-     sentido: histerese de 90px na inversão, mínimo de 800ms visível e
-     500ms escondido antes de trocar (transição de .45s nunca reinicia no
-     meio), e modo calmo: 2 inversões em 1,5s (ou velocidade muito alta)
-     assentam o header visível por 2s, renovando enquanto alternar rápido. */
+  /* v98: máquina de estados do header, simétrica nos dois sentidos.
+     Descendo ou subindo o ciclo é o mesmo: some no início do movimento
+     (inversão confirmada com só 16px, igual nos dois sentidos) e
+     reaparece ainda rolando após percorrer ~160px no mesmo sentido.
+     Correções da assimetria anterior: a inversão não espera mais 90px
+     para esconder; velocidade alta num sentido só não força mostrar
+     nem entra em modo calmo; esconder adiado pela transição é tentado
+     de novo em vez de ser descartado. Modo calmo só para alternância
+     rápida de verdade (2 inversões com menos de 500ms entre elas),
+     assentando visível sem oscilar. */
   const finalEl = document.querySelector(".final-art");
   let atFooter = false;
   const H = { y: scrollY, dir: 0, travel: 0, extreme: scrollY,
               hidden: false, lastMove: 0, pending: 0,
-              shownAt: 0, hiddenAt: 0, calmUntil: 0, flips: [], suppress: false };
+              shownAt: 0, hiddenAt: 0, calmUntil: 0,
+              lastFlip: 0, rapidFlips: 0, wantHide: false };
   const tryHide = now => {
-    if (H.hidden) return;
-    if (now < H.calmUntil || now - H.shownAt < 800) { H.suppress = true; return; }
+    if (H.hidden) { H.wantHide = false; return; }
+    if (now < H.calmUntil) { H.wantHide = false; return; }
+    if (now - H.shownAt < 420) { H.wantHide = true; return; }
+    H.wantHide = false;
     H.hidden = true; H.hiddenAt = now; hideHeader();
   };
   const forceShow = now => {
+    H.wantHide = false;
     if (!H.hidden) return;
     H.hidden = false; H.shownAt = now; showHeader();
   };
@@ -151,51 +158,51 @@
     const delta = y - H.y;
     H.y = y;
     if (y <= swapY || menuOpen) {
-      H.dir = 0; H.travel = 0; H.extreme = y; H.pending = 0; H.suppress = false;
+      H.dir = 0; H.travel = 0; H.extreme = y; H.pending = 0;
       forceShow(now);
       H.lastMove = now;
       return;
     }
-    /* reaparece após o percurso, respeitando o mínimo escondido */
-    if (H.hidden && H.travel >= 160 && now - H.hiddenAt >= 500) forceShow(now);
+    /* reaparece após o percurso, igual nos dois sentidos */
+    if (H.hidden && H.travel >= 160 && now - H.hiddenAt >= 300) forceShow(now);
+    /* esconder adiado pela transição: tenta de novo, não descarta */
+    if (H.wantHide && !H.hidden && H.travel < 140) tryHide(now);
     if (Math.abs(delta) < 0.4) return;
-    const dt = Math.max(1, now - H.lastMove);
     const idle = now - H.lastMove > 220;
     H.lastMove = now;
-    /* rolagem muito rápida: assenta visível em vez de oscilar */
-    if (Math.abs(delta) / dt > 3 || Math.abs(delta) > 48) {
-      H.calmUntil = Math.max(H.calmUntil, now + 1200);
-      forceShow(now);
-    }
     const dir = delta > 0 ? 1 : -1;
     if (H.dir === 0 || idle) {
-      /* início de um movimento novo: some e começa a contar o percurso */
+      /* início de um movimento novo: some e conta o percurso */
+      if (H.dir !== 0 && dir !== H.dir) {
+        H.rapidFlips = now - H.lastFlip < 500 ? H.rapidFlips + 1 : 0;
+        H.lastFlip = now;
+        if (H.rapidFlips >= 2) { H.calmUntil = now + 1600; forceShow(now); }
+      }
       H.dir = dir; H.travel = Math.abs(delta); H.extreme = y; H.pending = 0;
-      H.suppress = false;
       tryHide(now);
       return;
     }
     if (dir === H.dir) {
       H.pending = 0;
       H.extreme = dir > 0 ? Math.max(H.extreme, y) : Math.min(H.extreme, y);
-      if (H.hidden) H.travel += Math.abs(delta);
+      H.travel += Math.abs(delta);
     } else {
-      /* sentido contrário: só vira o ciclo com histerese de 90px */
-      H.pending += Math.abs(delta);
-      if (H.pending >= 90) {
-        H.flips = H.flips.filter(t => now - t < 1500);
-        H.flips.push(now);
-        if (H.flips.length >= 2) {
-          /* alternando rápido: modo calmo, visível e sem oscilar */
-          H.calmUntil = now + 2000;
+      /* sentido contrário: confirma com 16px, igual subindo e descendo */
+      H.pending = Math.abs(y - H.extreme);
+      if (H.pending >= 16) {
+        H.rapidFlips = now - H.lastFlip < 500 ? H.rapidFlips + 1 : 0;
+        H.lastFlip = now;
+        if (H.rapidFlips >= 2) {
+          /* alternando rápido de verdade: assenta visível, sem oscilar */
+          H.calmUntil = now + 1600;
           forceShow(now);
         }
         H.dir = dir; H.travel = H.pending; H.pending = 0; H.extreme = y;
-        H.suppress = false;
         tryHide(now);
       }
     }
   };
+  requestAnimationFrame(headerFrame);
   requestAnimationFrame(headerFrame);
   header.addEventListener("focusin", () => forceShow(performance.now()));
 
@@ -540,7 +547,7 @@
     if (y > vh * 1.2) return;
     bg.style.transform = `translateY(${(y * 0.62).toFixed(1)}px)`;
     if (inner) {
-      inner.style.transform = `translateY(${(-y * 0.2).toFixed(1)}px)`;
+      inner.style.transform = `translateY(${(-y * 0.14).toFixed(1)}px)`; /* v98b: título sobe um pouco menos, sem colidir com o nome */
       inner.style.opacity = Math.max(0, 1 - y / (vh * 0.85)).toFixed(3);
     }
   };
