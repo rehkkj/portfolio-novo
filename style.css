@@ -1389,3 +1389,38 @@ footer{background:#e8e8e6;border-top:1px solid #d4d4d0;color:#16181d}
   .section,.trajectory{padding-top:84px;padding-bottom:84px}
   .section-head h2,.contact-copy h2{font-size:clamp(34px,11vw,48px)}
 }
+
+/* ===== v66: cinza de verdade (o #e8e8e6 lia como branco) ===== */
+body{background:#c7c7c4;color:#14161a}
+.sheet{background:#c7c7c4}
+.section,.trajectory{background:#c7c7c4;color:#14161a}
+.section-head h2,.contact-copy h2,.feature-card h3,.project-copy h3,
+.trajectory-list h3,.skill-row strong{color:#0d0f13}
+.section-head p,.feature-card p,.project-copy p,.skill-row p,.trajectory-list p,
+.contact-copy p,.footer-grid p,.contact-form label,.segmented button,
+.footer-grid a{color:#3c3f47}
+.eyebrow,.eyebrow.dark,.feature-number,.feature-number.light,.tags span,
+.cert-row span:nth-child(2),.cert-row span:nth-child(3),.contact-form small,
+.footer-transition,.footer-bottom,.footer-grid h3{color:#4a4d55}
+.segmented{border-color:#a6a6a2}
+.segmented button.active{background:#14161a;color:#e6e6e3}
+.skill-row{border-bottom-color:#acaca8}
+.skill-bar{background:#acaca8}
+.trajectory-list article{border-left-color:#a6a6a2}
+.trajectory-list article::before{background:#c7c7c4;border-color:#7e8087}
+.cert-list{border-top-color:#a6a6a2}
+.cert-row{border-bottom-color:#acaca8;color:#14161a}
+.contact-form input,.contact-form textarea{border-bottom-color:#8f8f8b;color:#0d0f13}
+.contact-section .button-blue{background:#14161a;color:#e6e6e3}
+footer{background:#c7c7c4;border-top-color:#acaca8;color:#14161a}
+.footer-transition,.footer-bottom{border-top-color:#acaca8}
+.footer-grid a:hover{color:#0d0f13}
+.footer-emblems{color:#7e8087}
+.site-header.scrolled{background:rgba(199,199,196,.94);border-bottom-color:#acaca8}
+.site-header.scrolled .brand-name,.site-header.scrolled .desktop-nav>a,
+.site-header.scrolled .nav-item>a{color:#14161a}
+.site-header.scrolled .menu-button{border-color:#8f8f8b}
+.site-header.scrolled .menu-button span{background:#14161a}
+::-webkit-scrollbar-track{background:#c7c7c4}
+::-webkit-scrollbar-thumb{background:#8f8f8b;border-color:#c7c7c4}
+::-webkit-scrollbar-thumb:hover{background:#6f7178}
