@@ -2266,3 +2266,55 @@ footer{margin-top:-16svh}
   transition:opacity .3s ease,transform .35s var(--ease-out),visibility 0s linear .3s}
 .site-header:not(.scrolled) .brand-name,.site-header.scrolled .brand-icon{
   transition:opacity .3s ease,transform .35s var(--ease-out),visibility 0s}
+
+/* ===== v93: vinheta no topo do epílogo/footer + parallax mais forte ===== */
+/* Hero: fundo com mais folga vertical para o parallax forte não abrir faixa */
+.hero-min-bg{inset:-34% 0}
+.hero-min-bg img{transform:scale(1.08)}
+.hero-min::after{background:linear-gradient(180deg,rgba(7,11,40,.62),rgba(7,11,40,.22) 42%,rgba(7,11,40,.82))}
+/* Epílogo: imagem maior que o palco, deslocamento bem mais amplo */
+.final-art-sticky img{
+  top:-24%;height:148%;
+  transform:translateY(calc((0.5 - var(--final-p,0)) * 24vh)) scale(calc(1.07 + var(--final-p,0) * 0.1));
+}
+/* Vinheta de cima: escurece o topo e revela a gravura ao descer;
+   a camada extra clareia conforme o progresso da seção */
+.final-art-sticky::after{
+  z-index:1;
+  background:
+    linear-gradient(180deg,rgba(9,12,28,.97) 0%,rgba(9,12,28,.78) 16%,rgba(9,12,28,.34) 34%,transparent 52%,transparent 62%,rgba(5,8,43,.94) 100%),
+    radial-gradient(125% 95% at 50% 42%,transparent 48%,rgba(5,8,43,.62) 100%);
+}
+.final-art-sticky::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(9,12,28,.92) 0%,rgba(9,12,28,.55) 30%,transparent 62%);
+  opacity:clamp(0,calc(1 - var(--final-p,0) * 1.7),1);
+}
+/* Footer fundido à gravura: vinheta no topo, grafite embaixo, texto claro */
+footer{
+  background:linear-gradient(180deg,rgba(9,12,28,0) 0%,rgba(16,20,38,.82) 16%,rgba(24,28,42,.97) 42%,#181c2a 100%);
+  border-top:none;
+}
+.final-art-sticky small,.final-art-sticky span{z-index:3;text-shadow:0 3px 26px rgba(2,4,20,.9)}
+@media(max-width:760px){
+  .hero-min-bg{inset:-30% 0}
+  .final-art-sticky img{top:-20%;height:140%;
+    transform:translateY(calc((0.5 - var(--final-p,0)) * 19vh)) scale(calc(1.07 + var(--final-p,0) * 0.09))}
+}
+@media (prefers-reduced-motion:reduce){
+  .final-art-sticky img{transform:none}
+  .final-art-sticky::before{opacity:.35}
+}
+
+/* v93b: mega menu — textos revelados em sequência, como sendo escritos */
+.mega-head{opacity:0;transform:translateY(6px);clip-path:inset(0 100% 0 0);
+  transition:opacity .4s ease,transform .4s var(--ease-out),clip-path .55s var(--ease-out)}
+.nav-has-mega.mega-open .mega-head{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+.mega-item{clip-path:inset(0 100% 0 0);
+  transition:opacity .38s ease,transform .38s var(--ease-out),clip-path .5s var(--ease-out),
+    background-color var(--t-item) ease,color var(--t-item) ease}
+.nav-has-mega.mega-open .mega-item{clip-path:inset(0 0 0 0)}
+.mega-item:hover,.mega-item:focus-visible{transition-delay:0s}
+@media (prefers-reduced-motion:reduce){
+  .mega-head,.mega-item{opacity:1;transform:none;clip-path:none;transition:none}
+}

@@ -114,7 +114,11 @@
   const headerSwapY = () => heroEl
     ? heroEl.offsetTop + heroEl.offsetHeight - header.offsetHeight
     : innerHeight * 0.9;
-  let settleTimer = 0;
+  /* v93: some no início da rolagem e reaparece ainda rolando, depois de
+     percorrer uma distância curta no mesmo sentido; trocando de sentido,
+     o ciclo repete. Não depende de a rolagem parar. */
+  let headerDir = 0, headerAnchorY = scrollY, headerHidden = false;
+  const HEADER_REVEAL_DIST = 140;
   const updateHeader = () => {
     const y = scrollY, swapY = headerSwapY();
     /* nome/transparente durante todo o hero; grafite+logo só depois dele,
@@ -124,19 +128,27 @@
     } else if (y > swapY + 24) header.classList.add("scrolled");
     const menuOpen = document.querySelector(".menu-overlay.open");
     if (y <= swapY || menuOpen) {
-      clearTimeout(settleTimer);
+      headerDir = 0; headerHidden = false; headerAnchorY = y;
       showHeader();
-    } else if (Math.abs(y - lastY) > 4) {
-      /* rolando, em qualquer sentido: header some; quando a rolagem
-         para/assenta, ele reaparece */
-      hideHeader();
-      clearTimeout(settleTimer);
-      settleTimer = setTimeout(showHeader, 220);
+    } else {
+      const delta = y - lastY;
+      if (Math.abs(delta) >= 2) {
+        const dir = delta > 0 ? 1 : -1;
+        if (dir !== headerDir) {
+          headerDir = dir;
+          headerAnchorY = y;
+          headerHidden = true;
+          hideHeader();
+        } else if (headerHidden && Math.abs(y - headerAnchorY) >= HEADER_REVEAL_DIST) {
+          headerHidden = false;
+          showHeader();
+        }
+      }
     }
-    if (Math.abs(y - lastY) > 4) lastY = y;
+    lastY = y;
   };
   addEventListener("scroll", updateHeader, { passive: true });
-  header.addEventListener("focusin", showHeader);
+  header.addEventListener("focusin", () => { headerHidden = false; showHeader(); });
   updateHeader();
 
   /* Split-text do hero, palavra por palavra */
@@ -478,9 +490,9 @@
     ticking = false;
     const y = scrollY, vh = innerHeight;
     if (y > vh * 1.2) return;
-    bg.style.transform = `translateY(${(y * 0.45).toFixed(1)}px)`;
+    bg.style.transform = `translateY(${(y * 0.62).toFixed(1)}px)`;
     if (inner) {
-      inner.style.transform = `translateY(${(-y * 0.12).toFixed(1)}px)`;
+      inner.style.transform = `translateY(${(-y * 0.2).toFixed(1)}px)`;
       inner.style.opacity = Math.max(0, 1 - y / (vh * 0.85)).toFixed(3);
     }
   };
@@ -646,29 +658,39 @@
 (() => {
   "use strict";
   const wraps = [...document.querySelectorAll(".nav-has-mega")];
-  let closeTimer = 0, openWrap = null;
+  let closeTimer = 0, openTimer = 0, openWrap = null, pendingWrap = null;
+  const OPEN_DELAY = 700; // só abre segurando o mouse sobre a categoria
   const closeAll = () => {
+    clearTimeout(openTimer); pendingWrap = null;
     wraps.forEach(w => w.classList.remove("mega-open"));
     openWrap = null;
   };
   const open = w => {
-    clearTimeout(closeTimer);
+    clearTimeout(closeTimer); clearTimeout(openTimer); pendingWrap = null;
     if (openWrap && openWrap !== w) openWrap.classList.remove("mega-open");
     w.classList.add("mega-open");
     openWrap = w;
   };
+  const scheduleOpen = w => {
+    clearTimeout(closeTimer); // painel atual não pisca ao trocar de categoria
+    if (openWrap === w) return;
+    clearTimeout(openTimer);
+    pendingWrap = w;
+    openTimer = setTimeout(() => { if (pendingWrap === w) open(w); }, OPEN_DELAY);
+  };
   const scheduleClose = () => {
+    clearTimeout(openTimer); pendingWrap = null; // saiu antes do atraso: não abre
     clearTimeout(closeTimer);
-    closeTimer = setTimeout(closeAll, 220); // sem piscar ao ir do item ao painel
+    closeTimer = setTimeout(closeAll, 260); // tolerância ao ir do item ao painel
   };
   if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
     wraps.forEach(w => {
-      w.addEventListener("mouseenter", () => open(w));
+      w.addEventListener("mouseenter", () => scheduleOpen(w));
       w.addEventListener("mouseleave", scheduleClose);
     });
   }
   wraps.forEach(w => {
-    w.addEventListener("focusin", () => open(w));
+    w.addEventListener("focusin", () => open(w)); // teclado abre sem atraso
     w.addEventListener("focusout", e => {
       if (!w.contains(e.relatedTarget)) scheduleClose();
     });
