@@ -28,6 +28,7 @@
   const go = () => { if (!raf) raf = requestAnimationFrame(step); };
   addEventListener("wheel", e => {
     if (autoscroll || e.ctrlKey || e.metaKey) return; // autoscroll/zoom nativos
+    if (document.body.classList.contains("pw-open")) return; // janela de projetos aberta
     e.preventDefault();
     if (tween) { cancelAnimationFrame(tween); tween = 0; target = scrollY; }
     const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1;
@@ -461,4 +462,163 @@
   };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   update();
+})();
+
+/* v72: janela interna de projetos — passar pelos projetos sem sair do site.
+   Sites públicos sem bloqueio de incorporação abrem ao vivo em iframe
+   preguiçoso; os demais mostram o print grande e os links originais. */
+(() => {
+  "use strict";
+  const cards = [...document.querySelectorAll(".project")];
+  if (!cards.length) return;
+  const data = cards.map(card => {
+    const copy = card.querySelector(".project-copy");
+    const img = card.querySelector(".project-media img");
+    const links = [...copy.querySelectorAll("a")].map(a => ({ href: a.href, label: a.textContent.trim() }));
+    const live = links.find(l => /ver site/i.test(l.label));
+    return {
+      title: copy.querySelector("h3")?.textContent.trim() || "Projeto",
+      kicker: copy.querySelector(".feature-number")?.textContent.trim() || "",
+      desc: copy.querySelector("p")?.textContent.trim() || "",
+      tags: [...copy.querySelectorAll(".tags span")].map(s => s.textContent.trim()),
+      img: img ? { src: img.src, alt: img.alt } : null,
+      generated: !img ? card.querySelector(".project-media")?.innerHTML || "" : "",
+      links, live: live ? live.href : null
+    };
+  });
+  let idx = 0, backdrop = null, lastFocus = null, showLive = true;
+
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+
+  function render() {
+    const p = data[idx];
+    backdrop.querySelector(".pw-title").textContent = p.title;
+    backdrop.querySelector(".pw-count").textContent = (idx + 1) + " / " + data.length;
+    const stage = backdrop.querySelector(".pw-stage");
+    stage.innerHTML = "";
+    if (p.live && showLive) {
+      const loading = el("div", "pw-loading", "Carregando site…");
+      const frame = document.createElement("iframe");
+      frame.title = p.title + " — visualização ao vivo";
+      frame.loading = "lazy";
+      frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups");
+      frame.addEventListener("load", () => loading.remove());
+      frame.src = p.live;
+      stage.append(loading, frame);
+    } else if (p.img) {
+      const img = el("img", "pw-print");
+      img.src = p.img.src; img.alt = p.img.alt;
+      stage.append(img);
+    } else {
+      const gen = el("div", "pw-generated project-generated");
+      gen.innerHTML = p.generated;
+      stage.append(gen);
+    }
+    const info = backdrop.querySelector(".pw-info");
+    info.innerHTML = "";
+    info.append(el("span", "feature-number", p.kicker), el("h3", null, p.title), el("p", null, p.desc));
+    const tags = el("div", "tags");
+    p.tags.forEach(t => tags.append(el("span", null, t)));
+    info.append(tags);
+    const actions = el("div", "pw-actions");
+    if (p.live) {
+      const toggle = el("button", null, showLive ? "Ver print" : "Ver ao vivo aqui");
+      toggle.type = "button";
+      toggle.addEventListener("click", () => { showLive = !showLive; render(); });
+      actions.append(toggle);
+    }
+    p.links.forEach(l => {
+      const a = el("a", null, l.label);
+      a.href = l.href; a.target = "_blank"; a.rel = "noreferrer";
+      actions.append(a);
+    });
+    info.append(actions);
+    backdrop.querySelector(".pw-body").scrollTop = 0;
+  }
+
+  function step(dir) {
+    idx = (idx + dir + data.length) % data.length;
+    showLive = true;
+    render();
+  }
+
+  function close() {
+    if (!backdrop) return;
+    backdrop.classList.remove("pw-show");
+    document.body.classList.remove("pw-open");
+    const node = backdrop; backdrop = null;
+    setTimeout(() => node.remove(), 320);
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+
+  function open(i) {
+    idx = i; showLive = true;
+    lastFocus = document.activeElement;
+    backdrop = el("div", "pw-backdrop");
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-label", "Janela de projetos");
+    const win = el("div", "pw-window");
+    const bar = el("div", "pw-bar");
+    const dots = el("div", "pw-dots");
+    dots.append(el("i"), el("i"), el("i"));
+    const prev = el("button", "pw-btn", "←"); prev.type = "button"; prev.setAttribute("aria-label", "Projeto anterior");
+    const next = el("button", "pw-btn", "→"); next.type = "button"; next.setAttribute("aria-label", "Próximo projeto");
+    const closeBtn = el("button", "pw-btn", "✕"); closeBtn.type = "button"; closeBtn.setAttribute("aria-label", "Fechar janela");
+    prev.addEventListener("click", () => step(-1));
+    next.addEventListener("click", () => step(1));
+    closeBtn.addEventListener("click", close);
+    bar.append(dots, el("div", "pw-title"), el("span", "pw-count"), prev, next, closeBtn);
+    const body = el("div", "pw-body");
+    body.append(el("div", "pw-stage"), el("div", "pw-info"));
+    const nav = el("div", "pw-nav");
+    const navPrev = el("button", null, "← Anterior"); navPrev.type = "button";
+    const navNext = el("button", null, "Próximo →"); navNext.type = "button";
+    navPrev.addEventListener("click", () => step(-1));
+    navNext.addEventListener("click", () => step(1));
+    nav.append(navPrev, navNext);
+    win.append(bar, body, nav);
+    backdrop.append(win);
+    backdrop.addEventListener("click", e => { if (e.target === backdrop) close(); });
+    let touchX = null;
+    win.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, { passive: true });
+    win.addEventListener("touchend", e => {
+      if (touchX == null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 70) step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    document.body.append(backdrop);
+    document.body.classList.add("pw-open");
+    render();
+    requestAnimationFrame(() => backdrop.classList.add("pw-show"));
+    closeBtn.focus({ preventScroll: true });
+  }
+
+  cards.forEach((card, i) => {
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", "Abrir " + data[i].title + " na janela de projetos");
+    card.addEventListener("click", e => {
+      if (e.target.closest("a")) return; // links do card continuam normais
+      open(i);
+    });
+    card.addEventListener("keydown", e => {
+      if ((e.key === "Enter" || e.key === " ") && !e.target.closest("a")) {
+        e.preventDefault(); open(i);
+      }
+    });
+  });
+
+  addEventListener("keydown", e => {
+    if (!backdrop) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowRight") step(1);
+    else if (e.key === "ArrowLeft") step(-1);
+  });
 })();
