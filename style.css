@@ -1852,3 +1852,102 @@ h1,h2,h3,.section-head h2,.hero h1,.hero-min h1,.contact-copy h2{
   .pw-info h3{font-size:18px}
   .win-window .pw-info,.pw-window .pw-info{padding:12px 14px 16px}
 }
+
+/* ===== v82: mobile da janela de projetos de verdade + respiro interno =====
+   Causa do corte no print dele: a regra desktop .win-body 240px+1fr (v75)
+   vinha DEPOIS da media query mobile e vencia nela, espremendo o projeto.
+   Aqui o mobile vem por último e manda. Desktop intacto. */
+/* respiro: texto longe da borda de bloco/card/botão/efeito */
+.skill-row{padding:24px 30px;gap:30px}
+.segmented{padding:6px;gap:6px}
+.segmented button{padding:14px 30px}
+.cert-row{padding:22px 30px;gap:26px}
+.cert-row:hover{padding-left:38px}
+.trajectory-list article{padding:12px 8px 12px 38px}
+.feature-card{padding:14px 24px}
+.project-copy{padding:8px 14px}
+.command-box{padding:24px 30px;gap:20px}
+.command-box button{padding:13px 28px}
+.contact-form{gap:20px}
+.contact-form label{gap:10px}
+.contact-form input,.contact-form textarea{padding:16px 8px}
+.contact-links a{padding:6px 10px}
+.button{padding:16px 36px}
+.tags{gap:10px 4px}
+.tags span{padding:5px 18px 5px 0}
+.faq-item button{padding:24px 30px}
+.faq-item p{padding:0 30px 26px}
+.win-side{padding:20px 16px}
+.win-item{padding:14px 16px}
+.win-window .pw-info,.pw-window .pw-info{padding:22px 38px 28px}
+.win-window .pw-actions a,.win-window .pw-actions button,
+.pw-window .pw-actions a,.pw-window .pw-actions button{padding:13px 28px}
+.pw-bar{padding:12px 18px}
+.pw-nav{padding:12px 16px}
+.pw-nav button{padding:13px 18px}
+.site-header .desktop-nav>a{padding:10px 10px}
+.site-header .desktop-nav>a.nav-cta{padding:14px 28px}
+.footer-grid{padding-top:30px;padding-bottom:30px}
+.footer-grid nav{gap:10px 28px}
+.footer-grid a{padding:7px 6px}
+.project .project-media::after{right:16px;bottom:16px;padding:10px 16px}
+@media(max-width:760px){
+  /* janela de projetos: coluna única, nada vaza pra direita */
+  .win-page{overflow-x:hidden}
+  .win-shell{padding:8px;width:100%;box-sizing:border-box}
+  .win-window{width:100%;max-width:100%;box-sizing:border-box}
+  .win-body{display:flex;flex-direction:column;min-width:0}
+  .win-side{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+    width:100%;box-sizing:border-box;padding:10px 12px;gap:6px;
+    border-right:0;border-bottom:1px solid rgba(236,238,245,.13);
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .win-side::-webkit-scrollbar{display:none}
+  .win-item{flex:0 0 auto;white-space:nowrap;min-height:46px;align-items:center;
+    padding:10px 16px;border-left:0;border-bottom:2px solid transparent}
+  .win-item.active{border-bottom-color:#8ca2ff}
+  .win-main{width:100%;min-width:0;max-height:none;overflow:visible}
+  .win-panel{min-width:0}
+  .win-stage{width:100%;height:44dvh;min-height:260px;overflow:hidden}
+  .win-stage iframe,.pw-stage iframe{width:100%;height:100%;transform:none}
+  .pw-bar{gap:8px;padding:10px 12px}
+  .pw-dots,.win-address{display:none}
+  .pw-count{margin-right:auto}
+  .pw-btn{width:44px;height:44px;flex:none}
+  .win-window .pw-info,.pw-window .pw-info{padding:20px 22px 24px;box-sizing:border-box}
+  .win-window .pw-info .feature-number,.pw-window .pw-info .feature-number{
+    display:block;margin:0 0 10px}
+  .win-window .pw-info h3,.pw-window .pw-info h3{display:block;font-size:24px;margin:0 0 12px}
+  .win-window .pw-info p,.pw-window .pw-info p{max-width:100%;margin:0 auto 16px}
+  .pw-actions{gap:10px}
+  .pw-actions a,.pw-actions button{flex:1 1 auto;min-height:48px;padding:14px 20px;
+    display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+  .pw-nav{padding:10px 12px;gap:10px}
+  .pw-nav button{min-height:48px;padding:13px 14px}
+  /* janela rápida da home: tela cheia, corpo rola por dentro */
+  .pw-backdrop{padding:0}
+  .pw-window{width:100%;max-width:100%;height:100dvh;max-height:100dvh;box-sizing:border-box}
+  .pw-body{overflow-y:auto!important;overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;min-height:0;min-width:0}
+  .pw-stage{width:100%;height:42dvh;min-height:240px;overflow:hidden}
+  .pw-title{flex:1;min-width:0}
+  /* home: nada cortado nas laterais */
+  img,iframe,video{max-width:100%}
+  .project,.feature-card,.project-copy,.skill-row,.cert-row{min-width:0}
+  .project-copy h3,.feature-card h3,.skill-row strong{overflow-wrap:break-word}
+  /* respiro no celular, sem apertar */
+  .skill-row{padding:20px 22px;gap:10px}
+  .segmented{padding:5px}
+  .segmented button{padding:14px 10px}
+  .cert-row{padding:18px 22px;gap:6px}
+  .cert-row:hover{padding-left:22px}
+  .trajectory-list article{padding:10px 4px 10px 30px}
+  .feature-card{padding:12px 18px}
+  .project-copy{padding:6px 6px}
+  .command-box{padding:20px 22px}
+  .contact-form input,.contact-form textarea{padding:16px 6px}
+  .button{padding:16px 30px}
+  .faq-item button{padding:20px 22px}
+  .faq-item p{padding:0 22px 22px}
+  .footer-grid{padding:26px 22px}
+  .footer-grid a{padding:8px 6px}
+}
