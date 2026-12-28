@@ -268,6 +268,14 @@ footer ul button:hover{color:var(--primary)}
 .card{transition:transform .25s ease,box-shadow .25s ease}.card:hover{transform:translateY(-4px)}
 .ship-progress{margin:14px 0 4px;font-size:13px}.ship-bar{height:8px;border-radius:99px;background:rgba(0,0,0,.08);overflow:hidden;margin-top:6px}.ship-bar i{display:block;height:100%;background:var(--secondary,#b76e79);border-radius:99px;transition:width .4s ease}
 @media(max-width:640px){.hero h1{font-size:34px}}
+
+/* v84: hover curto de cor/opacidade, sem escala nem sombra */
+.btn,.add-btn,.bag-btn,nav.main button,.mobile-nav button,.icon-btn{
+  transition:background-color 180ms ease,color 180ms ease,opacity 180ms ease,border-color 180ms ease}
+.btn:active,.add-btn:active,.bag-btn:active{transform:none;opacity:.82}
+.btn-ghost:hover{background:var(--primary);color:var(--on-primary)}
+.hero .btn-ghost:hover{background:#fff1f3;color:var(--primary)}
+.add-btn:active{opacity:.82}
 </style>
 </head>
 <body>

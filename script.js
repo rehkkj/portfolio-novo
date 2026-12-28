@@ -357,7 +357,11 @@
   $("#menuClose").addEventListener("click", () => setMenu(false));
   $$(".menu-links a").forEach(a => a.addEventListener("click", () => setMenu(false)));
   $$(".menu-group-title").forEach(t =>
-    t.addEventListener("click", () => t.parentElement.classList.toggle("open")));
+    t.addEventListener("click", () => {
+      const wasOpen = t.parentElement.classList.contains("open");
+      $$(".menu-group.open").forEach(g => g.classList.remove("open"));
+      if (!wasOpen) t.parentElement.classList.add("open");
+    }));
   addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
   /* Scroll-spy na navegação: a linha acompanha a seção visível */
@@ -614,5 +618,50 @@
     if (e.key === "Escape") close();
     else if (e.key === "ArrowRight") step(1);
     else if (e.key === "ArrowLeft") step(-1);
+  });
+})();
+
+/* v84: mega menu desktop (hover com tolerância, foco, Esc) +
+   itens de habilidade trocam a aba; acordeão mobile único. */
+(() => {
+  "use strict";
+  const wraps = [...document.querySelectorAll(".nav-has-mega")];
+  let closeTimer = 0, openWrap = null;
+  const closeAll = () => {
+    wraps.forEach(w => w.classList.remove("mega-open"));
+    openWrap = null;
+  };
+  const open = w => {
+    clearTimeout(closeTimer);
+    if (openWrap && openWrap !== w) openWrap.classList.remove("mega-open");
+    w.classList.add("mega-open");
+    openWrap = w;
+  };
+  const scheduleClose = () => {
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(closeAll, 220); // sem piscar ao ir do item ao painel
+  };
+  if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    wraps.forEach(w => {
+      w.addEventListener("mouseenter", () => open(w));
+      w.addEventListener("mouseleave", scheduleClose);
+    });
+  }
+  wraps.forEach(w => {
+    w.addEventListener("focusin", () => open(w));
+    w.addEventListener("focusout", e => {
+      if (!w.contains(e.relatedTarget)) scheduleClose();
+    });
+  });
+  addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".nav-has-mega")) closeAll();
+    const skill = e.target.closest("[data-mega-skill]");
+    if (skill) {
+      const tab = document.querySelector(
+        `[data-skill-tab="${skill.dataset.megaSkill}"]`);
+      if (tab) tab.click();
+    }
+    if (e.target.closest(".mega-item")) closeAll();
   });
 })();
