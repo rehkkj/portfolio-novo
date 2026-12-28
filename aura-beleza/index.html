@@ -107,9 +107,9 @@ section.block{padding:52px 0 8px}
 .brand-card h3{font-size:30px}
 .brand-card p{color:var(--on-variant);line-height:1.55;font-size:14.5px;flex:1}
 .brand-card .go{color:var(--primary);font-weight:700;display:flex;align-items:center;gap:6px;font-size:14.5px}
-.grid{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}.grid.catalog-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:430px){.grid{grid-template-columns:1fr 1fr;gap:12px}}
+@media(max-width:430px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.buy-row .btn{min-width:0}}
 .card{border:1px solid var(--outline-variant);background:var(--lowest);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .card .thumb{border:0;padding:0;background:var(--surface-low);aspect-ratio:1/1;overflow:hidden;position:relative;min-height:0;width:100%}
 .card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
@@ -231,7 +231,7 @@ section.block{padding:52px 0 8px}
 .pay-opt b{font-size:15.5px;display:flex;align-items:center;gap:8px}
 .pay-opt span{font-size:13px;color:var(--on-variant);line-height:1.45}
 .coupon-row{display:flex;gap:10px;margin-top:16px}
-.coupon-row input{flex:1;height:50px;border:1px solid var(--outline-variant);border-radius:999px;background:var(--surface);color:var(--on-surface);padding:0 18px;font-size:15px;text-transform:uppercase;min-width:0}
+.coupon-row input{flex:1;height:50px;border:1px solid var(--outline-variant);border-radius:999px;background:var(--surface);color:var(--on-surface);padding:0 18px;font-size:16px;text-transform:uppercase;min-width:0}
 .coupon-msg{font-size:13px;font-weight:600;margin-top:8px;display:none}
 .coupon-msg.ok{display:block;color:var(--tertiary)}
 .coupon-msg.bad{display:block;color:var(--error)}

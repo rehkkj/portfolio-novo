@@ -1806,3 +1806,49 @@ h1,h2,h3,.section-head h2,.hero h1,.hero-min h1,.contact-copy h2{
 .win-stage{height:min(50dvh,560px)}
 .win-window .pw-info,.pw-window .pw-info{padding-bottom:20px}
 @media(max-width:900px){.win-main{max-height:none;overflow:visible!important}.win-stage{height:44dvh}}
+
+/* ===== v81: auditoria responsiva mobile (360/390/412px) =====
+   Só celular: nada muda no desktop. Corrige corte da janela rápida,
+   pisos de fonte que estouravam em 360px e rótulos longos. */
+@media(max-width:760px){
+  /* janela rápida da home: corpo rola por dentro, rodapé nunca cortado */
+  .pw-window{height:100dvh;max-height:100dvh}
+  .pw-body{overflow-y:auto!important;overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;min-height:0}
+  .pw-stage{height:42dvh;flex:none}
+  .pw-bar{gap:10px;padding:9px 12px}
+  .pw-btn{width:42px;height:42px}
+  .pw-nav button{min-height:46px}
+  .pw-actions a,.pw-actions button{min-height:44px;
+    display:inline-flex;align-items:center;justify-content:center}
+  /* títulos: piso menor pra caber em 360px sem encostar nas bordas */
+  .hero-min h1{font-size:clamp(42px,13.5vw,64px)}
+  .hero-min-eyebrow{letter-spacing:.3em;font-size:11px;line-height:1.8}
+  .section-head h2,.contact-copy h2{font-size:clamp(32px,10vw,46px)}
+  .final-art span{font-size:clamp(30px,10vw,48px);padding:0 16px}
+  /* rótulos longos (ex.: 01 / PROJETO MAIS ATUAL) sem estourar a largura */
+  .feature-number,.eyebrow{letter-spacing:.16em;line-height:1.7}
+  .project-copy h3,.feature-card h3{overflow-wrap:break-word}
+  /* alvos de toque confortáveis */
+  .project-links a,.project-copy>a{min-height:44px;
+    display:inline-flex;align-items:center}
+  .footer-grid a{min-height:44px;display:flex;align-items:center;
+    justify-content:center}
+  .hero-min-actions{gap:18px 26px}
+  .hero-min-actions .text-link{padding:12px 2px}
+  /* janela de projetos: lista lateral rolável sem vazar, botões tocáveis */
+  .win-side{scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .win-side::-webkit-scrollbar{display:none}
+  .win-item{min-height:46px;align-items:center}
+  .win-stage{height:42dvh}
+  .no-site-badge{max-width:calc(100% - 28px);white-space:normal;text-align:center}
+  /* formulário e e-mail sem zoom nem corte */
+  .contact-form input,.contact-form textarea{font-size:16px}
+  .command-box code{overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+  .hero-min{padding-left:16px;padding-right:16px}
+  .section,.trajectory{padding-left:18px;padding-right:18px}
+  .pw-info h3{font-size:18px}
+  .win-window .pw-info,.pw-window .pw-info{padding:12px 14px 16px}
+}
