@@ -1314,3 +1314,15 @@ footer{position:relative;z-index:5;margin-top:-34svh;
   .hero-min{padding-top:104px}
   .site-header{padding:16px 18px}
 }
+
+/* ===== v63: efeito dos botões mais suave (pedido dele: tava forte) ===== */
+@media (hover:hover) and (pointer:fine){
+  .button::after,button::after{
+    opacity:calc(var(--glow-o,0) * .45);
+    background:radial-gradient(70px circle at var(--glow-x,50%) var(--glow-y,50%),
+      rgba(220,232,255,.75),rgba(140,175,255,.45) 35%,rgba(77,104,255,.15) 60%,transparent 75%);
+    filter:drop-shadow(0 0 3px rgba(120,155,255,.35));
+  }
+}
+.button,button{transition:transform .25s ease,opacity .25s ease,background-color .35s ease,color .35s ease,border-color .35s ease}
+.button:active,button:active{transform:scale(.99);opacity:.94}
