@@ -119,8 +119,18 @@
      o ciclo repete. Não depende de a rolagem parar. */
   let headerDir = 0, headerAnchorY = scrollY, headerHidden = false;
   const HEADER_REVEAL_DIST = 140;
+  const finalEl = document.querySelector(".final-art");
+  let atFooter = false;
   const updateHeader = () => {
     const y = scrollY, swapY = headerSwapY();
+    /* v94: no epílogo/footer o header volta ao estado do começo:
+       transparente sobre a gravura, com o nome no centro */
+    if (finalEl) {
+      const fr = finalEl.getBoundingClientRect();
+      if (!atFooter && fr.top < 90) atFooter = true;
+      else if (atFooter && fr.top > 220) atFooter = false;
+      header.classList.toggle("at-footer", atFooter);
+    }
     /* nome/transparente durante todo o hero; grafite+logo só depois dele,
        com histerese para não piscar na fronteira */
     if (header.classList.contains("scrolled")) {

@@ -2318,3 +2318,18 @@ footer{
 @media (prefers-reduced-motion:reduce){
   .mega-head,.mega-item{opacity:1;transform:none;clip-path:none;transition:none}
 }
+
+/* v94: header no footer/epílogo igual ao do começo */
+.site-header{transition:background-color .45s ease,border-color .45s ease,opacity .4s ease,transform .45s var(--ease-out),visibility 0s}
+.site-header.scrolled.at-footer{background:transparent;border-bottom-color:transparent;box-shadow:none}
+.site-header.scrolled.at-footer .brand .brand-name,
+.site-header.scrolled.at-footer .brand:hover .brand-name,
+.site-header.scrolled.at-footer .brand:focus-visible .brand-name{
+  opacity:1!important;visibility:visible;transform:none;pointer-events:auto}
+.site-header.scrolled.at-footer .brand .brand-icon,
+.site-header.scrolled.at-footer .brand:hover .brand-icon,
+.site-header.scrolled.at-footer .brand:focus-visible .brand-icon{
+  opacity:0!important;visibility:hidden;pointer-events:none}
+.site-header.scrolled.at-footer .desktop-nav>a,
+.site-header.scrolled.at-footer .nav-item>a,
+.site-header.scrolled.at-footer .brand-name{color:#eceef5;text-shadow:0 2px 18px rgba(2,4,20,.8)}
