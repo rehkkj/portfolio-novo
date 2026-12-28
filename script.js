@@ -21,7 +21,7 @@
     raf = 0;
     const diff = target - scrollY;
     if (Math.abs(diff) < 0.5) { expected = target; scrollTo(0, target); return; }
-    expected = scrollY + diff * 0.075; // deslize longo e elegante
+    expected = scrollY + diff * 0.055; // deslize longo e elegante
     scrollTo(0, expected);
     raf = requestAnimationFrame(step);
   };
@@ -31,7 +31,7 @@
     e.preventDefault();
     if (tween) { cancelAnimationFrame(tween); tween = 0; target = scrollY; }
     const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1;
-    target = clamp(target + e.deltaY * unit * 1.12);
+    target = clamp(target + e.deltaY * unit * 1.18);
     go();
   }, { passive: false });
   /* botão do meio: nunca interceptar; alterna o modo autoscroll */
@@ -70,11 +70,11 @@
     if (!el) return;
     e.preventDefault();
     history.pushState(null, "", "#" + id);
-    const from = scrollY, to = clamp(el.getBoundingClientRect().top + scrollY);
+    const from = scrollY, to = (id === "topo" || id === "inicio") ? 0 : clamp(el.getBoundingClientRect().top + scrollY);
     target = to;
     if (raf) cancelAnimationFrame(raf), raf = 0;
     if (tween) cancelAnimationFrame(tween);
-    const t0 = performance.now(), dur = Math.min(1200, 550 + Math.abs(to - from) * 0.35);
+    const t0 = performance.now(), dur = Math.min(1500, 650 + Math.abs(to - from) * 0.45);
     const tick = now => {
       const p = Math.min(1, (now - t0) / dur);
       expected = from + (to - from) * (1 - Math.pow(1 - p, 4));
@@ -357,12 +357,6 @@
   $$(".menu-links a").forEach(a => a.addEventListener("click", () => setMenu(false)));
   $$(".menu-group-title").forEach(t =>
     t.addEventListener("click", () => t.parentElement.classList.toggle("open")));
-  /* segurar o botão do meio e arrastar: ao soltar, volta o smooth */
-  addEventListener("mouseup", e => {
-    if (e.button === 1 && autoscroll && performance.now() - middleDownAt > 350) {
-      autoscroll = false; cancelAll();
-    }
-  }, true);
   addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
   /* Scroll-spy na navegação: a linha acompanha a seção visível */

@@ -1498,3 +1498,13 @@ footer{color:#eceef5}
 ::-webkit-scrollbar-track{background:#262b3d}
 ::-webkit-scrollbar-thumb{background:#4a5169;border-color:#262b3d}
 ::-webkit-scrollbar-thumb:hover{background:#646c88}
+
+/* ===== v70: auditoria — trajetória na coluna central, placeholders e
+   página de projetos no mesmo grafite minimalista ===== */
+.trajectory>*{max-width:980px;margin-left:auto;margin-right:auto}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:#7d8499}
+.projetos-page{max-width:980px;margin:0 auto;padding:clamp(96px,15vh,168px) clamp(24px,8vw,140px)}
+.projetos-page .section-head{text-align:center;margin-left:auto;margin-right:auto}
+.projetos-page .back-link{display:inline-block;margin-bottom:48px;color:#a9baff;text-decoration:none}
+.projetos-page .back-link:hover{color:#fff}
+@media(max-width:760px){.projetos-page{padding:84px 22px}}
