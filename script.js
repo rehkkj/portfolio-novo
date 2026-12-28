@@ -100,8 +100,8 @@
   bar.className = "progress-bar";
   document.body.appendChild(bar);
 
-  /* Header v85: no topo transparente com o nome; ao descer some,
-     ao subir reaparece em grafite com o ícone no lugar do nome. */
+  /* Header v86: transparente com o nome durante o hero; depois dele
+     some ao descer e reaparece grafite com o olho ao subir. */
   const header = $(".site-header");
   let lastY = scrollY;
   const showHeader = () => header.classList.remove("header-hidden");
@@ -110,12 +110,20 @@
     $$(".nav-has-mega.mega-open").forEach(w => w.classList.remove("mega-open"));
     if (header.contains(document.activeElement)) document.activeElement.blur();
   };
+  const heroEl = $(".hero-min");
+  const headerSwapY = () => heroEl
+    ? heroEl.offsetTop + heroEl.offsetHeight - header.offsetHeight
+    : innerHeight * 0.9;
   const updateHeader = () => {
-    const y = scrollY;
-    header.classList.toggle("scrolled", y > 40);
+    const y = scrollY, swapY = headerSwapY();
+    /* nome/transparente durante todo o hero; grafite+olho só depois dele,
+       com histerese para não piscar na fronteira */
+    if (header.classList.contains("scrolled")) {
+      if (y < swapY - 24) header.classList.remove("scrolled");
+    } else if (y > swapY + 24) header.classList.add("scrolled");
     const menuOpen = document.querySelector(".menu-overlay.open");
-    if (y < 80 || menuOpen) showHeader();
-    else if (y > lastY + 6 && y > 160) hideHeader();
+    if (y <= swapY || menuOpen) showHeader();
+    else if (y > lastY + 6) hideHeader();
     else if (y < lastY - 6) showHeader();
     if (Math.abs(y - lastY) > 6) lastY = y;
   };
