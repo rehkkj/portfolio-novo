@@ -1,3 +1,59 @@
+/* v63: scroll suave leve (inércia curta, estilo Lenis) — só roda do
+   mouse/trackpad; toque, teclado e barra de rolagem seguem nativos.
+   Começa a mover na hora e assenta rápido, sem sensação de atraso. */
+(() => {
+  "use strict";
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!matchMedia("(pointer: fine)").matches) return;
+  const root = document.documentElement;
+  root.style.scrollBehavior = "auto"; // o lerp abaixo cuida da suavidade
+  const maxY = () => Math.max(0, root.scrollHeight - innerHeight);
+  const clamp = y => Math.min(maxY(), Math.max(0, y));
+  let target = scrollY, raf = 0, tween = 0;
+  const stopTween = () => { if (tween) cancelAnimationFrame(tween); tween = 0; };
+  const step = () => {
+    raf = 0;
+    const diff = target - scrollY;
+    if (Math.abs(diff) < 0.5) { scrollTo(0, target); return; }
+    scrollTo(0, scrollY + diff * 0.16);
+    raf = requestAnimationFrame(step);
+  };
+  const go = () => { if (!raf) raf = requestAnimationFrame(step); };
+  addEventListener("wheel", e => {
+    if (e.ctrlKey || e.metaKey) return; // zoom do navegador
+    e.preventDefault();
+    stopTween();
+    const unit = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1;
+    target = clamp(target + e.deltaY * unit);
+    go();
+  }, { passive: false });
+  /* rolagem nativa (teclado, barra, toque) ressincroniza o alvo */
+  addEventListener("scroll", () => { if (!raf && !tween) target = scrollY; }, { passive: true });
+  addEventListener("resize", () => { target = clamp(target); }, { passive: true });
+  /* âncoras: desliza até a seção e para no lugar exato */
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute("href").slice(1);
+    const el = id && document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    history.pushState(null, "", "#" + id);
+    const from = scrollY, to = clamp(el.getBoundingClientRect().top + scrollY);
+    target = to;
+    if (raf) cancelAnimationFrame(raf), raf = 0;
+    stopTween();
+    const t0 = performance.now(), dur = Math.min(750, 350 + Math.abs(to - from) * 0.25);
+    const tick = now => {
+      const p = Math.min(1, (now - t0) / dur);
+      scrollTo(0, from + (to - from) * (1 - Math.pow(1 - p, 3)));
+      tween = p < 1 ? requestAnimationFrame(tick) : 0;
+      if (!tween) target = scrollY;
+    };
+    tween = requestAnimationFrame(tick);
+  });
+})();
+
 /* Rennan Penga — Observatório Azul: sistema de animações próprio */
 (() => {
   "use strict";
