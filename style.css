@@ -2399,3 +2399,25 @@ footer{
 .site-header:not(.scrolled) .brand-name{
   text-shadow:0 2px 16px rgba(2,4,20,.85),0 0 34px rgba(2,4,20,.55)}
 @media(max-width:760px){.hero-min{padding-top:132px}}
+
+/* ===== v99: logo cresce sutil no hover + dois filetes opostos nos cards =====
+   Logo: só no header grafite (rolado, fora do footer), mouse de verdade.
+   Cresce por transform, sem deslocar layout nem sobrepor o nome. */
+@media (hover:hover) and (pointer:fine){
+  .site-header.scrolled:not(.at-footer) .brand:hover .brand-icon,
+  .site-header.scrolled:not(.at-footer) .brand:focus-visible .brand-icon{
+    transform:scale(1.07)}
+}
+/* Cards: segundo filete na metade oposta do percurso. O gradiente ganha
+   uma cópia a 180deg da primeira, então um brilho corre em cada metade,
+   ao mesmo tempo, mantendo a mesma sutileza e o hover de antes. */
+.project::before,.feature-card::before,.skill-table::before,
+.cert-list::before,.command-box::before,.contact-form::before,
+.win-window::before{
+  background:conic-gradient(from var(--v98a),
+    rgba(140,162,255,.28) 0deg,rgba(190,205,255,.42) 12deg,
+    rgba(140,162,255,.28) 25deg,rgba(77,104,255,.07) 55deg,
+    transparent 75deg,transparent 180deg,
+    rgba(140,162,255,.28) 180deg,rgba(190,205,255,.42) 192deg,
+    rgba(140,162,255,.28) 205deg,rgba(77,104,255,.07) 235deg,
+    transparent 255deg,transparent 360deg)}
