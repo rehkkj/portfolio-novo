@@ -2678,3 +2678,22 @@ header.site-header nav a.nav-cta:hover{background:#241b3f!important;color:#f3ead
 @media (prefers-reduced-motion:reduce){
   .site-header .brand::before,.site-header .brand::after{transition:none}
 }
+
+/* ===== v109: prints dos projetos nas cores originais + logo linha simples =====
+   Pedido dele: imagem original do site, sem mudar a tonalidade — nenhum
+   filtro, véu ou overlay sobre os prints (cards e janela de projetos).
+   Logo: só uma linha dourada abrindo do meio pros lados, em 1s. */
+.project-media{background:transparent!important}
+.project-media img,.win-stage img.pw-print,.pw-stage img.pw-print,
+.win-stage iframe,.pw-stage iframe{
+  filter:none!important;opacity:1!important;mix-blend-mode:normal!important}
+.project-media::before{content:none!important;background:none!important}
+.site-header .brand::before{content:none!important;display:none!important}
+.site-header .brand::after{
+  bottom:-8px;width:138px;height:2px;border:0;
+  background:linear-gradient(90deg,transparent,#e8b45a 18%,#ffe2a0 50%,#e8b45a 82%,transparent);
+  filter:none;
+  transition:transform 1s var(--ease-out,ease),opacity .3s ease}
+@media(max-width:900px){.site-header .brand::after{width:110px}}
+@media (prefers-reduced-motion:reduce){
+  .site-header .brand::after{transition:none}}
