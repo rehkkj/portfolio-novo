@@ -3057,3 +3057,15 @@ header.site-header nav a.nav-cta:hover{
   box-shadow:none!important;transition:filter .2s ease,border-color .2s ease!important}
 .pw-btn:hover,.pw-btn:focus-visible{color:#241b3f!important;
   border-color:#ffe2a0!important;filter:brightness(1.08)}
+
+/* v118: footer sem sobrepor o epílogo (pedido dele) — o footer não
+   sobe mais por cima da imagem final, e o rótulo Epílogo desce para
+   não ficar atrás do nome do header. */
+footer{margin-top:0!important;position:relative;z-index:2;
+  background:linear-gradient(180deg,#1d1538,#120b28 55%)!important}
+.final-art-sticky small{top:calc(clamp(14px,2.4vw,30px) + 92px)!important}
+.final-art-sticky span{bottom:calc(clamp(14px,2.4vw,30px) + 34px)!important}
+@media(max-width:760px){
+  footer{margin-top:0!important}
+  .final-art-sticky small{top:84px!important}
+  .final-art-sticky span{bottom:44px!important}}
