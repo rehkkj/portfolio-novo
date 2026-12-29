@@ -2507,3 +2507,67 @@ header.site-header nav a.nav-cta:hover{background:#241b3f!important;color:#f3ead
   .button-outline-light:hover{border-color:#ffcd69!important}
   .tags span:hover{border-color:#ffcd69!important}
 }
+
+/* ===== v104: brilho SÓ perto do mouse + botões quadrados no mesmo estilo =====
+   Correção dele: nada de card inteiro iluminando no hover. O brilho é
+   localizado, segue o cursor e acende só o trecho da borda perto dele,
+   dourado brilhante. Os filetes dourados das bordas continuam como estavam.
+   Todos os botões quadrados/retangulares ganham o mesmo efeito do botão
+   "VER PROJETOS": preenchimento dourado deslizando + brilho localizado. */
+.cursor-glow{display:none!important}
+@media (hover:hover) and (pointer:fine){
+  /* sem iluminação do card inteiro: sem sombra geral, sem fundo acendendo */
+  .feature-card:hover,.project:hover,.browser-frame:hover,.kpi-row article:hover,
+  .skill-row:hover,.trajectory-list article:hover,.command-box:hover,
+  .cert-row:hover,.faq-item:hover,.contact-form:hover,.skill-table:hover,
+  .cert-list:hover,.win-window:hover{
+    box-shadow:none!important}
+  /* brilho localizado: máscara recorta para a faixa da borda, gradiente
+     dourado centrado no cursor, intensidade pela distância (JS --glow-o) */
+  .feature-card::after,.project::after,.browser-frame::after,
+  .kpi-row article::after,.skill-row::after,.trajectory-list article::after,
+  .command-box::after,.cert-row::after,.faq-item::after,.contact-form::after,
+  .skill-table::after,.cert-list::after,.win-window::after,
+  .chips span::after,.tags span::after,.segmented::after,.dropdown::after,
+  .button::after,button::after,.pw-actions a::after,.pw-nav button::after{
+    content:"";position:absolute;inset:-1px;z-index:3;pointer-events:none;
+    padding:1.5px;border-radius:0;
+    opacity:var(--glow-o,0);transition:opacity .25s ease;
+    background:radial-gradient(150px circle at var(--glow-x,50%) var(--glow-y,50%),
+      rgba(255,240,200,1),rgba(255,205,105,.95) 30%,rgba(232,180,90,.55) 55%,transparent 75%)!important;
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+            mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+            mask-composite:exclude;
+    filter:drop-shadow(0 0 5px rgba(255,196,84,.8))!important}
+  .button::after,button::after,.chips span::after,.tags span::after,
+  .pw-actions a::after,.pw-nav button::after{
+    background:radial-gradient(90px circle at var(--glow-x,50%) var(--glow-y,50%),
+      rgba(255,240,200,1),rgba(255,205,105,.95) 30%,rgba(232,180,90,.55) 55%,transparent 75%)!important}
+  /* botões quadrados: mesmo efeito em todos — dourado deslizando de baixo */
+  .button,.pw-actions a,.pw-actions button,.pw-nav button,.pw-btn,
+  .command-box button,.segmented button,.site-header .nav-cta,
+  .contact-section .button-blue{
+    position:relative;isolation:isolate;overflow:hidden;border-radius:0!important}
+  .button::before,.pw-actions a::before,.pw-actions button::before,
+  .pw-nav button::before,.pw-btn::before,.command-box button::before,
+  .segmented button::before,.contact-section .button-blue::before{
+    content:"";position:absolute;inset:0;z-index:-1;display:block;
+    background:linear-gradient(135deg,#f0c169,#e8b45a 55%,#d98a4b)!important;
+    transform:translateY(101%);transition:transform var(--t-panel,.45s) var(--ease-out,ease)}
+  .button:hover::before,.button:focus-visible::before,
+  .pw-actions a:hover::before,.pw-actions a:focus-visible::before,
+  .pw-actions button:hover::before,.pw-actions button:focus-visible::before,
+  .pw-nav button:hover::before,.pw-nav button:focus-visible::before,
+  .pw-btn:hover::before,.pw-btn:focus-visible::before,
+  .command-box button:hover::before,.command-box button:focus-visible::before,
+  .segmented button:hover::before,.segmented button:focus-visible::before,
+  .contact-section .button-blue:hover::before,
+  .contact-section .button-blue:focus-visible::before{transform:translateY(0)}
+  .button:hover,.button:focus-visible,.pw-actions a:hover,.pw-actions button:hover,
+  .pw-nav button:hover,.pw-btn:hover,.command-box button:hover,
+  .segmented button:hover,.contact-section .button-blue:hover{
+    color:#241b3f!important;box-shadow:none!important}
+  .button-white:hover,.button-blue:hover{color:#241b3f!important}
+  .site-header .nav-cta:hover{background:linear-gradient(135deg,#f0c169,#d98a4b)!important;color:#241b3f!important}
+}
