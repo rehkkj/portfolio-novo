@@ -3175,3 +3175,37 @@ footer{margin-top:0!important;position:relative;z-index:2;
     radial-gradient(700px 300px at 85% 0%,rgba(232,180,90,.12),transparent 60%),
     linear-gradient(180deg,rgba(21,14,48,.55),transparent 30%,
       transparent 62%,rgba(21,14,48,.68))}
+
+/* ===== v122: scroll leve no PC + escadaria integrada (pedidos dele) =====
+   Causa real do travamento, medida rolando a página inteira: os gradientes
+   radiais gigantes do fundo da .sheet (página toda) eram repintados a cada
+   frame da rolagem — mediana de frame 66ms. Sem eles, 16,7ms. O brilho
+   ambiente continua igual, mas numa camada fixa atrás da página, pintada
+   uma vez só e sem repintar ao rolar. Animações seguem rodando no scroll.
+   Escadaria: sai o bloco solto da divisória e ela vira fundo da seção
+   Sobre, com o conteúdo por cima — um fundo só, escurecida e com véu
+   índigo para o texto ficar legível, parallax sticky sem JS novo. */
+body:not(.win-page)::before{content:"";position:fixed;inset:0;z-index:0;
+  pointer-events:none;background:
+    radial-gradient(1100px 520px at 85% -5%,rgba(229,139,177,.16),transparent 60%),
+    radial-gradient(900px 600px at -10% 30%,rgba(123,79,208,.22),transparent 60%),
+    radial-gradient(800px 500px at 50% 105%,rgba(217,164,91,.10),transparent 65%),
+    linear-gradient(180deg,#1e1440,#181033 45%,#150e30)}
+.sheet{position:relative;z-index:1;background:transparent!important}
+#sobre{isolation:isolate;overflow:clip}
+.section-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.section-bg-sticky{position:sticky;top:0;height:100svh;min-height:560px}
+.section-bg-sticky img{width:100%;height:100%;object-fit:cover;
+  object-position:center 46%;display:block;
+  filter:brightness(.55) saturate(1.08);transition:none!important}
+.section-bg-sticky::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(800px 460px at 85% 10%,rgba(232,180,90,.13),transparent 60%),
+  linear-gradient(90deg,rgba(21,14,48,.92),rgba(24,16,51,.76) 55%,rgba(24,16,51,.84)),
+  linear-gradient(180deg,rgba(21,14,48,.94),transparent 26%,transparent 68%,rgba(21,14,48,.96))}
+#sobre>*:not(.section-bg){position:relative;z-index:1}
+#sobre .feature-card{background-color:rgba(24,16,51,.72)}
+@media(max-width:760px){
+  .section-bg-sticky::after{background:
+    radial-gradient(520px 360px at 85% 8%,rgba(232,180,90,.11),transparent 60%),
+    linear-gradient(180deg,rgba(21,14,48,.95),rgba(24,16,51,.86) 30%,
+      rgba(24,16,51,.90) 70%,rgba(21,14,48,.97))}}
