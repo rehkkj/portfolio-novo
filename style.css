@@ -2581,3 +2581,9 @@ header.site-header nav a.nav-cta:hover{background:#241b3f!important;color:#f3ead
 .site-header.scrolled:not(.at-footer) .desktop-nav>a,
 .site-header.scrolled:not(.at-footer) .nav-item>a{
   text-shadow:0 1px 10px rgba(10,6,26,.65)}
+
+/* v106: moldura da imagem do footer/epílogo dourada (pedido dele) */
+.final-art-frame{
+  border:1px solid rgba(232,180,90,.9);
+  outline:3px double rgba(232,180,90,.55);
+  box-shadow:inset 0 0 0 1px rgba(255,226,160,.18),0 0 22px rgba(232,180,90,.18)}
