@@ -111,9 +111,21 @@
     if (header.contains(document.activeElement)) document.activeElement.blur();
   };
   const heroEl = $(".hero-min");
-  const headerSwapY = () => heroEl
-    ? heroEl.offsetTop + heroEl.offsetHeight - header.offsetHeight
-    : innerHeight * 0.9;
+  /* v119: geometria em cache (recalcula no resize) — ler offsetTop/
+     offsetHeight a cada frame travava a rolagem no PC */
+  let swapYCache = 0, finalTopCache = 0, finalHeightCache = 0;
+  const measureHeader = () => {
+    swapYCache = heroEl
+      ? heroEl.offsetTop + heroEl.offsetHeight - header.offsetHeight
+      : innerHeight * 0.9;
+    const fe = document.querySelector(".final-art");
+    if (fe) { const r = fe.getBoundingClientRect();
+      finalTopCache = r.top + scrollY; finalHeightCache = r.height; }
+  };
+  measureHeader();
+  addEventListener("resize", measureHeader, { passive: true });
+  addEventListener("load", measureHeader);
+  const headerSwapY = () => swapYCache;
   /* v98: máquina de estados do header, simétrica nos dois sentidos.
      Descendo ou subindo o ciclo é o mesmo: some no início do movimento
      (inversão confirmada com só 16px, igual nos dois sentidos) e
@@ -146,10 +158,11 @@
     requestAnimationFrame(headerFrame);
     const y = scrollY, swapY = headerSwapY();
     if (finalEl) {
-      const fr = finalEl.getBoundingClientRect();
-      if (!atFooter && fr.top < 90) atFooter = true;
-      else if (atFooter && fr.top > 220) atFooter = false;
-      header.classList.toggle("at-footer", atFooter);
+      const frTop = finalTopCache - y;
+      const was = atFooter;
+      if (!atFooter && frTop < 90) atFooter = true;
+      else if (atFooter && frTop > 220) atFooter = false;
+      if (atFooter !== was) header.classList.toggle("at-footer", atFooter);
     }
     if (header.classList.contains("scrolled")) {
       if (y < swapY - 24) header.classList.remove("scrolled");
@@ -266,47 +279,58 @@
   const panoramas = $$(".divider .panorama").map(el => ({ el, amp: 0.14 }));
   const finalArt = $(".final-art");
   let ticking = false;
+  /* v119: posições (topo/altura no documento) em cache — o parallax
+     não lê mais layout de dezenas de elementos a cada rolagem */
+  const introEl = document.querySelector(".intro-art");
+  let geo = null;
+  const measureParallax = () => {
+    const pos = el => { if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return { top: r.top + scrollY, height: r.height }; };
+    geo = {
+      docH: document.documentElement.scrollHeight,
+      final: pos(finalArt), intro: pos(introEl),
+      px: px.map(o => ({ ...o, ...pos(o.el) })),
+      pan: panoramas.map(o => ({ ...o, ...pos(o.el.parentElement) })),
+      wm: watermark ? pos(watermark.parentElement) : null
+    };
+  };
   const parallax = () => {
     ticking = false;
-    const vh = innerHeight;
-    const doc = document.documentElement;
-    bar.style.width = (scrollY / (doc.scrollHeight - vh) * 100) + "%";
-    if (finalArt) {
-      const fr = finalArt.getBoundingClientRect();
-      const travel = Math.max(1, fr.height - vh);
-      const p = reduced ? 0.5 : Math.max(0, Math.min(1, -fr.top / travel));
+    if (!geo) measureParallax();
+    const vh = innerHeight, y = scrollY;
+    bar.style.width = (y / Math.max(1, geo.docH - vh) * 100) + "%";
+    if (finalArt && geo.final) {
+      const travel = Math.max(1, geo.final.height - vh);
+      const p = reduced ? 0.5 : Math.max(0, Math.min(1, (y - geo.final.top) / travel));
       finalArt.style.setProperty("--final-p", p.toFixed(4));
-
-      const introEl = document.querySelector(".intro-art");
-      const ir = introEl ? introEl.getBoundingClientRect() : null;
-      if (introEl && ir) {
-        const itravel = Math.max(1, ir.height - vh);
-        const ip = reduced ? 0.5 : Math.max(0, Math.min(1, -ir.top / itravel));
+      if (introEl && geo.intro) {
+        const itravel = Math.max(1, geo.intro.height - vh);
+        const ip = reduced ? 0.5 : Math.max(0, Math.min(1, (y - geo.intro.top) / itravel));
         introEl.style.setProperty("--intro-p", ip.toFixed(4));
         introEl.style.setProperty("--intro-e", Math.pow(ip, 1.65).toFixed(4));
       }
     }
     if (reduced) return;
-    for (const { el, f, base } of px) {
-      const r = el.getBoundingClientRect();
-      if (r.bottom < -80 || r.top > vh + 80) continue;
-      const off = (r.top + r.height / 2 - vh / 2) * -f;
+    for (const { el, f, base, top, height } of geo.px) {
+      const rel = top - y;
+      if (rel + height < -80 || rel > vh + 80) continue;
+      const off = (rel + height / 2 - vh / 2) * -f;
       el.style.transform = `translateY(${off.toFixed(1)}px) scale(${base})`;
     }
-    for (const { el, amp } of panoramas) {
-      const frame = el.parentElement.getBoundingClientRect();
-      if (frame.bottom < -80 || frame.top > vh + 80) continue;
-      const p = (frame.top + frame.height / 2 - vh / 2) / (vh / 2 + frame.height / 2); /* -1..1 */
-      const y = -p * frame.height * amp;
-      el.style.setProperty("--py", y.toFixed(1) + "px");
+    for (const { el, amp, top, height } of geo.pan) {
+      const rel = top - y;
+      if (rel + height < -80 || rel > vh + 80) continue;
+      const p = (rel + height / 2 - vh / 2) / (vh / 2 + height / 2); /* -1..1 */
+      el.style.setProperty("--py", (-p * height * amp).toFixed(1) + "px");
     }
-    if (watermark) {
-      const r = watermark.parentElement.getBoundingClientRect();
-      watermark.style.transform = `translateX(${((vh - r.top) * 0.06).toFixed(1)}px)`;
+    if (watermark && geo.wm) {
+      watermark.style.transform = `translateX(${((vh - (geo.wm.top - y)) * 0.06).toFixed(1)}px)`;
     }
   };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }, { passive: true });
-  addEventListener("resize", parallax);
+  addEventListener("resize", () => { geo = null; parallax(); }, { passive: true });
+  addEventListener("load", () => { geo = null; parallax(); });
   parallax();
 
   /* Campo de estrelas no hero + estrela cadente ocasional */
@@ -360,30 +384,50 @@
      aproximar por fora, antes de entrar no card/botão. */
   if (!reduced) {
     const glowTargets = [
-      ".feature-card", ".project", ".browser-frame", ".kpi-row article",
-      ".skill-row", ".trajectory-list article", ".command-box", ".cert-row",
-      ".faq-item", ".contact-form", ".chips span", ".tags span",
-      ".segmented", ".dropdown", ".button", "button", ".skill-table",
-      ".cert-list", ".win-window", ".pw-actions a", ".pw-nav button",
+      ".feature-card", ".project", ".project-media", ".browser-frame",
+      ".kpi-row article", ".skill-row", ".trajectory-list article",
+      ".trajectory-art", ".command-box", ".cert-row", ".faq-item",
+      ".contact-form", ".chips span", ".tags span", ".segmented",
+      ".dropdown", ".button", "button", ".skill-table", ".cert-list",
+      ".win-window", ".pw-actions a", ".pw-nav button", ".pw-btn",
+      ".win-item", ".win-side", ".pw-bar", ".pw-nav", ".mega-item",
+      ".mega-inner", ".final-art-frame", ".brand-icon", ".text-link",
+      ".menu-links a", ".project-links a", ".win-back a",
       ".site-header .nav-cta", ".pw-window", ".pw-stage", ".win-stage"
     ].join(",");
-    let glowRaf = 0, lastMove = null;
+    let glowRaf = 0, lastMove = null, glowRects = null;
     const glowEls = [...document.querySelectorAll(glowTargets)];
+    /* v119: retângulos em coordenadas do documento, em cache —
+       sem getBoundingClientRect em dezenas de elementos por movimento */
+    const measureGlow = () => {
+      glowRects = glowEls.map(el => {
+        const r = el.getBoundingClientRect();
+        /* header/menu são fixos: posição na tela, não no documento */
+        const fixed = !!el.closest(".site-header,.menu-overlay");
+        return { el, fixed, left: r.left + scrollX, top: r.top + scrollY,
+                 width: r.width, height: r.height };
+      });
+    };
+    addEventListener("resize", () => { glowRects = null; }, { passive: true });
+    addEventListener("load", () => { glowRects = null; });
     const applyGlow = () => {
       glowRaf = 0;
       if (!lastMove) return;
-      const { x, y } = lastMove;
-      glowEls.forEach(el => {
-        const r = el.getBoundingClientRect();
-        if (!r.width || x < r.left - 90 || x > r.right + 90 ||
-            y < r.top - 90 || y > r.bottom + 90) {
+      if (!glowRects) measureGlow();
+      const x = lastMove.x + scrollX, y = lastMove.y + scrollY;
+      glowRects.forEach(({ el, fixed, left, top, width, height }) => {
+        if (fixed) { const r = el.getBoundingClientRect();
+          left = r.left + scrollX; top = r.top + scrollY;
+          width = r.width; height = r.height; }
+        if (!width || x < left - 90 || x > left + width + 90 ||
+            y < top - 90 || y > top + height + 90) {
           if (el.style.getPropertyValue("--glow-o") !== "0")
             el.style.setProperty("--glow-o", "0");
           return;
         }
-        const lx = x - r.left, ly = y - r.top;
+        const lx = x - left, ly = y - top;
         /* distância até a borda: negativa fora, positiva dentro */
-        const dist = Math.min(lx, ly, r.width - lx, r.height - ly);
+        const dist = Math.min(lx, ly, width - lx, height - ly);
         const o = Math.max(0, Math.min(1, 1 - Math.abs(dist) / 130));
         el.style.setProperty("--glow-x", lx + "px");
         el.style.setProperty("--glow-y", ly + "px");
@@ -447,18 +491,26 @@
   /* Scroll-spy na navegação: a linha acompanha a seção visível */
   const spyIds = ["sobre", "projetos", "habilidades", "trajetoria", "certificados", "contato"];
   const spyLinks = $$(".desktop-nav > a, .nav-item > a, .header-actions a[href^='#']");
+  let spyTops = null, spyTicking = false, spyCurrent = null;
   const updateSpy = () => {
+    spyTicking = false;
+    if (!spyTops) spyTops = spyIds.map(id => {
+      const el = document.getElementById(id);
+      return el ? el.getBoundingClientRect().top + scrollY : Infinity;
+    });
     const mark = scrollY + innerHeight * 0.4;
     let current = "";
-    spyIds.forEach(id => {
-      const el = document.getElementById(id);
-      if (el && el.getBoundingClientRect().top + scrollY <= mark) current = id;
-    });
+    spyIds.forEach((id, i) => { if (spyTops[i] <= mark) current = id; });
+    if (current === spyCurrent) return;
+    spyCurrent = current;
     spyLinks.forEach(a =>
       a.classList.toggle("active", a.getAttribute("href") === "#" + current));
   };
-  addEventListener("scroll", updateSpy, { passive: true });
-  addEventListener("resize", updateSpy);
+  addEventListener("scroll", () => {
+    if (!spyTicking) { spyTicking = true; requestAnimationFrame(updateSpy); }
+  }, { passive: true });
+  addEventListener("resize", () => { spyTops = null; updateSpy(); }, { passive: true });
+  addEventListener("load", () => { spyTops = null; updateSpy(); });
   updateSpy();
 
   /* Abas de habilidades */
@@ -770,4 +822,15 @@
   const io = new IntersectionObserver(es => es.forEach(e =>
     e.target.classList.toggle("inview", e.isIntersecting)), { rootMargin: "80px" });
   els.forEach(e => io.observe(e));
+})();
+
+/* v119: marca a rolagem para pausar os filetes das bordas no PC */
+(() => {
+  if (!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  let t = 0;
+  addEventListener("scroll", () => {
+    document.body.classList.add("is-scrolling");
+    clearTimeout(t);
+    t = setTimeout(() => document.body.classList.remove("is-scrolling"), 160);
+  }, { passive: true });
 })();
