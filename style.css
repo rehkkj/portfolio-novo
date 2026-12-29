@@ -2723,3 +2723,8 @@ a:hover{color:#e8b45a}
 html{scrollbar-color:#a06fe0 #181033}
 .eyebrow,.feature-number,.mega-eyebrow{color:#e8b45a!important}
 .chips span,.tags span{border-color:rgba(232,180,90,.5)!important;color:#f6eedd}
+
+/* v111: linha da logo mais devagar (pedido dele) — 1.5s */
+.site-header .brand::after{transition:transform 1.5s var(--ease-out,ease),opacity .3s ease}
+@media (prefers-reduced-motion:reduce){
+  .site-header .brand::after{transition:none}}
