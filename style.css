@@ -3307,3 +3307,14 @@ body:not(.win-page)::before{content:"";position:fixed;inset:0;z-index:0;
   #habilidades .segmented{width:100%}
   #habilidades .segmented button{flex:1;min-width:0;padding-inline:2px;font-size:12px;letter-spacing:.04em}
 }
+
+/* v126: nome do epílogo sempre visível (pedido dele) — sai o
+   desvanecimento antigo que apagava "Rennan Penga" no fim da
+   rolagem da seção. Parallax da imagem continua igual. */
+.final-art-sticky span,.final-art-sticky small{
+  opacity:1!important;visibility:visible!important}
+@media(max-width:640px){
+  .final-art-sticky span{font-size:clamp(13px,3.8vw,18px);
+    letter-spacing:.22em;text-indent:.22em;gap:8px;padding:0 12px}
+  .final-art-sticky span::before,.final-art-sticky span::after{width:16px}
+}
