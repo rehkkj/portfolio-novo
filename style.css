@@ -2587,3 +2587,58 @@ header.site-header nav a.nav-cta:hover{background:#241b3f!important;color:#f3ead
   border:1px solid rgba(232,180,90,.9);
   outline:3px double rgba(232,180,90,.55);
   box-shadow:inset 0 0 0 1px rgba(255,226,160,.18),0 0 22px rgba(232,180,90,.18)}
+
+/* ===== v107: TODOS os botões quadrados com a mesma identidade =====
+   Mesmo repouso (vazado, borda dourada, texto creme legível), mesmo hover
+   (dourado deslizando de baixo + texto escuro) e mesmo brilho dourado
+   localizado perto do mouse. Vale hero, Trajetória, contato, janela de
+   projetos e o CONTATO do header. Corrige texto invisível dos vazados. */
+.button,.button-white,.button-blue,.button-outline-light,
+.pw-actions a,.pw-actions button,.pw-nav button,.pw-btn,
+.command-box button,.segmented button,.contact-section .button-blue,
+.site-header .nav-cta,.site-header .desktop-nav>a.nav-cta,
+.site-header .nav-has-mega>a.nav-cta,header.site-header nav a.nav-cta{
+  position:relative;isolation:isolate;overflow:hidden;border-radius:0!important;
+  background:transparent!important;color:#f6eedd!important;
+  border:1px solid rgba(232,180,90,.75)!important;box-shadow:none!important;
+  transition:color .3s ease,border-color .3s ease}
+.button::before,.pw-actions a::before,.pw-actions button::before,
+.pw-nav button::before,.pw-btn::before,.command-box button::before,
+.segmented button::before,.contact-section .button-blue::before,
+.site-header .nav-cta::before{
+  content:"";position:absolute;inset:0;z-index:-1;display:block;
+  background:linear-gradient(135deg,#f0c169,#e8b45a 55%,#d98a4b)!important;
+  transform:translateY(101%);transition:transform var(--t-panel,.45s) var(--ease-out,ease)}
+.button:hover::before,.button:focus-visible::before,
+.pw-actions a:hover::before,.pw-actions a:focus-visible::before,
+.pw-actions button:hover::before,.pw-actions button:focus-visible::before,
+.pw-nav button:hover::before,.pw-nav button:focus-visible::before,
+.pw-btn:hover::before,.pw-btn:focus-visible::before,
+.command-box button:hover::before,.command-box button:focus-visible::before,
+.segmented button:hover::before,.segmented button:focus-visible::before,
+.contact-section .button-blue:hover::before,
+.contact-section .button-blue:focus-visible::before,
+.site-header .nav-cta:hover::before,.site-header .nav-cta:focus-visible::before{
+  transform:translateY(0)}
+.button:hover,.button:focus-visible,.button-white:hover,.button-blue:hover,
+.button-outline-light:hover,.pw-actions a:hover,.pw-actions button:hover,
+.pw-nav button:hover,.pw-btn:hover,.command-box button:hover,
+.segmented button:hover,.contact-section .button-blue:hover,
+.site-header .nav-cta:hover,.site-header .desktop-nav>a.nav-cta:hover,
+.site-header .nav-has-mega>a.nav-cta:hover,header.site-header nav a.nav-cta:hover{
+  background:transparent!important;color:#241b3f!important;
+  border-color:#e8b45a!important;box-shadow:none!important}
+.segmented button.active{background:linear-gradient(135deg,#f0c169,#d98a4b)!important;color:#241b3f!important}
+@media (hover:hover) and (pointer:fine){
+  .site-header .nav-cta::after{
+    content:"";position:absolute;inset:-1px;z-index:3;pointer-events:none;
+    padding:1.5px;border-radius:0;opacity:var(--glow-o,0);
+    transition:opacity .25s ease;
+    background:radial-gradient(90px circle at var(--glow-x,50%) var(--glow-y,50%),
+      rgba(255,240,200,1),rgba(255,205,105,.95) 30%,rgba(232,180,90,.55) 55%,transparent 75%)!important;
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+            mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+            mask-composite:exclude;
+    filter:drop-shadow(0 0 5px rgba(255,196,84,.8))!important}
+}

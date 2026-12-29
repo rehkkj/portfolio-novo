@@ -364,7 +364,8 @@
       ".skill-row", ".trajectory-list article", ".command-box", ".cert-row",
       ".faq-item", ".contact-form", ".chips span", ".tags span",
       ".segmented", ".dropdown", ".button", "button", ".skill-table",
-      ".cert-list", ".win-window", ".pw-actions a", ".pw-nav button"
+      ".cert-list", ".win-window", ".pw-actions a", ".pw-nav button",
+      ".site-header .nav-cta"
     ].join(",");
     let glowRaf = 0, lastMove = null;
     const applyGlow = () => {
