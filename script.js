@@ -402,9 +402,6 @@
   }
 
   /* v112: sem botão magnético — hover discreto, sem deslocar layout */
-      btn.addEventListener("pointerleave", () => btn.style.transform = "");
-    }
-  });
 
   /* Tilt 3D suave no mock do dashboard */
   const frame = $(".browser-frame");
