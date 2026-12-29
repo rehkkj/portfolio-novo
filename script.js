@@ -21,7 +21,7 @@
     raf = 0;
     const diff = target - scrollY;
     if (Math.abs(diff) < 0.5) { expected = target; scrollTo(0, target); return; }
-    expected = scrollY + diff * 0.085; // deslize longo e elegante
+    expected = scrollY + diff * 0.042; // deslize longo e elegante
     scrollTo(0, expected);
     raf = requestAnimationFrame(step);
   };
@@ -32,7 +32,7 @@
     e.preventDefault();
     if (tween) { cancelAnimationFrame(tween); tween = 0; target = scrollY; }
     const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1;
-    target = clamp(target + e.deltaY * unit * 1.08);
+    target = clamp(target + e.deltaY * unit * 1.24);
     go();
   }, { passive: false });
   /* botão do meio: nunca interceptar; alterna o modo autoscroll */
