@@ -2697,3 +2697,29 @@ header.site-header nav a.nav-cta:hover{background:#241b3f!important;color:#f3ead
 @media(max-width:900px){.site-header .brand::after{width:110px}}
 @media (prefers-reduced-motion:reduce){
   .site-header .brand::after{transition:none}}
+
+/* ===== v110: foco roxo + dourado; linhas das categorias douradas =====
+   Pedido dele: as linhas das categorias eram brancas — agora douradas,
+   e os detalhes do site alinhados em roxo e dourado. Texto segue creme
+   legível; branco/azul só nos prints originais dos projetos. */
+.site-header .desktop-nav>a::after,.site-header .nav-item>a::after,
+.site-header .nav-has-mega>a::after,.desktop-nav>a::after,.nav-item>a::after{
+  background:linear-gradient(90deg,#d98a4b,#e8b45a 45%,#ffe2a0)!important;
+  box-shadow:0 1px 8px rgba(232,180,90,.45)}
+.site-header .desktop-nav>a:hover,.site-header .nav-has-mega:hover>a,
+.site-header .nav-has-mega:focus-within>a,.site-header .nav-has-mega.mega-open>a{
+  color:#ffe2a0!important}
+.mega-item{border-color:rgba(160,111,224,.28)!important}
+.mega-item:hover,.mega-item:focus-visible{border-color:rgba(232,180,90,.65)!important}
+.mega-arrow{color:#e8b45a!important}
+.progress-bar{background:linear-gradient(90deg,#7b4fd0,#a06fe0 45%,#e8b45a)!important;
+  box-shadow:0 0 12px rgba(160,111,224,.8)!important}
+::selection{background:#7b4fd0;color:#ffe2a0}
+:focus-visible{outline-color:#e8b45a!important}
+a:hover{color:#e8b45a}
+.text-link,.project-links a,.project-copy>a{color:#e8b45a}
+.text-link:hover,.project-links a:hover,.project-copy>a:hover{color:#ffe2a0}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#7b4fd0,#d9a45b)!important}
+html{scrollbar-color:#a06fe0 #181033}
+.eyebrow,.feature-number,.mega-eyebrow{color:#e8b45a!important}
+.chips span,.tags span{border-color:rgba(232,180,90,.5)!important;color:#f6eedd}
