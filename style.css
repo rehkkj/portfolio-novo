@@ -2850,3 +2850,20 @@ header.site-header nav a.nav-cta:hover{
   .mega-inner::before,.mega-inner::after,
   .final-art-frame::before,.final-art-frame::after{width:38px;height:38px}
   .section-head .eyebrow::before,.section-head .eyebrow::after{width:28px}}
+
+/* v113: brilho dourado ao redor do mouse restaurado (pedido dele) —
+   halo localizado que segue o cursor + borda perto do mouse mais presente,
+   sem iluminar o elemento inteiro */
+.cursor-glow{display:block!important;position:fixed;left:0;top:0;width:280px;height:280px;
+  margin:-140px 0 0 -140px;border-radius:50%;pointer-events:none;z-index:60;
+  background:radial-gradient(circle,rgba(255,226,160,.28),rgba(232,180,90,.14) 38%,transparent 68%);
+  mix-blend-mode:screen;opacity:0;transition:opacity .3s ease;will-change:transform}
+@media (hover:none),(pointer:coarse){.cursor-glow{display:none!important}}
+@media (prefers-reduced-motion:reduce){.cursor-glow{display:none!important}}
+@media (hover:hover) and (pointer:fine){
+  .feature-card::after,.project::after,.browser-frame::after,
+  .skill-row::after,.trajectory-list article::after,.command-box::after,
+  .cert-row::after,.contact-form::after,.skill-table::after,.cert-list::after,
+  .win-window::after,.button::after,button::after,.site-header .nav-cta::after{
+    padding:2px!important;
+    filter:drop-shadow(0 0 9px rgba(255,196,84,.95))!important}}

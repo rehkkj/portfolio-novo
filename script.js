@@ -764,3 +764,21 @@
     if (e.target.closest(".mega-item")) closeAll();
   });
 })();
+
+/* v113: halo dourado localizado seguindo o mouse */
+(() => {
+  if (!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const glow = document.createElement("div");
+  glow.className = "cursor-glow"; glow.setAttribute("aria-hidden","true");
+  document.body.appendChild(glow);
+  let raf = 0, x = -400, y = -400;
+  addEventListener("pointermove", e => {
+    if (e.pointerType && e.pointerType !== "mouse") return;
+    x = e.clientX; y = e.clientY; glow.style.opacity = "1";
+    if (!raf) raf = requestAnimationFrame(() => {
+      raf = 0; glow.style.transform = `translate(${x}px,${y}px)`;
+    });
+  }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => glow.style.opacity = "0");
+})();
