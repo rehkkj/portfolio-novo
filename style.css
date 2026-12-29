@@ -2571,3 +2571,13 @@ header.site-header nav a.nav-cta:hover{background:#241b3f!important;color:#f3ead
   .button-white:hover,.button-blue:hover{color:#241b3f!important}
   .site-header .nav-cta:hover{background:linear-gradient(135deg,#f0c169,#d98a4b)!important;color:#241b3f!important}
 }
+
+/* v105: header só um pouquinho transparente (pedido dele), legível sempre */
+.site-header.scrolled:not(.at-footer){
+  background:rgba(24,16,51,.82);
+  -webkit-backdrop-filter:blur(12px) saturate(1.15);
+          backdrop-filter:blur(12px) saturate(1.15);
+  border-bottom:1px solid rgba(217,164,91,.18)}
+.site-header.scrolled:not(.at-footer) .desktop-nav>a,
+.site-header.scrolled:not(.at-footer) .nav-item>a{
+  text-shadow:0 1px 10px rgba(10,6,26,.65)}
