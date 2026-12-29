@@ -3254,15 +3254,15 @@ body:not(.win-page)::before{content:"";position:fixed;inset:0;z-index:0;
 #certificados>*{position:relative;z-index:1}
 #certificados .section-head,
 #certificados .cert-list{
-  background:linear-gradient(160deg,rgba(32,23,70,.94),rgba(21,14,48,.96));
+  background:linear-gradient(160deg,rgba(32,23,70,.94),rgba(21,14,48,.96))!important;
   border:1px solid rgba(232,180,90,.26);
   padding-inline:clamp(20px,3.4vw,38px)}
 #certificados .section-head{padding-top:clamp(24px,3vw,36px)}
 #certificados .cert-list{padding-top:6px;padding-bottom:6px}
 @media(max-width:760px){
   #certificados::after{background:
-    linear-gradient(180deg,rgba(21,14,48,.96),rgba(21,14,48,.72) 16%,
-      rgba(21,14,48,.72) 84%,rgba(21,14,48,.97))}
+    linear-gradient(180deg,rgba(21,14,48,.96),rgba(21,14,48,.55) 16%,
+      rgba(21,14,48,.55) 84%,rgba(21,14,48,.97))}
 }
 @media(max-width:760px){
   #certificados .section-head,#certificados .cert-list{padding-inline:18px}
@@ -3271,4 +3271,39 @@ body:not(.win-page)::before{content:"";position:fixed;inset:0;z-index:0;
 @media(max-width:760px){
   #certificados .section-head h2{font-size:8.4vw;letter-spacing:.01em;
     word-break:keep-all;overflow-wrap:normal;hyphens:none}
+}
+
+/* ===== v125: pintura nova nas Habilidades (pedido dele) =====
+   Vale roxo com rio dourado, criado no mesmo estilo das outras
+   pinturas. Lá no fundo da seção, atrás de tudo, com parallax
+   sticky (sem JS novo e sem repintar no scroll): aparece nas
+   bordas, e título/abás/tabela ficam sobre painéis índigo sólidos
+   com borda dourada fina — nenhum texto sobre a imagem, igual ao
+   tratamento aprovado nos Certificados. O fundo antigo da seção
+   (imagem apagada sob véu pesado) sai: um fundo só. */
+#habilidades{isolation:isolate;overflow:clip;background:none}
+#habilidades>*:not(.section-bg){position:relative;z-index:1}
+#habilidades .habilidades-bg img{filter:brightness(.92) saturate(1.06);
+  object-position:center 42%}
+#habilidades .habilidades-bg::after{background:
+  linear-gradient(90deg,rgba(21,14,48,.10),rgba(21,14,48,.62) 22%,
+    rgba(21,14,48,.62) 78%,rgba(21,14,48,.10)),
+  linear-gradient(180deg,rgba(21,14,48,.96),transparent 18%,
+    transparent 82%,rgba(21,14,48,.96))}
+#habilidades .section-head,
+#habilidades .skill-table{
+  background:linear-gradient(160deg,rgba(32,23,70,.94),rgba(21,14,48,.96))!important;
+  border:1px solid rgba(232,180,90,.26);
+  padding-inline:clamp(20px,3.4vw,38px)}
+#habilidades .section-head{padding-top:clamp(24px,3vw,36px)}
+#habilidades .segmented{
+  background:rgba(21,14,48,.94);
+  border:1px solid rgba(232,180,90,.26)}
+@media(max-width:760px){
+  #habilidades .habilidades-bg::after{background:
+    linear-gradient(180deg,rgba(21,14,48,.96),rgba(21,14,48,.55) 16%,
+      rgba(21,14,48,.55) 84%,rgba(21,14,48,.97))}
+  #habilidades .section-head,#habilidades .skill-table{padding-inline:18px}
+  #habilidades .segmented{width:100%}
+  #habilidades .segmented button{flex:1;min-width:0;padding-inline:2px;font-size:12px;letter-spacing:.04em}
 }
