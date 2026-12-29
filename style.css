@@ -2473,3 +2473,17 @@ header.site-header nav a.nav-cta:hover{background:#241b3f!important;color:#f3ead
 /* v100b: contato sem faixa lateral — fundo uniforme do tema */
 .section,.trajectory,.contact-section{background:transparent!important}
 .contact-section{max-width:none;margin-left:0;margin-right:0}
+/* v102: brilho do mouse dourado brilhante */
+.project::before,.feature-card::before,.skill-table::before,.cert-list::before,
+.command-box::before,.contact-form::before,.win-window::before{
+  background:conic-gradient(from var(--v98a),
+    rgba(232,180,90,.45) 0deg,rgba(255,226,160,.85) 12deg,
+    rgba(232,180,90,.45) 25deg,rgba(217,138,75,.12) 55deg,
+    transparent 75deg,transparent 180deg,
+    rgba(232,180,90,.45) 180deg,rgba(255,226,160,.85) 192deg,
+    rgba(232,180,90,.45) 205deg,rgba(217,138,75,.12) 235deg,
+    transparent 255deg,transparent 360deg)}
+.feature-card:hover,.project:hover,.skill-table:hover,.cert-list:hover,
+.command-box:hover,.contact-form:hover,.win-window:hover{
+  box-shadow:0 0 0 1px rgba(232,180,90,.35),0 18px 44px rgba(13,8,32,.5),0 0 34px rgba(232,180,90,.22)}
+.cursor-glow{background:radial-gradient(circle,rgba(232,180,90,.20),transparent 65%)}
