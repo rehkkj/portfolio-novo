@@ -2867,3 +2867,19 @@ header.site-header nav a.nav-cta:hover{
   .win-window::after,.button::after,button::after,.site-header .nav-cta::after{
     padding:2px!important;
     filter:drop-shadow(0 0 9px rgba(255,196,84,.95))!important}}
+
+/* v114: rótulo de capítulo sem sobrepor o título — o ornamento fica só
+   depois do eyebrow; o ::before volta a ser só o texto "Capítulo N ·" */
+.section-head .eyebrow::before{
+  content:inherit;width:auto;height:auto;background:none;transform:none;flex:none}
+#sobre .section-head .eyebrow::before{content:"Capítulo I · "}
+#projetos .section-head .eyebrow::before{content:"Capítulo II · "}
+#habilidades .section-head .eyebrow::before{content:"Capítulo III · "}
+#trajetoria .section-head .eyebrow::before{content:"Capítulo IV · "}
+#certificados .section-head .eyebrow::before{content:"Capítulo V · "}
+#contato .section-head .eyebrow::before{content:"Capítulo VII · "}
+.section-head .eyebrow{flex-wrap:wrap;row-gap:6px;max-width:100%}
+.section-head h2{margin-top:14px}
+@media(max-width:760px){
+  .section-head .eyebrow{letter-spacing:.24em;font-size:11px}
+  .section-head .eyebrow::after{width:24px}}
