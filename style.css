@@ -3318,3 +3318,90 @@ body:not(.win-page)::before{content:"";position:fixed;inset:0;z-index:0;
     letter-spacing:.22em;text-indent:.22em;gap:8px;padding:0 12px}
   .final-art-sticky span::before,.final-art-sticky span::after{width:16px}
 }
+
+/* ===== v127: pintura no fundo da seção inteira + círculo alinhado =====
+   Habilidades: a pintura cobre a seção toda, lá atrás de tudo
+   (não é faixa atrás das abas): imagem maior que a seção com
+   parallax leve pelo data-speed, véu só nas bordas e no encontro
+   com as seções vizinhas. Textos seguem sobre painéis sólidos.
+   Trajetória: o círculo da linha do tempo fica centrado exatamente
+   sobre a linha (antes deslocado para a esquerda, parecendo bugado). */
+#habilidades .habilidades-bg{position:absolute;inset:0;height:auto;
+  min-height:0;overflow:hidden}
+#habilidades .habilidades-bg img{position:absolute;left:0;top:-8%;
+  width:100%;height:116%;object-fit:cover;object-position:center 42%;
+  filter:brightness(.95) saturate(1.06)}
+#habilidades .habilidades-bg::after{background:
+  linear-gradient(90deg,rgba(21,14,48,.16),rgba(21,14,48,.55) 24%,
+    rgba(21,14,48,.55) 76%,rgba(21,14,48,.16)),
+  linear-gradient(180deg,rgba(21,14,48,.96),transparent 9%,
+    transparent 91%,rgba(21,14,48,.96))}
+#habilidades .section-head{max-width:720px;margin-inline:auto}
+#habilidades .skill-table{max-width:900px;margin-inline:auto}
+@media(max-width:760px){
+  #habilidades .habilidades-bg::after{background:
+    linear-gradient(180deg,rgba(21,14,48,.96),rgba(21,14,48,.45) 10%,
+      rgba(21,14,48,.45) 90%,rgba(21,14,48,.97))}
+}
+.trajectory-list article{border-left:1px solid rgba(232,180,90,.45)}
+.trajectory-list article::before{left:0;top:15px;width:13px;height:13px;
+  transform:translateX(-50%);border:2px solid #e8b45a;background:#1e1440;
+  box-shadow:0 0 0 4px rgba(30,20,64,.85);animation:none}
+.trajectory-list article:hover{border-left-color:#e8b45a!important}
+
+/* v127 (cont.): pintura das Habilidades na largura toda da tela,
+   mega menu em 0,5s, troca instantânea deslizando, Contato igual. */
+#habilidades .section-bg{left:50%;right:auto;width:100vw;max-width:none;
+  margin:0;transform:translateX(-50%)}
+.site-header .nav-has-mega.mega-pending>a::after{
+  transform:scaleX(1);transition:transform .5s linear}
+.nav-has-mega.mega-switch .mega-panel{transition:none;opacity:1;
+  visibility:visible;pointer-events:auto;
+  transform:translate(calc(-50% + var(--mega-from,0px)),0)}
+.nav-has-mega.mega-switch .mega-item,
+.nav-has-mega.mega-switch .mega-head{transition:none;opacity:1;
+  transform:none;clip-path:inset(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){
+  .site-header .nav-has-mega.mega-pending>a::after{transition:none}
+  .nav-has-mega.mega-switch .mega-panel{transform:translate(-50%,0)}
+}
+
+/* v127 (cont.2): pintura inteira no fundo, sem corte das montanhas:
+   largura toda da tela na proporção original, centrada na seção,
+   véu escuro só no encontro com as seções vizinhas. */
+#habilidades .habilidades-bg img{left:0;top:calc(50% - 27.3vw);
+  width:100%;height:54.6vw;object-fit:cover;object-position:center;
+  filter:brightness(1) saturate(1.06)}
+#habilidades .habilidades-bg::after{background:
+  linear-gradient(90deg,rgba(21,14,48,.10),rgba(21,14,48,.48) 26%,
+    rgba(21,14,48,.48) 74%,rgba(21,14,48,.10)),
+  linear-gradient(180deg,#150e30,transparent 20%,transparent 80%,#150e30)}
+@media(max-width:760px){
+  #habilidades .habilidades-bg img{left:-55vw;top:calc(50% - 57vw);
+    width:210vw;height:114.7vw}
+  #habilidades .habilidades-bg::after{background:
+    linear-gradient(180deg,#150e30,rgba(21,14,48,.42) 22%,
+      rgba(21,14,48,.42) 78%,#150e30)}
+}
+
+/* v127 (cont.3): sem teto de largura na pintura (celular) e
+   bordas de cima/baixo dissolvendo no fundo da página. */
+#habilidades .habilidades-bg img{max-width:none}
+#habilidades .habilidades-bg::after{background:
+  linear-gradient(90deg,rgba(21,14,48,.10),rgba(21,14,48,.48) 26%,
+    rgba(21,14,48,.48) 74%,rgba(21,14,48,.10)),
+  linear-gradient(180deg,#150e30,transparent 36%,transparent 70%,#150e30)}
+@media(max-width:760px){
+  #habilidades .habilidades-bg::after{background:
+    linear-gradient(180deg,#150e30,rgba(21,14,48,.40) 34%,
+      rgba(21,14,48,.40) 72%,#150e30)}
+}
+
+/* v127 (cont.4): dissolução nas bordas pela máscara da própria
+   pintura, sem camada de véu por cima dela. */
+#habilidades .habilidades-bg::after{display:none}
+#habilidades .habilidades-bg img{filter:brightness(.94) saturate(1.06);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 16%,
+    #000 84%,transparent);
+  mask-image:linear-gradient(180deg,transparent,#000 16%,
+    #000 84%,transparent)}
