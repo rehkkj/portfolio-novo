@@ -3158,33 +3158,20 @@ footer{margin-top:0!important;position:relative;z-index:2;
 .site-header.scrolled.at-footer .brand .brand-name,
 .site-header:not(.scrolled) .brand .brand-name{display:none!important}
 
-/* ===== v120: escadaria como background da seção Projetos (pedido dele) =====
-   Mesmo tratamento das outras pinturas: um pouco mais escura, véu índigo
-   para o texto ficar legível e parallax — a imagem fica (sticky) enquanto
-   a seção rola, sem JS novo e sem pesar no PC. Prints dos projetos seguem
-   nas cores originais, sem filtro. A divisória da escadaria escurece junto,
-   no mesmo tom. */
-.projects-section{isolation:isolate}
-.projects-bg{position:absolute;inset:0;z-index:0;overflow:clip;pointer-events:none}
-.projects-bg-sticky{position:sticky;top:0;height:100svh;min-height:560px}
-.projects-bg-sticky img{width:100%;height:100%;object-fit:cover;
-  object-position:center 42%;display:block;
-  filter:brightness(.58) saturate(1.08);transition:none!important}
-.projects-bg-sticky::after{content:"";position:absolute;inset:0;
-  background:
-    radial-gradient(900px 520px at 82% 8%,rgba(232,180,90,.14),transparent 60%),
-    linear-gradient(180deg,rgba(21,14,48,.94),rgba(24,16,51,.78) 26%,
-      rgba(24,16,51,.82) 68%,rgba(21,14,48,.96))}
-.projects-section>*:not(.projects-bg){position:relative;z-index:1}
-.divider-wide .panorama{filter:brightness(.68) saturate(1.06)}
-@media(max-width:760px){
-  .projects-bg-sticky img{object-position:center 46%}
-  .projects-bg-sticky::after{background:
-    radial-gradient(560px 380px at 85% 6%,rgba(232,180,90,.12),transparent 60%),
-    linear-gradient(180deg,rgba(21,14,48,.96),rgba(24,16,51,.86) 26%,
-      rgba(24,16,51,.89) 68%,rgba(21,14,48,.97))}}
-
 /* v120b: animações NÃO param durante a rolagem (pedido dele) — a pausa
    da v119 saiu. A leveza no PC fica pelas outras correções: parallax sem
    transição brigando, posições em cache, sem blur/drop-shadow pesado e
    filetes só nos cards que estão na tela. */
+
+/* ===== v121: escadaria só como divisória (pedido dele) =====
+   Como fundo atrás do conteúdo ela competia com os prints/cards e ficou
+   horrível — saiu. Um fundo só por seção: Projetos volta ao índigo do
+   tema, e a escadaria fica só na divisória, bem tratada: um pouco mais
+   escura, véu índigo nas bordas fundindo com a página, moldura dourada
+   fina e o parallax de sempre. Animações seguem rodando na rolagem. */
+.divider-wide .panorama{filter:brightness(.66) saturate(1.06)}
+.divider-wide::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(700px 300px at 85% 0%,rgba(232,180,90,.12),transparent 60%),
+    linear-gradient(180deg,rgba(21,14,48,.55),transparent 30%,
+      transparent 62%,rgba(21,14,48,.68))}
