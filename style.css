@@ -3209,3 +3209,66 @@ body:not(.win-page)::before{content:"";position:fixed;inset:0;z-index:0;
     radial-gradient(520px 360px at 85% 8%,rgba(232,180,90,.11),transparent 60%),
     linear-gradient(180deg,rgba(21,14,48,.95),rgba(24,16,51,.86) 30%,
       rgba(24,16,51,.90) 70%,rgba(21,14,48,.97))}}
+
+/* ===== v123: Sobre limpo roxo + dourado (pedido dele: "horrível aqui") =====
+   A escadaria como fundo do Sobre ficou azul demais, apagada e brigando
+   com cards/linhas — saiu de vez (a imagem já tinha sido rejeitada solta
+   e atrás de Projetos também). Fundo limpo do tema: índigo profundo com
+   brilho dourado discreto no canto, sem imagem competindo. Cards sólidos,
+   alinhados (sem o deslocamento em escada), borda dourada fina e respiro.
+   Nada aqui repinta no scroll nem pausa animação. */
+#sobre{
+  background:
+    radial-gradient(760px 420px at 88% 0%,rgba(232,180,90,.10),transparent 62%),
+    radial-gradient(680px 480px at 0% 100%,rgba(123,79,208,.16),transparent 62%),
+    linear-gradient(180deg,rgba(30,20,64,.55),rgba(21,14,48,.25) 55%,rgba(21,14,48,0));
+}
+#sobre .feature-grid{align-items:stretch}
+#sobre .feature-card{
+  transform:none;
+  background:linear-gradient(160deg,rgba(40,30,82,.88),rgba(24,16,51,.92));
+  border:1px solid rgba(232,180,90,.28);
+  padding:clamp(28px,3.4vw,40px);
+}
+#sobre .feature-card:nth-child(2){transform:none}
+#sobre .feature-number{color:#e8cfa8}
+@media(max-width:760px){
+  #sobre .feature-grid{grid-template-columns:1fr}
+}
+
+/* v123b: escadaria lá no fundo dos Certificados (pedido dele) — atrás de
+   tudo, aparecendo nas bordas da seção, sem ser o fundo direto dos textos:
+   título e lista ficam sobre painéis índigo sólidos com borda dourada fina.
+   Imagem estática (sem background-attachment:fixed, que repinta no scroll). */
+#certificados{isolation:isolate;overflow:clip}
+#certificados::before{content:"";position:absolute;inset:0;z-index:0;
+  pointer-events:none;
+  background:url("imgs/pintura/escadaria.webp") center 42%/cover no-repeat;
+  filter:brightness(.72) saturate(1.06)}
+#certificados::after{content:"";position:absolute;inset:0;z-index:0;
+  pointer-events:none;background:
+    linear-gradient(90deg,rgba(21,14,48,.38),rgba(21,14,48,.82) 20%,
+      rgba(21,14,48,.82) 80%,rgba(21,14,48,.38)),
+    linear-gradient(180deg,rgba(21,14,48,.96),transparent 18%,
+      transparent 82%,rgba(21,14,48,.96))}
+#certificados>*{position:relative;z-index:1}
+#certificados .section-head,
+#certificados .cert-list{
+  background:linear-gradient(160deg,rgba(32,23,70,.94),rgba(21,14,48,.96));
+  border:1px solid rgba(232,180,90,.26);
+  padding-inline:clamp(20px,3.4vw,38px)}
+#certificados .section-head{padding-top:clamp(24px,3vw,36px)}
+#certificados .cert-list{padding-top:6px;padding-bottom:6px}
+@media(max-width:760px){
+  #certificados::after{background:
+    linear-gradient(180deg,rgba(21,14,48,.96),rgba(21,14,48,.72) 16%,
+      rgba(21,14,48,.72) 84%,rgba(21,14,48,.97))}
+}
+@media(max-width:760px){
+  #certificados .section-head,#certificados .cert-list{padding-inline:18px}
+  #certificados .section-head h2{font-size:clamp(30px,9.5vw,40px)}
+}
+@media(max-width:760px){
+  #certificados .section-head h2{font-size:8.4vw;letter-spacing:.01em;
+    word-break:keep-all;overflow-wrap:normal;hyphens:none}
+}
