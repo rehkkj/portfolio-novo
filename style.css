@@ -3137,17 +3137,6 @@ footer{margin-top:0!important;position:relative;z-index:2;
     inset 0 1px 0 rgba(255,226,160,.22),0 34px 80px rgba(10,6,26,.6)!important}
   .final-art-frame{box-shadow:inset 0 0 0 1px rgba(255,226,160,calc(.14 + var(--glow-o,0)*.8))!important}
 }
-/* PC: enquanto rola, os filetes das bordas pausam (repintura do
-   gradiente cônico em cards grandes era o travamento ao descer);
-   parou de rolar, voltam na hora. Celular intacto. */
-@media (hover:hover) and (pointer:fine){
-  body.is-scrolling .project::before,body.is-scrolling .feature-card::before,
-  body.is-scrolling .skill-table::before,body.is-scrolling .cert-list::before,
-  body.is-scrolling .command-box::before,body.is-scrolling .contact-form::before,
-  body.is-scrolling .win-window::before,body.is-scrolling .pw-window::before,
-  body.is-scrolling .pw-stage::before,body.is-scrolling .win-stage::before{
-    animation-play-state:paused!important}
-}
 
 /* v119b: divisória da escadaria — mesmo tratamento das pinturas
    (um pouco mais escura, moldura dourada fina, parallax da .divider) */
@@ -3156,12 +3145,6 @@ footer{margin-top:0!important;position:relative;z-index:2;
   outline:1px solid rgba(232,180,90,.55);outline-offset:6px}
 .divider-wide .panorama{filter:brightness(.82) saturate(1.05)}
 @media(max-width:640px){.divider-wide{height:240px;outline-offset:4px}}
-/* v119c: no PC, animações infinitas pausam só enquanto a página rola
-   (era isso que pesava ao descer); parou, voltam todas */
-@media (hover:hover) and (pointer:fine){
-  body.is-scrolling *,body.is-scrolling *::before,body.is-scrolling *::after{
-    animation-play-state:paused!important}
-}
 /* v119d: imagens do parallax sem transição — o JS escreve o transform
    a cada rolagem e a transição de .8s fazia cada escrita virar uma
    animação atrasada (travamento ao descer no PC) */
@@ -3174,3 +3157,34 @@ footer{margin-top:0!important;position:relative;z-index:2;
   opacity:1!important;visibility:visible!important;transform:none!important}
 .site-header.scrolled.at-footer .brand .brand-name,
 .site-header:not(.scrolled) .brand .brand-name{display:none!important}
+
+/* ===== v120: escadaria como background da seção Projetos (pedido dele) =====
+   Mesmo tratamento das outras pinturas: um pouco mais escura, véu índigo
+   para o texto ficar legível e parallax — a imagem fica (sticky) enquanto
+   a seção rola, sem JS novo e sem pesar no PC. Prints dos projetos seguem
+   nas cores originais, sem filtro. A divisória da escadaria escurece junto,
+   no mesmo tom. */
+.projects-section{isolation:isolate}
+.projects-bg{position:absolute;inset:0;z-index:0;overflow:clip;pointer-events:none}
+.projects-bg-sticky{position:sticky;top:0;height:100svh;min-height:560px}
+.projects-bg-sticky img{width:100%;height:100%;object-fit:cover;
+  object-position:center 42%;display:block;
+  filter:brightness(.58) saturate(1.08);transition:none!important}
+.projects-bg-sticky::after{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(900px 520px at 82% 8%,rgba(232,180,90,.14),transparent 60%),
+    linear-gradient(180deg,rgba(21,14,48,.94),rgba(24,16,51,.78) 26%,
+      rgba(24,16,51,.82) 68%,rgba(21,14,48,.96))}
+.projects-section>*:not(.projects-bg){position:relative;z-index:1}
+.divider-wide .panorama{filter:brightness(.68) saturate(1.06)}
+@media(max-width:760px){
+  .projects-bg-sticky img{object-position:center 46%}
+  .projects-bg-sticky::after{background:
+    radial-gradient(560px 380px at 85% 6%,rgba(232,180,90,.12),transparent 60%),
+    linear-gradient(180deg,rgba(21,14,48,.96),rgba(24,16,51,.86) 26%,
+      rgba(24,16,51,.89) 68%,rgba(21,14,48,.97))}}
+
+/* v120b: animações NÃO param durante a rolagem (pedido dele) — a pausa
+   da v119 saiu. A leveza no PC fica pelas outras correções: parallax sem
+   transição brigando, posições em cache, sem blur/drop-shadow pesado e
+   filetes só nos cards que estão na tela. */

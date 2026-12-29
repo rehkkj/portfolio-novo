@@ -824,13 +824,4 @@
   els.forEach(e => io.observe(e));
 })();
 
-/* v119: marca a rolagem para pausar os filetes das bordas no PC */
-(() => {
-  if (!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
-  let t = 0;
-  addEventListener("scroll", () => {
-    document.body.classList.add("is-scrolling");
-    clearTimeout(t);
-    t = setTimeout(() => document.body.classList.remove("is-scrolling"), 160);
-  }, { passive: true });
-})();
+/* v120: sem pausa de animações durante a rolagem (pedido dele) */
