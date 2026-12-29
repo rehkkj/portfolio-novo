@@ -2470,3 +2470,6 @@ footer{background:linear-gradient(180deg,transparent,#120b28 30%)}
   border:1px solid rgba(217,164,91,.75);outline:1px solid rgba(217,164,91,.35);outline-offset:2px}
 header.site-header nav a.nav-cta{background:#e8b45a!important;color:#241b3f!important}
 header.site-header nav a.nav-cta:hover{background:#241b3f!important;color:#f3ead9!important}
+/* v100b: contato sem faixa lateral — fundo uniforme do tema */
+.section,.trajectory,.contact-section{background:transparent!important}
+.contact-section{max-width:none;margin-left:0;margin-right:0}
