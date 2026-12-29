@@ -2487,3 +2487,23 @@ header.site-header nav a.nav-cta:hover{background:#241b3f!important;color:#f3ead
 .command-box:hover,.contact-form:hover,.win-window:hover{
   box-shadow:0 0 0 1px rgba(232,180,90,.35),0 18px 44px rgba(13,8,32,.5),0 0 34px rgba(232,180,90,.22)}
 .cursor-glow{background:radial-gradient(circle,rgba(232,180,90,.20),transparent 65%)}
+
+/* ===== v103: borda que acende no hover = dourado brilhante (pedido dele) ===== */
+@media (hover:hover) and (pointer:fine){
+  .feature-card::after,.project::after,.browser-frame::after,
+  .kpi-row article::after,.skill-row::after,.trajectory-list article::after,
+  .command-box::after,.cert-row::after,.faq-item::after,.contact-form::after,
+  .chips span::after,.tags span::after,.segmented::after,.dropdown::after,
+  .button::after,button::after{
+    background:radial-gradient(150px circle at var(--glow-x,50%) var(--glow-y,50%),
+      rgba(255,240,200,1),rgba(255,205,105,.95) 30%,rgba(232,180,90,.55) 55%,transparent 75%)!important;
+    filter:drop-shadow(0 0 7px rgba(255,196,84,.85))!important;
+  }
+  .button::after,button::after,.chips span::after,.tags span::after{
+    background:radial-gradient(90px circle at var(--glow-x,50%) var(--glow-y,50%),
+      rgba(255,240,200,1),rgba(255,205,105,.95) 30%,rgba(232,180,90,.55) 55%,transparent 75%)!important;
+  }
+  .trajectory-list article:hover{border-left-color:#ffcd69!important}
+  .button-outline-light:hover{border-color:#ffcd69!important}
+  .tags span:hover{border-color:#ffcd69!important}
+}
