@@ -21,7 +21,7 @@
     raf = 0;
     const diff = target - scrollY;
     if (Math.abs(diff) < 0.5) { expected = target; scrollTo(0, target); return; }
-    expected = scrollY + diff * 0.042; // deslize longo e elegante
+    expected = scrollY + diff * 0.085; // deslize longo e elegante
     scrollTo(0, expected);
     raf = requestAnimationFrame(step);
   };
@@ -32,7 +32,7 @@
     e.preventDefault();
     if (tween) { cancelAnimationFrame(tween); tween = 0; target = scrollY; }
     const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1;
-    target = clamp(target + e.deltaY * unit * 1.24);
+    target = clamp(target + e.deltaY * unit * 1.08);
     go();
   }, { passive: false });
   /* botão do meio: nunca interceptar; alterna o modo autoscroll */
@@ -365,14 +365,15 @@
       ".faq-item", ".contact-form", ".chips span", ".tags span",
       ".segmented", ".dropdown", ".button", "button", ".skill-table",
       ".cert-list", ".win-window", ".pw-actions a", ".pw-nav button",
-      ".site-header .nav-cta"
+      ".site-header .nav-cta", ".pw-window", ".pw-stage", ".win-stage"
     ].join(",");
     let glowRaf = 0, lastMove = null;
+    const glowEls = [...document.querySelectorAll(glowTargets)];
     const applyGlow = () => {
       glowRaf = 0;
       if (!lastMove) return;
       const { x, y } = lastMove;
-      document.querySelectorAll(glowTargets).forEach(el => {
+      glowEls.forEach(el => {
         const r = el.getBoundingClientRect();
         if (!r.width || x < r.left - 90 || x > r.right + 90 ||
             y < r.top - 90 || y > r.bottom + 90) {
@@ -396,8 +397,7 @@
     }, { passive: true });
     document.documentElement.addEventListener("pointerleave", () => {
       lastMove = null;
-      document.querySelectorAll(glowTargets).forEach(el =>
-        el.style.setProperty("--glow-o", "0"));
+      glowEls.forEach(el => el.style.setProperty("--glow-o", "0"));
     });
   }
 
@@ -762,20 +762,12 @@
   });
 })();
 
-/* v113: halo dourado localizado seguindo o mouse */
+
+/* v116: filetes das bordas só animam na tela (performance) */
 (() => {
-  if (!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const glow = document.createElement("div");
-  glow.className = "cursor-glow"; glow.setAttribute("aria-hidden","true");
-  document.body.appendChild(glow);
-  let raf = 0, x = -400, y = -400;
-  addEventListener("pointermove", e => {
-    if (e.pointerType && e.pointerType !== "mouse") return;
-    x = e.clientX; y = e.clientY; glow.style.opacity = "1";
-    if (!raf) raf = requestAnimationFrame(() => {
-      raf = 0; glow.style.transform = `translate(${x}px,${y}px)`;
-    });
-  }, { passive: true });
-  document.documentElement.addEventListener("pointerleave", () => glow.style.opacity = "0");
+  const els = document.querySelectorAll(".project,.feature-card,.skill-table,.cert-list,.command-box,.contact-form,.win-window,.pw-window,.pw-stage,.win-stage");
+  if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("inview")); return; }
+  const io = new IntersectionObserver(es => es.forEach(e =>
+    e.target.classList.toggle("inview", e.isIntersecting)), { rootMargin: "80px" });
+  els.forEach(e => io.observe(e));
 })();

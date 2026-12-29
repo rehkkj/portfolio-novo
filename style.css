@@ -2883,3 +2883,117 @@ header.site-header nav a.nav-cta:hover{
 @media(max-width:760px){
   .section-head .eyebrow{letter-spacing:.24em;font-size:11px}
   .section-head .eyebrow::after{width:24px}}
+
+/* ===== v116: volta ao comportamento de antes (pedido dele) =====
+   Sem nuvem de luz ao redor do mouse, sem drop-shadow pesado, sem blur
+   de fundo travando o scroll. Brilho = só o trecho da borda perto do
+   cursor, dourado e discreto, como antes. Botões sólidos dourados com
+   texto escuro sempre legível, todos iguais. Moldura do epílogo de
+   volta ao lugar (absolute), dourada, ornamentos inteiros. */
+.cursor-glow{display:none!important}
+.site-header.scrolled:not(.at-footer){background:rgba(24,16,51,.88);
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+.mega-inner{-webkit-backdrop-filter:none;backdrop-filter:none}
+footer{-webkit-backdrop-filter:none;backdrop-filter:none}
+@media (hover:hover) and (pointer:fine){
+  .feature-card::after,.project::after,.browser-frame::after,
+  .kpi-row article::after,.skill-row::after,.trajectory-list article::after,
+  .command-box::after,.cert-row::after,.faq-item::after,.contact-form::after,
+  .skill-table::after,.cert-list::after,.win-window::after,
+  .chips span::after,.tags span::after,.segmented::after,.dropdown::after,
+  .button::after,button::after,.pw-actions a::after,.pw-nav button::after,
+  .site-header .nav-cta::after{
+    padding:1.5px!important;filter:none!important;
+    background:radial-gradient(130px circle at var(--glow-x,50%) var(--glow-y,50%),
+      rgba(255,226,160,.95),rgba(232,180,90,.7) 40%,transparent 72%)!important}
+  .button::after,button::after,.chips span::after,.tags span::after,
+  .pw-actions a::after,.pw-nav button::after,.site-header .nav-cta::after{
+    background:radial-gradient(80px circle at var(--glow-x,50%) var(--glow-y,50%),
+      rgba(255,226,160,.95),rgba(232,180,90,.7) 40%,transparent 72%)!important}
+  .feature-card:hover,.project:hover,.skill-table:hover,.cert-list:hover,
+  .command-box:hover,.contact-form:hover,.win-window:hover{box-shadow:none!important}
+}
+/* filetes das bordas: só animam quando o card está na tela (JS .inview) */
+.project::before,.feature-card::before,.skill-table::before,
+.cert-list::before,.command-box::before,.contact-form::before,
+.win-window::before{animation-play-state:paused}
+.project.inview::before,.feature-card.inview::before,.skill-table.inview::before,
+.cert-list.inview::before,.command-box.inview::before,.contact-form.inview::before,
+.win-window.inview::before{animation-play-state:running}
+/* botões como antes: sólidos, quadrados, texto sempre legível */
+.button,.button-white,.button-blue,.pw-actions a,.pw-actions button,
+.pw-nav button,.pw-btn,.command-box button,.contact-section .button-blue,
+.site-header .nav-cta,.site-header .desktop-nav>a.nav-cta,
+.site-header .nav-has-mega>a.nav-cta,header.site-header nav a.nav-cta{
+  background-color:#e8b45a!important;
+  background-image:linear-gradient(135deg,#f0c169,#e8b45a 55%,#d98a4b)!important;
+  background-size:100% 100%!important;background-position:0 0!important;
+  color:#241b3f!important;border:1px solid #e8b45a!important;border-radius:0!important;
+  box-shadow:none!important;transition:filter .2s ease,border-color .2s ease!important}
+.button:hover,.button:focus-visible,.button-white:hover,.button-blue:hover,
+.pw-actions a:hover,.pw-actions a:focus-visible,.pw-actions button:hover,
+.pw-nav button:hover,.pw-btn:hover,.command-box button:hover,
+.command-box button:focus-visible,.contact-section .button-blue:hover,
+.contact-section .button-blue:focus-visible,.site-header .nav-cta:hover,
+.site-header .nav-cta:focus-visible,.site-header .desktop-nav>a.nav-cta:hover,
+.site-header .nav-has-mega>a.nav-cta:hover,.site-header .nav-has-mega:hover>a.nav-cta,
+header.site-header nav a.nav-cta:hover{
+  background-color:#f0c169!important;background-size:100% 100%!important;
+  color:#241b3f!important;border-color:#ffe2a0!important;filter:brightness(1.08)}
+.button-outline-light{background-color:transparent!important;background-image:none!important;
+  color:#f6eedd!important;border:1px solid rgba(232,180,90,.75)!important}
+.button-outline-light:hover,.button-outline-light:focus-visible{
+  background-color:#e8b45a!important;color:#241b3f!important;filter:none}
+.segmented button{background-color:transparent!important;background-image:none!important;
+  background-size:100% 100%!important;color:#f6eedd!important;border:0!important;
+  transition:background-color .2s ease,color .2s ease!important}
+.segmented button:hover{background-color:rgba(232,180,90,.18)!important;color:#ffe2a0!important}
+.segmented button.active{background-color:#e8b45a!important;
+  background-image:linear-gradient(135deg,#f0c169,#d98a4b)!important;color:#241b3f!important}
+/* moldura do epílogo: absolute de novo, dourada, ornamentos inteiros */
+.final-art-frame{position:absolute!important;inset:clamp(14px,2.4vw,30px)!important;
+  border:1px solid rgba(232,180,90,.9)!important;
+  outline:3px double rgba(232,180,90,.5);outline-offset:-9px;
+  box-shadow:inset 0 0 0 1px rgba(255,226,160,.14)}
+.final-art-frame::before{top:8px!important;left:8px!important}
+.final-art-frame::after{bottom:8px!important;right:8px!important}
+@media(max-width:640px){.final-art-frame{inset:12px!important;outline-offset:-7px}}
+
+/* v116b: janela de projetos com os mesmos efeitos de borda do site,
+   estilizada roxo + dourado, SEM sombra ao passar o mouse na página */
+.pw-window,.win-window{position:relative;border:1px solid rgba(232,180,90,.55)!important;
+  background:linear-gradient(160deg,#281e52,#1e1440 55%,#181033)!important;
+  box-shadow:0 24px 70px rgba(10,6,26,.55)}
+.pw-window:hover,.win-window:hover,.pw-stage:hover,.win-stage:hover,
+.pw-stage iframe:hover,.win-stage iframe:hover{box-shadow:none!important;filter:none!important}
+.pw-window::before,.pw-stage::before,.win-stage::before{
+  content:"";position:absolute;inset:0;z-index:4;pointer-events:none;padding:1px;
+  background:conic-gradient(from var(--v98a),
+    rgba(232,180,90,.45) 0deg,rgba(255,226,160,.85) 12deg,
+    rgba(232,180,90,.45) 25deg,transparent 75deg,transparent 180deg,
+    rgba(232,180,90,.45) 180deg,rgba(255,226,160,.85) 192deg,
+    rgba(232,180,90,.45) 205deg,transparent 255deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;animation:v98borderRun 14s linear infinite;animation-play-state:paused}
+.pw-window.inview::before,.pw-stage.inview::before,.win-stage.inview::before,
+.pw-backdrop.open .pw-window::before,.pw-backdrop.open .pw-stage::before{animation-play-state:running}
+.pw-stage,.win-stage{position:relative;border:1px solid rgba(232,180,90,.45)!important;
+  box-shadow:none!important}
+.pw-bar,.pw-nav{border-color:rgba(232,180,90,.3)!important;
+  background:rgba(24,16,51,.85)!important}
+.win-side{border-color:rgba(232,180,90,.3)!important;background:rgba(24,16,51,.6)}
+.win-item{color:#cbb8e8}
+.win-item:hover{background:rgba(232,180,90,.14);color:#ffe2a0}
+.win-item.active{background:rgba(232,180,90,.2);color:#ffe2a0;border-left-color:#e8b45a}
+@media (hover:hover) and (pointer:fine){
+  .pw-window::after,.pw-stage::after,.win-stage::after{
+    content:"";position:absolute;inset:-1px;z-index:5;pointer-events:none;padding:1.5px;
+    opacity:var(--glow-o,0);transition:opacity .25s ease;filter:none!important;
+    background:radial-gradient(130px circle at var(--glow-x,50%) var(--glow-y,50%),
+      rgba(255,226,160,.95),rgba(232,180,90,.7) 40%,transparent 72%)!important;
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask-composite:exclude}}
+@media (prefers-reduced-motion:reduce){
+  .pw-window::before,.pw-stage::before,.win-stage::before{animation:none}}
