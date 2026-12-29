@@ -2728,3 +2728,125 @@ html{scrollbar-color:#a06fe0 #181033}
 .site-header .brand::after{transition:transform 1.5s var(--ease-out,ease),opacity .3s ease}
 @media (prefers-reduced-motion:reduce){
   .site-header .brand::after{transition:none}}
+
+/* ===== v112: auditoria completa + CONTATO legível + mega menu estilizado =====
+   Causa do CONTATO invisível: o dourado do hover era ::before com z-index:-1
+   e caía atrás do fundo do header, enquanto o texto escurecia. Agora o
+   dourado é fundo do próprio botão (background-size deslizando de baixo),
+   sempre atrás do texto e nunca atrás do header. Mesmo efeito em todos. */
+.button,.button-white,.button-blue,.button-outline-light,
+.pw-actions a,.pw-actions button,.pw-nav button,.pw-btn,
+.command-box button,.segmented button,.contact-section .button-blue,
+.site-header .nav-cta,.site-header .desktop-nav>a.nav-cta,
+.site-header .nav-has-mega>a.nav-cta,header.site-header nav a.nav-cta{
+  background-color:transparent!important;
+  background-image:linear-gradient(135deg,#f0c169,#e8b45a 55%,#d98a4b)!important;
+  background-repeat:no-repeat!important;background-position:0 100%!important;
+  background-size:100% 0%!important;color:#f6eedd!important;
+  border:1px solid rgba(232,180,90,.75)!important;border-radius:0!important;
+  transition:background-size .45s var(--ease-out,ease),color .3s ease,border-color .3s ease!important}
+.button::before,.pw-actions a::before,.pw-actions button::before,
+.pw-nav button::before,.pw-btn::before,.command-box button::before,
+.segmented button::before,.contact-section .button-blue::before,
+.site-header .nav-cta::before{content:none!important;display:none!important}
+.button:hover,.button:focus-visible,.button-white:hover,.button-blue:hover,
+.button-outline-light:hover,.pw-actions a:hover,.pw-actions a:focus-visible,
+.pw-actions button:hover,.pw-nav button:hover,.pw-btn:hover,
+.command-box button:hover,.command-box button:focus-visible,
+.segmented button:hover,.segmented button:focus-visible,
+.contact-section .button-blue:hover,.contact-section .button-blue:focus-visible,
+.site-header .nav-cta:hover,.site-header .nav-cta:focus-visible,
+.site-header .desktop-nav>a.nav-cta:hover,
+.site-header .nav-has-mega>a.nav-cta:hover,
+.site-header .nav-has-mega:hover>a.nav-cta,
+header.site-header nav a.nav-cta:hover{
+  background-size:100% 100%!important;color:#241b3f!important;
+  border-color:#e8b45a!important}
+.segmented button.active{background-size:100% 100%!important;color:#241b3f!important}
+@media (prefers-reduced-motion:reduce){
+  .button,.pw-actions a,.pw-nav button,.command-box button,
+  .segmented button,.site-header .nav-cta{transition:none!important}}
+
+/* mega menu estilizado: roxo profundo das pinturas, moldura dourada dupla,
+   brilho quente no canto, itens quadrados com hover dourado deslizando */
+.mega-panel{filter:drop-shadow(0 30px 60px rgba(10,6,26,.65))}
+.mega-inner{
+  background:
+    radial-gradient(560px 260px at 88% -10%,rgba(232,180,90,.20),transparent 60%),
+    radial-gradient(700px 380px at -10% 110%,rgba(123,79,208,.38),transparent 62%),
+    linear-gradient(155deg,rgba(40,30,82,.97),rgba(24,16,51,.98) 55%,rgba(18,11,40,.98))!important;
+  border:1px solid rgba(232,180,90,.55)!important;
+  outline:3px double rgba(232,180,90,.28);outline-offset:-9px;
+  box-shadow:inset 0 0 0 1px rgba(255,226,160,.10),
+    inset 0 1px 0 rgba(255,226,160,.22),0 34px 80px rgba(10,6,26,.6)!important;
+  backdrop-filter:blur(14px) saturate(1.15)}
+.mega-head{color:#e8b45a!important;letter-spacing:.34em;
+  border-bottom:1px solid rgba(232,180,90,.25);padding-bottom:8px}
+.mega-item{border-radius:0!important;width:100%;
+  border:1px solid transparent!important;
+  background-image:linear-gradient(90deg,rgba(232,180,90,.22),rgba(232,180,90,.05))!important;
+  background-repeat:no-repeat!important;background-position:0 0!important;
+  background-size:0% 100%!important;
+  transition:background-size .35s var(--ease-out,ease),color .2s ease,
+    border-color .2s ease,opacity .26s ease!important}
+.mega-item:hover,.mega-item:focus-visible{
+  background-color:transparent!important;background-size:100% 100%!important;
+  color:#ffe2a0!important;border-color:rgba(232,180,90,.55)!important}
+.mega-item .mega-txt strong{color:#f6eedd}
+.mega-item:hover .mega-txt strong,.mega-item:focus-visible .mega-txt strong{color:#ffe2a0}
+.mega-item .mega-txt small{color:#cbb8e8!important}
+.mega-item:hover .mega-txt small{color:#ecd9c8!important}
+.mega-num{color:#d9a45b!important;font-family:"Oswald",sans-serif}
+.mega-item:hover .mega-num{color:#ffe2a0!important}
+.mega-arrow{color:#e8b45a!important}
+/* menu mobile no mesmo estilo */
+.menu-overlay{background:
+  radial-gradient(600px 400px at 90% 0%,rgba(232,180,90,.16),transparent 60%),
+  linear-gradient(160deg,rgba(40,30,82,.98),rgba(18,11,40,.99))!important}
+.menu-links a{border-radius:0!important}
+.menu-links a:hover,.menu-links a:active{background:rgba(232,180,90,.18)!important;color:#ffe2a0!important}
+
+/* resquícios azuis fora do roxo+dourado */
+:root{--rule:rgba(232,180,90,.45);--rule-soft:rgba(232,180,90,.18);--accent:#7b4fd0}
+.sheet{border-color:rgba(232,180,90,.45)}
+.skill-bar i{background:linear-gradient(90deg,#7b4fd0,#e58bb1,#e8b45a)!important}
+.intro-progress b{background:linear-gradient(90deg,#a06fe0,#e8b45a)!important}
+.star{background:#ffe2a0}
+.win-page{background:#17102e!important}
+/* legibilidade: textos pequenos e placeholders */
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:#a58fd0;opacity:1}
+.mega-txt small,.project-copy p,.feature-card p{line-height:1.55}
+:focus-visible{outline:2px solid #e8b45a;outline-offset:3px}
+
+/* ===== v112b: moldura vintage fina e sofisticada (pedido dele) =====
+   Curvas e ornamentos dourados bem finos, SVG leve embutido, só onde faz
+   sentido: cantos do mega menu e do epílogo, divisória dos títulos de
+   seção e cantinhos discretos nos cards. Sem poluir o minimalismo. */
+.mega-inner,.final-art-frame{position:relative}
+.mega-inner::before,.mega-inner::after,
+.final-art-frame::before,.final-art-frame::after{
+  content:"";position:absolute;width:54px;height:54px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54' fill='none' stroke='%23e8b45a' stroke-width='1'%3E%3Cpath d='M52 2H20C10 2 2 10 2 20v32' opacity='.9'/%3E%3Cpath d='M52 8H23c-8.5 0-15 6.5-15 15v29' opacity='.45'/%3E%3Cpath d='M2 34c8 0 12-4 12-12 0-5-3-8-7-8-3 0-5 2-5 5' opacity='.8'/%3E%3Ccircle cx='14' cy='14' r='1.6' fill='%23ffe2a0' stroke='none'/%3E%3Cpath d='M30 2c0 4-2 6-6 6M2 30c4 0 6-2 6-6' opacity='.6'/%3E%3C/svg%3E") no-repeat center/contain}
+.mega-inner::before,.final-art-frame::before{top:5px;left:5px}
+.mega-inner::after,.final-art-frame::after{bottom:5px;right:5px;transform:rotate(180deg)}
+/* divisória ornamental sob o eyebrow das seções: linha fina, curva e losango */
+.section-head .eyebrow{display:inline-flex;align-items:center;gap:14px}
+.section-head .eyebrow::before,.section-head .eyebrow::after{
+  content:"";width:44px;height:9px;flex:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 9' fill='none' stroke='%23d9a45b' stroke-width='1'%3E%3Cpath d='M0 4.5h26c5 0 7-3 11-3' opacity='.85'/%3E%3Cpath d='M38 1l3 3.5-3 3.5-3-3.5z' fill='%23e8b45a' stroke='none'/%3E%3C/svg%3E") no-repeat center/contain}
+.section-head .eyebrow::before{transform:scaleX(-1)}
+/* cantinhos vintage discretos nos cards (só o traço fino, sem fundo) */
+.feature-card,.project{
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='%23d9a45b' stroke-width='1'%3E%3Cpath d='M32 1H14C7 1 1 7 1 14v18' opacity='.55'/%3E%3Cpath d='M1 20c5 0 8-3 8-8 0-3-2-5-5-5' opacity='.45'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='%23d9a45b' stroke-width='1'%3E%3Cpath d='M2 33h18c7 0 13-6 13-13V2' opacity='.55'/%3E%3Cpath d='M33 14c-5 0-8 3-8 8 0 3 2 5 5 5' opacity='.45'/%3E%3C/svg%3E");
+  background-repeat:no-repeat,no-repeat;
+  background-position:7px 7px,calc(100% - 7px) calc(100% - 7px);
+  background-size:34px 34px,34px 34px}
+.feature-card{background-color:rgba(33,24,69,.35)}
+/* logo: moldura com cantos curvos finos */
+.site-header .brand-icon{border-radius:10px 2px 10px 2px!important}
+@media(max-width:760px){
+  .mega-inner::before,.mega-inner::after,
+  .final-art-frame::before,.final-art-frame::after{width:38px;height:38px}
+  .section-head .eyebrow::before,.section-head .eyebrow::after{width:28px}}

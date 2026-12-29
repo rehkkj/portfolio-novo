@@ -401,13 +401,7 @@
     });
   }
 
-  /* Botões magnéticos */
-  $$(".button").forEach(btn => {
-    if (fine && !reduced) {
-      btn.addEventListener("pointermove", e => {
-        const r = btn.getBoundingClientRect();
-        btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px,${(e.clientY - r.top - r.height / 2) * 0.28}px)`;
-      });
+  /* v112: sem botão magnético — hover discreto, sem deslocar layout */
       btn.addEventListener("pointerleave", () => btn.style.transform = "");
     }
   });
@@ -499,7 +493,7 @@
       $$(".skill-bar i", table).forEach(b => b.style.width = b.dataset.w + "%")));
   };
   $$("[data-skill-tab]").forEach(btn => btn.addEventListener("click", () => {
-    $$("[data-skill-tab]").forEach(b => b.classList.toggle("active", b === btn));
+    $$("[data-skill-tab]").forEach(b => { b.classList.toggle("active", b === btn); b.setAttribute("aria-selected", b === btn); });
     renderSkills(btn.dataset.skillTab);
   }));
   renderSkills("dados");
